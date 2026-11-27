@@ -29,7 +29,7 @@ A separate Unlimited run verified draft recovery after reload and a real 25-seco
 
 At 390×844 with 4× CPU throttling, Chrome measured **11.79 rendered frames per second** against a 12 fps design cap. Median and 95th-percentile frame intervals were both 85 ms over the 3.6-second sample. This measures a desktop browser emulating a phone. Physical-device frame rate and a native mobile keyboard still need device testing.
 
-Both the system preference and the saved reduced-motion setting produced identical canvas images across a timed sample. A simulated Page Visibility event froze the field. The answer input and submit control remained visible with a reduced-height viewport. The home controls and wordmark fit all six requested sizes. The large-partner check included Onix and Charizard at 360px. The home stats plaque measured 12.25:1. The tested text pairs on the game panels ranged from 6.96:1 to 12.72:1. All three battle themes share those opaque text surfaces. [Measurement record](verification/battle/checks.json)
+A simulated Page Visibility event froze the field. The answer input and submit control remained visible with a reduced-height viewport. The home controls and wordmark fit all six requested sizes. The large-partner check included Onix and Charizard at 360px. The home stats plaque measured 12.25:1. The tested text pairs on the game panels ranged from 6.96:1 to 12.72:1. All three battle themes share those opaque text surfaces. [Measurement record](verification/battle/checks.json)
 
 ## Catalogue and scoring judgements
 
@@ -47,7 +47,7 @@ The build excluded 3,367 candidates below the answer minimums. For example, the 
 
 ## Art and implementation choices
 
-The terrain, town silhouette, grass, flag, controls and gem shapes are original pixel drawings. All 649 opponent fronts, 151 partner backs, two fonts and their licences are self-hosted and hash-checked. No layer is awaiting hand-drawn replacement. The home uses a fixed daylight palette. Reduced motion, sound, partner preference, streaks and discoveries work without an account. The battle tables share the existing SQLite file, and old expedition links preserve their original results. [Implementation decisions](DECISIONS.md) · [Asset manifest](battle/assets.lock.json) · [Original sprite repository](https://github.com/PokeAPI/sprites)
+The terrain, town silhouette, grass, flag, controls and gem shapes are original pixel drawings. All 649 opponent fronts, 151 partner backs, two fonts and their licences are self-hosted and hash-checked. No layer is awaiting hand-drawn replacement. The home uses a fixed daylight palette. That release kept sound preferences, partner selection, streaks and discoveries in the browser. The battle tables share the existing SQLite file, and old expedition links preserve their original results. [Implementation decisions](DECISIONS.md) · [Asset manifest](battle/assets.lock.json) · [Original sprite repository](https://github.com/PokeAPI/sprites)
 
 ## Screenshots
 
