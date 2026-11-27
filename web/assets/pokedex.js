@@ -1,8 +1,8 @@
-import { $, api, esc, storage, settings } from "./battle-client.js";
+import { $, api, esc } from "./battle-client.js";
 import { icon } from "./icons.js";
 import { pixelSwitch, switchState } from "./pixels.js";
 import { frontImage } from "./front.js";
-import { possessive, migrateDiscoveries } from "./trainer.js";
+import { possessive } from "./trainer.js";
 
 let catalogue;
 const number = (id) => "#" + String(id).padStart(3, "0");
@@ -13,13 +13,13 @@ const fold = (text) =>
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .replace(/[^\p{L}\p{N}♀♂]/gu, "");
-export async function showPokedex(main, openDialog, current) {
+export async function showPokedex(main, openDialog, current, profile) {
   const data = (catalogue ??= await api("/api/battle/pokedex"));
   if (!current()) return;
   const species = data.species,
     animated = new Set(data.animated);
-  migrateDiscoveries(storage, species);
-  const found = storage.read("pokedex", {}),
+  const partnerId = profile.activePartner?.currentSpeciesId;
+  const found = Object.fromEntries(profile.discoveries.map(entry => [entry.speciesId, entry])),
     types = [...new Set(species.flatMap((e) => e.types))].sort();
   let tab = "entries",
     type = "",
@@ -44,15 +44,15 @@ export async function showPokedex(main, openDialog, current) {
       .join("");
   main.innerHTML =
     '<section class="screen dex-screen"><div class="sheet dex-sheet"><header class="dex-head"><i class="lens" aria-hidden="true"></i><h1 id="dex-title"></h1></header>' +
-    '<div class="dex-toolbar"><nav aria-label="Pokédex views"><button class="tab" id="dex-entries" aria-pressed="true">ENTRIES</button> <button class="tab" id="dex-lookup" aria-pressed="false">LOOK UP</button></nav>' +
-    '<p class="dex-count">DISCOVERED ' +
+    '<div class="dex-toolbar"><nav aria-label="Pokédex views"><button class="tab" id="dex-entries" aria-pressed="true">Entries</button> <button class="tab" id="dex-lookup" aria-pressed="false">Look up</button></nav>' +
+    '<p class="dex-count">Discovered ' +
     species.filter((e) => found[e.id]).length +
     " / " +
     species.length +
     "</p></div>" +
-    '<label class="dex-search">' +
+    '<label class="dex-search field-stack"><span>' +
     icon("search") +
-    '<input class="field-input" id="dex-search" type="search" placeholder="Search Pokémon" aria-label="Search Pokémon" autocomplete="off"></label>' +
+    ' Search Pokémon</span><input class="field-input" id="dex-search" type="search" placeholder="Name or Pokédex number" autocomplete="off"></label>' +
     '<div class="dex-scroll scroll-pane" tabindex="0" aria-label="Pokédex contents"><details class="dex-filters"><summary>Filters</summary><fieldset><legend>Type</legend><div class="filters">' +
     chips([["", "All types"], ...types.map((t) => [t, t])], "type") +
     "</div></fieldset>" +
@@ -71,7 +71,7 @@ export async function showPokedex(main, openDialog, current) {
     pixelSwitch("dex-only", "Discovered only", false) +
     '</details><div id="dex-grid" class="dex-grid"></div></div>' +
     '<div id="dex-pages" class="dex-pages"></div></div></section>';
-  $("#dex-title").textContent = possessive(storage.read("trainer", "Trainer"));
+  $("#dex-title").textContent = possessive(profile.trainerName || "Trainer");
   function draw() {
     const q = fold($("#dex-search").value);
     shown = species.filter(
@@ -81,14 +81,14 @@ export async function showPokedex(main, openDialog, current) {
         (!gen || gen === e.generation) &&
         (!q ||
           String(e.id).padStart(3, "0").includes(q) ||
-          ((tab === "lookup" || found[e.id]) && fold(e.name).includes(q))),
+          ((tab === "lookup" || found[e.id] || e.id === partnerId) && fold(e.name).includes(q))),
     );
     const per = 18,
       slice = shown.slice(per * page, per * (page + 1));
     $("#dex-grid").innerHTML =
       slice
         .map((e) => {
-          const known = tab === "lookup" || Boolean(found[e.id]);
+          const known = tab === "lookup" || Boolean(found[e.id]) || e.id === partnerId;
           return (
             '<button class="dex-entry" data-id="' +
             e.id +
@@ -98,7 +98,7 @@ export async function showPokedex(main, openDialog, current) {
             number(e.id) +
             "</small><strong>" +
             esc(known ? e.name : "???") +
-            "</strong>" +
+            "</strong>" + (e.id === partnerId ? '<small class="badge">PARTNER</small>' : "") +
             (known
               ? '<span class="types">' +
                 e.types
@@ -185,7 +185,7 @@ export async function showPokedex(main, openDialog, current) {
     const b = ev.target.closest("[data-id]");
     if (!b) return;
     const e = species.find((x) => x.id === Number(b.dataset.id)),
-      known = tab === "lookup" || !!found[e.id];
+      known = tab === "lookup" || !!found[e.id] || e.id === partnerId;
     if (!known) {
       openDialog(
         number(e.id) + " · ???",
@@ -195,14 +195,14 @@ export async function showPokedex(main, openDialog, current) {
       );
       return;
     }
-    const forms = found[e.id]?.forms || [];
+    const discovered = found[e.id];
     openDialog(
       e.name,
       '<div class="dex-card">' +
         frontImage(e.id, animated.has(e.id)) +
         '<p class="kicker">' +
         number(e.id) +
-        " · GEN " +
+        " · Gen " +
         roman[e.generation] +
         "</p><p>" +
         esc(e.genus) +
@@ -216,12 +216,12 @@ export async function showPokedex(main, openDialog, current) {
         " m</dd></div><div><dt>Weight</dt><dd>" +
         e.weight / 10 +
         " kg</dd></div></dl><p>" +
-        (e.id === (settings.partner || 25)
-          ? "Current partner"
+        (e.id === partnerId
+          ? '<span class="badge">PARTNER</span>'
           : "Pokédex species record") +
         "</p>" +
-        (forms.length
-          ? "<p>Forms discovered · " + forms.map(esc).join(", ") + "</p>"
+        (discovered
+          ? "<p>Discovered · " + esc(discovered.source) + "</p>"
           : "") +
         '<p class="dex-sources"><a target="_blank" rel="noreferrer" href="' +
         esc(e.source) +

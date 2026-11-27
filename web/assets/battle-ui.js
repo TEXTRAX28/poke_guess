@@ -1,8 +1,14 @@
 import { moveRow, controlMoves } from "./move-controls.js";
+import { tally } from "./result-tally.js";
+import { bindResultCopy } from "./result-actions.js";
 import { companionMarkup, installCompanion } from "./companion.js";
 import { validateName } from "./trainer.js";
 import { showPokedex } from "./pokedex.js";
-import { frontImage, refreshFronts } from "./front.js";
+import { frontImage } from "./front.js";
+import { account, acceptProfile, loadAccount, profile, cachedProfile, clearClient } from "./account.js";
+import { progressMarkup, setupProgress } from "./progress.js";
+import { sound } from "./audio.js";
+import { shakeWrong } from "./effect-timing.js";
 import { installGlyphs, pixelSwitch, switchState } from "./pixels.js";
 import { Field } from "./scene.js";
 import { icon } from "./icons.js";
@@ -12,23 +18,19 @@ import {
   disclaimer,
   storage,
   settings,
-  preference,
-  motion,
+  UNLIMITED,
   remember,
-  blip,
   api,
   key,
   action,
   gem,
   help,
-  record,
-  partnerWins,
 } from "./battle-client.js";
 
 const main = $("#main"),
   dialog = $("#dialog"),
   world = $("#world");
-const field = new Field($("#landscape"), motion);
+const field = new Field($("#landscape"));
 let home,
   roster,
   frontBounds,
@@ -48,6 +50,11 @@ let nextState,
 let inlineHelp = false;
 let movesUI = null;
 let homeCompanion;
+let offline = false;
+let selectedDex;
+let stopPresentation;
+let terminalSkip;
+const privacy = "A random session cookie connects this device to your private player ID. The server stores your trainer name, partners and XP, Pokédex, battle history and, if you save progress, a recovery-code hash. Other players cannot see this data. Shared results omit your name. There are no leaderboards.";
 const rules = () => home.rules;
 const path = () => "/api/battle/runs/" + encodeURIComponent(run.id);
 let guardId = null;
@@ -69,10 +76,10 @@ function confirmLeave(destination = "play") {
     "<p>" +
       (saved.mode === "daily"
         ? "Your Daily battle is saved. An active round keeps its original timer."
-        : "Leaving abandons this Unlimited battle.") +
+        : "Leaving abandons this " + UNLIMITED + ".") +
       '</p><div class="button-row">' +
-      key("stay", "STAY", "hot") +
-      key("leave", "LEAVE", "quiet") +
+      key("stay", "Stay", "hot") +
+      key("leave", "Leave", "quiet") +
       "</div>",
   );
   $("#stay").onclick = () => dialog.close();
@@ -118,28 +125,19 @@ function error(err) {
   el.textContent = err?.message || "Could not open the field.";
   el.onclick = () => (el.hidden = true);
 }
-function paintMotion() {
-  refreshFronts();
-  document.documentElement.classList.toggle("motion", motion());
-  homeCompanion?.refresh();
-  if (!motion()) {
-    finishTyping();
-    settle();
-    finishWipe();
-  }
-  field.refreshMotion();
-}
 function syncSound() {
   const b = $("#sound");
-  b.innerHTML = icon(settings.sound ? "on" : "off");
-  b.setAttribute("aria-pressed", String(settings.sound));
-  b.setAttribute("aria-label", settings.sound ? "Sound on" : "Sound off");
+  const audible = !settings.muted && (settings.music || settings.fx);
+  b.innerHTML = icon(audible ? "on" : "off");
+  b.setAttribute("aria-pressed", String(audible));
+  b.setAttribute("aria-label", settings.muted ? "Unmute sound" : "Mute sound");
+  sound.configure(settings);
 }
 function toggleSound() {
-  settings.sound = !settings.sound;
+  settings.muted = !settings.muted;
   remember();
   syncSound();
-  if (settings.sound) blip();
+  if (!settings.muted) sound.play("button");
 }
 function viewport() {
   const v = window.visualViewport;
@@ -175,6 +173,9 @@ function frame(mode, phase, partner, foe) {
     alignBattle();
   }
   world.dataset.screen = screen;
+  field.danger(screen === "battle" && run?.hp === 1);
+  if (phase !== "terminal") sound.scene(phase === "home" ? "home" :
+    ["battle","intro"].includes(phase) ? "battle" : phase === "result" ? "result" : "setup");
   $("#home-key").hidden = screen === "home";
 }
 function openDialog(title, content, drawer = false) {
@@ -189,12 +190,13 @@ function openDialog(title, content, drawer = false) {
   $("#close").focus();
 }
 function menu() {
+  sound.play("menu-open");
   openDialog(
     "Field menu",
     '<p class="trainer-line" id="menu-trainer"></p><div class="menu-list">' +
       [
         ["daily", "flag", "Daily battle"],
-        ["unlimited", "ball", "Unlimited battle"],
+        ["unlimited", "ball", UNLIMITED],
         ["pokedex", "book", "Pokédex"],
         ["help", "pack", "How to play"],
         ["settings", "settings", "Settings"],
@@ -206,10 +208,10 @@ function menu() {
       "</div>",
     true,
   );
-  $("#menu-trainer").textContent = storage.read("trainer", "Trainer");
+  $("#menu-trainer").textContent = profile?.trainerName || "Trainer";
 }
 function nameDialog(first, done) {
-  const previous = storage.read("trainer", "Trainer");
+  const previous = profile.trainerName || "";
   openDialog(
     first ? "Welcome, trainer. What's your name?" : "Trainer name",
     '<form id="trainer-form" novalidate><label for="trainer-input">Trainer name</label><input class="field-input" id="trainer-input" autocomplete="off" aria-describedby="name-hint name-error"><p id="name-hint">1–12 letters, digits, spaces, hyphens or apostrophes.</p><p id="name-error" role="alert"></p><div class="button-row"><button class="key hot" type="submit">OK</button><button class="key quiet" type="button" id="name-skip">' +
@@ -217,17 +219,26 @@ function nameDialog(first, done) {
       "</button></div></form>",
   );
   if (!first) $("#trainer-input").value = previous;
-  let committed = false;
-  const finish = (name) => {
-    if (name) storage.save("trainer", name);
-    committed = true;
-    dialog.close();
+  let committed = false, saving = false;
+  const finish = async (name) => {
+    if (saving) return;
+    saving = true;
+    try {
+      if (name) await account("me/name", {name}, "PUT");
+      committed = true;
+      dialog.close();
+    } catch (err) { $("#name-error").textContent = err.message; }
+    finally { saving = false; }
   };
+  const cancelName = (e) => { e.preventDefault(); void finish(first ? "Trainer" : null); };
+  dialog.addEventListener("cancel", cancelName);
+  $("#close").onclick = cancelName;
   dialog.addEventListener(
     "close",
     () => {
-      if (first && !committed) storage.save("trainer", "Trainer");
-      done?.();
+      dialog.removeEventListener("cancel", cancelName);
+      if (committed) done?.();
+      else if (first) void route();
     },
     { once: true },
   );
@@ -247,21 +258,32 @@ function nameDialog(first, done) {
 function preferences() {
   openDialog(
     "Settings",
-    pixelSwitch("music", "SOUND FX", settings.sound) +
-      pixelSwitch("reduce", "REDUCE MOTION", !motion(), preference.matches) +
-      key("rename", "Edit trainer name", "quiet"),
+    pixelSwitch("music", "Music", settings.music) + pixelSwitch("fx", "Sound FX", settings.fx) +
+      key("rename", "Edit trainer name", "quiet") + progressMarkup(),
   );
   $("#rename").onclick = () => nameDialog(false, preferences);
-  $("#music").onclick = () => {
-    toggleSound();
-    switchState($("#music"), settings.sound);
+  for (const id of ["music","fx"]) $("#" + id).onclick = () => {
+    settings[id] = !settings[id]; remember(); syncSound();
+    switchState($("#" + id), settings[id]);
   };
-  $("#reduce").onclick = () => {
-    settings.reduced = !settings.reduced;
-    remember();
-    paintMotion();
-    switchState($("#reduce"), !motion());
-  };
+  setupProgress(openDialog, preferences, changeAccount, tell);
+}
+async function changeAccount(kind, updated = null) {
+  ++serial;
+  stopRound(); stopPresentation?.(); terminalSkip = null; sound.stop(); field.settle();
+  guardId = null; run = nextState = null; home = roster = null;
+  homeCompanion?.dispose(); homeCompanion = null;
+  movesUI = null; deadline = 0; lastTick = -1;
+  dialog.close();
+  if (kind !== "day") { await clearClient(); if (updated) acceptProfile(updated); }
+  syncSound();
+  history.replaceState(null, "", "#play");
+  if (kind === "deleted") {
+    screen = "deleted";
+    main.innerHTML = '<section class="screen"><div class="sheet"><h1>Your data was deleted.</h1>' + key("new-trainer","Start fresh","hot") + "</div></section>";
+    frame("home", "setup", null, null);
+    $("#new-trainer").onclick = route; focus("#new-trainer");
+  } else await route();
 }
 function doAction(name) {
   if (name === "menu") {
@@ -279,9 +301,9 @@ function doAction(name) {
   if (name === "about") {
     openDialog(
       "About and credits",
-      `<div class="prose"><p>${disclaimer}</p><p>Your trainer name stays in this browser. It is private and is omitted from shared results.</p>
+      `<div class="prose"><p>${disclaimer}</p><p>${privacy}</p>
     <p>Battle data and original Black/White sprite files come from <a href="https://pokeapi.co/" rel="noreferrer" target="_blank">PokéAPI</a>. Character and game index selections credit <a href="https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights" target="_blank" rel="noreferrer">Bulbapedia contributors</a>. Those selections use <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noreferrer">CC BY-NC-SA 2.5</a>.</p>
-    <p>Pixelify Sans and Silkscreen use the SIL Open Font License. Missing Unicode characters use locally bundled bitmap artwork from <a href="https://unifoundry.com/unifont/" target="_blank" rel="noreferrer">GNU Unifont</a>. The field scenery and sound effects were made for PokeGuess.</p>
+    <p>The field lettering adapts <a href="https://github.com/fontworks-fonts/DotGothic16" target="_blank" rel="noreferrer">DotGothic16</a> and includes additional characters from <a href="https://unifoundry.com/unifont/" target="_blank" rel="noreferrer">GNU Unifont</a>. Both use the SIL Open Font License. The field scenery and sound effects were made for PokeGuess.</p>
     <p>Starting rarity is an editorial familiarity estimate. After ${rules().OBSERVED_MINIMUM} accepted Daily answers to the same prompt, pick frequency sets each new award.</p></div>`,
     );
     return;
@@ -289,7 +311,7 @@ function doAction(name) {
   if (name === "privacy") {
     openDialog(
       "Privacy",
-      '<div class="prose"><p>This game uses a guest cookie to recognise daily battles. The local server stores battle results and daily answer counts. Submitted battle text expires after seven days of active use.</p><p>This browser stores your partner, settings, recent results, streak and discoveries. Sharing copies plain text.</p></div>' +
+      '<div class="prose"><p>' + privacy + '</p><p>Inactive anonymous accounts expire after 12 months. You can restore, reset, or delete your data in Settings.</p><a href="/api/v1/me/export" download>Export my data</a></div>' +
         '<div class="button-row end">' +
         action("dismiss-privacy", "Got it", "hot") +
         "</div>",
@@ -310,6 +332,7 @@ function doAction(name) {
   }
   if (dialog.open) dialog.close();
   if (name === "daily" || name === "unlimited") {
+    if (offline) { offlineNotice(); return; }
     transition("difficulty/" + name);
     return;
   }
@@ -324,13 +347,11 @@ function finishWipe() {
   $("#wipe").hidden = true;
 }
 function transition(hash) {
-  if (motion()) {
-    const wipe = $("#wipe");
-    wipe.hidden = false;
-    wipe.innerHTML = "<i></i>".repeat(9);
-    clearTimeout(wipeTimer);
-    wipeTimer = window.setTimeout(finishWipe, 680);
-  }
+  const wipe = $("#wipe");
+  wipe.hidden = false;
+  wipe.innerHTML = "<i></i>".repeat(9);
+  clearTimeout(wipeTimer);
+  wipeTimer = window.setTimeout(finishWipe, 680);
   go(hash);
 }
 function countdown() {
@@ -341,13 +362,35 @@ function countdown() {
     .join(":");
 }
 async function refreshHome() {
-  const [h, partners, bounds] = await Promise.all([api("/api/battle/home"),
-    roster || api("/api/battle/partners"), frontBounds || api("/assets/sprites/bounds.json")]);
-  h.offset = h.now - Date.now();
-  home = h;
-  field.partnerView = h.rules.BATTLE_PARTNER_VIEW;
-  roster = partners;
-  frontBounds = bounds;
+  try {
+    await loadAccount();
+    const [h, partners, bounds] = await Promise.all([api("/api/battle/home"),
+      api("/api/battle/partners"), frontBounds || api("/assets/sprites/bounds.json")]);
+    h.offset = h.now - Date.now();
+    home = h; roster = partners; frontBounds = bounds; offline = false;
+    const actor = roster.find(p => p.rootSpeciesId === profile.activeRootSpeciesId);
+    storage.save("field-cache", {playerId:profile.id, home: {...h, daily: {}}, actor});
+    cacheShell();
+  } catch (err) {
+    if (err.status && err.status < 500) throw err;
+    const cache = storage.read("field-cache", null);
+    if (!cache?.actor || cachedProfile()?.id !== cache.playerId) throw err;
+    home = cache.home; roster = [cache.actor]; offline = true;
+    frontBounds ||= await api("/assets/sprites/bounds.json");
+  }
+  field.partnerView = home.rules.BATTLE_PARTNER_VIEW;
+}
+function cacheShell() {
+  if (!navigator.serviceWorker) return;
+  void navigator.serviceWorker.ready.then(registration => {
+    const urls = performance.getEntriesByType("resource").map(e => e.name);
+    registration.active?.postMessage({type:"warm", urls});
+  }).catch(() => {});
+}
+function offlineNotice() {
+  openDialog("Offline", "<p>Battles need a connection. Reconnect to play with your saved partner.</p>" +
+    key("retry-connection","Try again","hot"));
+  $("#retry-connection").onclick = route;
 }
 function showHome() {
   screen = "home";
@@ -359,19 +402,19 @@ function showHome() {
     .find((s) => s && !s.done);
   const finished = [settings.difficulty, ...Object.keys(daily)]
     .map((d) => daily[d])
-    .find((s) => s?.done);
+    .find((s) => s?.done && s.id);
   main.innerHTML = `<div class="home-title"><h1 class="wordmark"><span class="visually-hidden">PokeGuess</span><img src="/assets/pokeguess.png" alt=""></h1>
-    <div class="subtitle">THE DAILY BATTLE</div><p class="home-stats">${r.ROUNDS} questions · ${r.ROUND_SECONDS} seconds each · rarer answers hit harder</p></div>
+    <div class="subtitle">The daily battle</div><p class="home-stats">${offline ? '<span class="badge">OFFLINE</span> ' : ""}Up to ${r.ROUNDS} questions · ${r.ROUND_SECONDS} seconds each · rarer answers hit harder</p></div>
     ${companionMarkup()}
     <div class="home-console"><div class="sheet inline-help" id="inline-help" hidden>${help(r)}</div>
-    <button id="how" class="how-toggle" aria-controls="inline-help" aria-expanded="false">▸ HOW TO PLAY</button>
-    <button class="launch" id="launch">${icon("ball")}<span>${active ? "RESUME BATTLE" : finished ? "SEE TODAY'S RESULT" : esc(r.START_LABEL || "START BATTLE")}</span>${icon("ball")}</button>
-    <div class="home-row"><span class="daily-number">DAILY #${home.number}${finished ? '<br><span class="reset-clock"></span>' : ""}</span>
-    ${action("unlimited", "UNLIMITED")}${action("pokedex", "POKÉDEX")}</div></div>
+    <button id="how" class="how-toggle" aria-controls="inline-help" aria-expanded="false">▸ How to play</button>
+    <button class="launch" id="launch">${icon("ball")}<span>${active ? "Resume battle" : finished ? "See today's result" : esc(r.START_LABEL || "Start battle")}</span>${icon("ball")}</button>
+    <div class="home-row"><span class="daily-number">Daily #${home.number}${finished ? '<br><span class="reset-clock"></span>' : ""}</span>
+    ${action("unlimited", UNLIMITED)}${action("pokedex", "Pokédex")}</div></div>
     <footer class="home-footer"${storage.read("privacy-notice-dismissed", false) ? " hidden" : ""}><span>${disclaimer}</span><a class="compact-credit" href="#about" data-action="about">Fan project · Credits</a> <a href="#privacy" data-action="privacy" aria-haspopup="dialog">Privacy</a>
     ${action("dismiss-privacy", "Got it", "quiet")}</footer>`;
   $("#launch").onclick = () =>
-    active
+    offline ? offlineNotice() : active
       ? go("battle/" + active.id)
       : finished
         ? go("result/" + finished.id)
@@ -380,11 +423,12 @@ function showHome() {
     inlineHelp = !inlineHelp;
     $("#inline-help").hidden = !inlineHelp;
     $("#how").setAttribute("aria-expanded", String(inlineHelp));
-    $("#how").textContent = (inlineHelp ? "▾" : "▸") + " HOW TO PLAY";
+    $("#how").textContent = (inlineHelp ? "▾" : "▸") + " How to play";
   };
   frame("home", "home", null, null);
-  homeCompanion = installCompanion(roster, frontBounds, r.DEFAULT_PARTNER, field, homePicker, tell);
-  watchReset();
+  homeCompanion = installCompanion(roster, frontBounds, profile?.activePartner?.currentSpeciesId || r.DEFAULT_PARTNER_ROOT, field, offline ? offlineNotice : homePicker, tell);
+  if (!offline) watchReset();
+  cacheShell();
 }
 function watchReset() {
   const show = () => {
@@ -392,7 +436,7 @@ function watchReset() {
       el.textContent = "Next in " + countdown();
       el.setAttribute("aria-label", "Next Daily battle in " + countdown());
     }
-    if (Date.now() + home.offset >= home.reset) void route();
+    if (screen === "home" && Date.now() + home.offset >= home.reset) void route();
   };
   show();
   clock = window.setInterval(show, 1000);
@@ -402,7 +446,7 @@ function difficulty(mode) {
   screen = "difficulty";
   const entries = Object.entries(rules().DIFFICULTIES);
   let picked = settings.difficulty;
-  main.innerHTML = `<section class="screen"><div class="sheet"><div class="sheet-heading"><div><p class="kicker">${mode === "daily" ? "DAILY #" + home.number : "UNLIMITED"}</p><h1>Choose a difficulty</h1></div></div>
+  main.innerHTML = `<section class="screen"><div class="sheet"><div class="sheet-heading"><div><p class="kicker">${mode === "daily" ? "Daily #" + home.number : UNLIMITED}</p><h1>Choose a difficulty</h1></div></div>
     <div class="choices">${entries.map(([id, v]) => `<button class="difficulty-card" data-diff="${id}" aria-pressed="${id === picked}">${icon(diffArt[id])}<strong>${v.label}</strong><span class="desc">${v.description}</span>${home.daily[id]?.done ? "<small>Done today</small>" : ""}</button>`).join("")}</div>
     <div class="button-row end">${action("home", "Back")}${key("choose-difficulty", "Continue " + icon("right"), "hot")}</div></div></section>`;
   function next() {
@@ -410,6 +454,10 @@ function difficulty(mode) {
     remember();
     const existing = mode === "daily" && home.daily[picked];
     if (existing) {
+      if (!existing.id) {
+        openDialog("Done today", "<p>You finished this difficulty today. Its history has been erased. Choose another difficulty or return after the Daily reset.</p>");
+        return;
+      }
       go((existing.done ? "result/" : "battle/") + existing.id);
       return;
     }
@@ -429,39 +477,46 @@ function difficulty(mode) {
 const dex = (id) => "#" + String(id).padStart(3, "0");
 function rosterMarkup() {
   const types = [...new Set(roster.flatMap((p) => p.types))].sort();
-  return `<div class="partner-controls"><label class="partner-tools">${icon("search")}<input class="field-input" id="partner-search" type="search" aria-label="Search partners" placeholder="Search Pokémon" autocomplete="off"></label>
+  return `<div class="partner-controls"><label class="partner-tools field-stack"><span>${icon("search")} Search partners</span><input class="field-input" id="partner-search" type="search" placeholder="Name or Pokédex number" autocomplete="off"></label>
     <details class="partner-filters"><summary>Types</summary><div class="filters" aria-label="Filter by type">${["", ...types].map((t) => `<button class="chip" data-type="${esc(t)}" aria-pressed="${!t}">${esc(t || "All types")}</button>`).join("")}</div></details></div>
     <div class="partner-layout"><div class="partner-preview" id="pick"></div><div class="roster" id="roster" aria-label="Partner roster"></div></div>`;
 }
 
-function mountRoster(onPick) {
-  let selected = settings.partner || rules().DEFAULT_PARTNER, search = "", filter = "";
+function mountRoster(onPick = null) {
+  let selected = profile.activeRootSpeciesId || rules().DEFAULT_PARTNER_ROOT, search = "", filter = "";
+  function growth(p, preview) {
+    const state = profile.partners?.find(row => row.rootSpeciesId === p.rootSpeciesId);
+    const stage = state?.stage || 1, depth = p.depth, xp = state?.xpTotal || 0;
+    const max = (rules().MAX_LEVEL - 1) * rules().XP_PER_LEVEL;
+    const threshold = state ? state.nextThreshold : (rules().EVOLUTION_LEVELS[String(depth)][0] - 1) * rules().XP_PER_LEVEL;
+    const target = threshold ?? max;
+    const level = state?.level || 1;
+    const pips = '<span class="stage-pips" aria-label="Stage ' + stage + ' of ' + depth + '">' +
+      "●".repeat(stage) + "○".repeat(depth - stage) + "</span>";
+    const bar = '<progress class="family-xp" aria-label="Partner growth" value="' + xp + '" max="' + target + '"></progress>';
+    const value = xp >= max ? "MAX" : xp.toLocaleString("en-US") + " / " + target.toLocaleString("en-US") + " XP";
+    return '<small class="growth-caption">' + (state || preview ? "LV " + level : "NEW") + " " + pips +
+      '</small>' + (state || preview ? bar : "") + (preview ? '<small>' + value + '</small>' : "");
+  }
   function preview() {
-    const p = roster.find((p) => p.id === selected);
-    $("#pick").innerHTML =
-      frontImage(p.id, p.animated) +
-      "<div><small>" +
-      dex(p.id) +
-      "</small><strong>" +
-      esc(p.name) +
-      '</strong><div class="types">' +
-      p.types.map((t) => '<span class="badge">' + esc(t) + "</span>").join("") +
-      "</div><small>" +
-      partnerWins(p.id) +
-      " battles won</small></div>";
+    const p = roster.find(row => row.rootSpeciesId === selected);
+    $("#pick").innerHTML = frontImage(p.id, p.animated) +
+      "<div><small>" + dex(p.id) + "</small><strong>" + esc(p.name) + '</strong><div class="types">' +
+      p.types.map(t => '<span class="badge">' + esc(t) + '</span>').join("") +
+      "</div>" + growth(p, true) + "</div>";
   }
   function grid() {
     const query = search.trim().toLowerCase();
     const matches = roster.filter(
       (p) =>
         (!filter || p.types.includes(filter)) &&
-        (p.name.toLowerCase().includes(query) || dex(p.id).includes(query)),
+        (p.name.toLowerCase().includes(query) || p.rootName.toLowerCase().includes(query) || dex(p.id).includes(query) || dex(p.rootSpeciesId).includes(query)),
     );
     $("#roster").innerHTML =
       matches
         .map(
           (p) =>
-            `<button class="roster-entry" data-pick="${p.id}" aria-pressed="${p.id === selected}"><span class="sprite-slot">${frontImage(p.id, p.animated, { lazy: true })}</span><small>${dex(p.id)}</small><strong>${esc(p.name)}</strong></button>`,
+            `<button class="roster-entry" data-pick="${p.rootSpeciesId}" aria-pressed="${p.rootSpeciesId === selected}"><span class="sprite-slot">${frontImage(p.id, p.animated, { lazy: true })}</span><small>${dex(p.id)}</small><strong>${esc(p.name)}</strong>${growth(p, false)}</button>`,
         )
         .join("") || "<p>No partners match.</p>";
     $("#roster").scrollTop = 0;
@@ -473,7 +528,7 @@ function mountRoster(onPick) {
     selected = Number(b.dataset.pick);
     b.setAttribute("aria-pressed", "true");
     preview();
-    onPick(roster.find((p) => p.id === selected));
+    onPick?.(roster.find((p) => p.rootSpeciesId === selected));
   };
   $("#partner-search").oninput = (e) => {
     search = e.currentTarget.value;
@@ -496,22 +551,47 @@ function homePicker(choose) {
   dialog.classList.add("partner-modal");
   openDialog("Change partner", '<div class="partner-sheet">' + rosterMarkup() + "</div>");
   opener = $("#change-partner");
-  mountRoster((p) => {
-    dialog.close();
-    choose(p);
+  let saving = false;
+  mountRoster(async (p) => {
+    if (saving) return;
+    saving = true;
+    try {
+      await account("partners", {rootSpeciesId:p.rootSpeciesId});
+      choose(p); dialog.close();
+      storage.save("field-cache", {playerId:profile.id, home:{...home,daily:{}}, actor:p}); cacheShell();
+    } catch (err) { error(err); } finally { saving = false; }
   });
   $("#partner-search").focus();
 }
 
+function firstPartner() {
+  dialog.classList.add("partner-modal");
+  openDialog("Choose your first partner", '<div class="partner-sheet">' + rosterMarkup() +
+    '<div class="button-row end">' + key("first-partner", "Choose partner", "hot") + "</div></div>");
+  const selection = mountRoster();
+  let saving = false;
+  const save = async (id) => {
+    if (saving) return;
+    saving = true;
+    try {
+      await account("partners", {rootSpeciesId:id});
+      dialog.close(); void route();
+    } catch (err) { error(err); } finally { saving = false; }
+  };
+  const dismiss = e => { e.preventDefault(); void save(rules().DEFAULT_PARTNER_ROOT); };
+  $("#first-partner").onclick = () => save(selection());
+  $("#close").onclick = dismiss;
+  dialog.addEventListener("cancel", dismiss);
+  dialog.addEventListener("close", () => dialog.removeEventListener("cancel",dismiss), {once:true});
+  $("#partner-search").focus({preventScroll:true});
+  dialog.scrollTop = 0;
+}
 function partner(mode, tier) {
   screen = "partner";
-  main.innerHTML = `<section class="screen"><div class="sheet partner-sheet"><div class="sheet-heading"><div><p class="kicker">${esc(rules().DIFFICULTIES[tier].label)} · ${esc(mode)}</p><h1>Choose partner</h1></div></div>
+  main.innerHTML = `<section class="screen"><div class="sheet partner-sheet"><div class="sheet-heading"><div><p class="kicker">${esc(rules().DIFFICULTIES[tier].label)} · ${mode === "daily" ? "Daily" : UNLIMITED}</p><h1>Choose partner</h1></div></div>
     ${rosterMarkup()}
     <div class="button-row end">${key("back", "Back", "quiet")}${key("confirm", "Choose partner " + icon("right"), "hot")}</div></div></section>`;
-  const selection = mountRoster((p) => {
-    settings.partner = p.id;
-    remember();
-  });
+  const selection = mountRoster();
   $("#back").onclick = () => go("difficulty/" + mode);
   $("#confirm").onclick = async () => {
     const selected = selection();
@@ -520,17 +600,17 @@ function partner(mode, tier) {
     const generation = serial;
     $("#confirm").disabled = true;
     try {
+      await account("partners", {rootSpeciesId:selected});
       const s = await api("/api/battle/runs", {
         mode,
         difficulty: tier,
-        partner: selected,
       });
       if (generation !== serial) return;
-      settings.partner = selected;
       settings.difficulty = tier;
       remember();
       nextState = s;
-      go((s.complete ? "result/" : "battle/") + s.id);
+      sound.play("encounter");
+      transition((s.complete ? "result/" : "battle/") + s.id);
     } catch (err) {
       if (generation === serial) {
         error(err);
@@ -562,7 +642,7 @@ function intro(s) {
   screen = "intro";
   main.innerHTML =
     nameplate(s) +
-    `<section class="battle-box"><div class="battle-top">${esc(rules().DIFFICULTIES[s.difficulty].label)} · ${s.mode === "daily" ? "Daily #" + s.number : "Unlimited"}</div>
+    `<section class="battle-box"><div class="battle-top">${esc(rules().DIFFICULTIES[s.difficulty].label)} · ${s.mode === "daily" ? "Daily #" + s.number : UNLIMITED}</div>
     <h1>A wild ${esc(s.opponent.name)} appeared!</h1><p class="feedback-caption">${esc(s.partner.name)} is ready.</p><div class="actions button-row">${key("begin", "Begin battle " + icon("right"), "hot")}</div></section>`;
   frame(s.difficulty, "intro", s.partner.id, s.opponent.id);
   $("#begin").onclick = () => startRound(1);
@@ -576,10 +656,6 @@ function finishTyping() {
 function writePrompt(text) {
   const el = $("#typed");
   el.dataset.full = text;
-  if (!motion()) {
-    finishTyping();
-    return;
-  }
   let length = 0;
   const chunk = Math.max(2, Math.ceil(text.length / 15));
   const step = () => {
@@ -596,12 +672,13 @@ function battleRound(s) {
   main.innerHTML =
     nameplate(s) +
     `<section class="battle-box round-panel"><div class="battle-top"><span>${esc(r.category)}</span>
-    <span class="round-number">${s.hp === 0 ? "Bonus round · " : ""}${s.index}/${rules().ROUNDS}</span>${pips(s)}</div>
+    <span class="round-number">${s.index}/${rules().ROUNDS}</span>${pips(s)}</div>
     <h1 class="typed" aria-label="${esc(r.text)}"><span class="reserve" aria-hidden="true">${esc(r.text)}</span><span id="typed" aria-hidden="true"></span></h1>
     <p class="era">${esc(r.era)}</p><div class="clock-line">${icon("timer")}<span class="time-bar" aria-hidden="true">${"<i></i>".repeat(rules().ROUND_SECONDS)}</span><span id="seconds"></span></div>
-    ${moveRow(s.partner)}<form id="answer-form" class="answer-row" autocomplete="off"><input class="field-input" id="answer" aria-label="Your answer" placeholder="Your answer…" maxlength="120" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="key" id="submit" type="submit">Answer</button></form>
+    ${moveRow(s.partner)}<form id="answer-form" class="answer-row" autocomplete="off"><label for="answer">Your answer</label><input class="field-input" id="answer" maxlength="120" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><span class="answer-controls"><button class="key" id="submit" type="submit">Answer</button><span id="tries" class="try-pips"></span></span></form><p id="try-status" class="try-status" role="status"></p>
     ${s.escaping ? '<p class="era">It’s getting away…</p>' : ""}</section>`;
   frame(s.difficulty, "battle", s.partner.id, s.hp ? s.opponent.id : null);
+  paintTries(r.triesLeft);
   movesUI = controlMoves(s, error);
   writePrompt(r.text);
   $("#answer").value = storage.read("draft:" + s.id + ":" + s.index, "");
@@ -620,6 +697,7 @@ function battleRound(s) {
       sec = Math.min(rules().ROUND_SECONDS, Math.max(0, Math.ceil(ms / 1000)));
     if (sec !== lastTick) {
       lastTick = sec;
+      sound.battle({hits:s.hits, hp:s.hp, secondsLeft:sec});
       $("#seconds").textContent = sec + "s";
       const bar = $(".time-bar");
       bar.className =
@@ -630,12 +708,35 @@ function battleRound(s) {
     }
     if (ms <= 0) {
       $("#submit").disabled = true;
-      if (ms < -(rules().GRACE_SECONDS * 1000 + 25) && !pending) syncRun();
+      if (!pending) void syncRun();
     }
   }
   clock = window.setInterval(tick, 150);
   tick();
   focus("#answer");
+}
+function paintTries(count) {
+  const pips = $("#tries");
+  if (!pips) return;
+  pips.setAttribute("role", "img");
+  pips.setAttribute("aria-label", count + (count === 1 ? " try left" : " tries left"));
+  pips.innerHTML = Array.from({length:rules().ATTEMPTS_PER_ROUND}, (_, i) =>
+    '<i aria-hidden="true" class="' + (i < count ? "full" : "") + '"></i>').join("");
+}
+function tryResponse(response) {
+  const {status, triesLeft} = response;
+  const input = $("#answer");
+  run.round.triesLeft = triesLeft;
+  paintTries(triesLeft);
+  if (status === "empty" || status === "throttled") { input.focus(); return; }
+  const line = $("#try-status");
+  if (status === "repeat") line.textContent = "Already tried that.";
+  else {
+    line.textContent = triesLeft === 1 ? "Last try." : "Not quite. " + triesLeft + " tries left.";
+    shakeWrong(input);
+    sound.play("wrong");
+  }
+  input.value = ""; storage.remove("draft:" + run.id + ":" + run.index); input.focus();
 }
 function stopRound() {
   clearInterval(clock);
@@ -654,7 +755,9 @@ async function syncRun() {
       s.phase === "active" &&
       s.index === run.index
     ) {
-      deadline = performance.now() + s.round.deadline - s.now;
+      deadline = Math.min(deadline, performance.now() + s.round.deadline - s.now);
+      run.round.triesLeft = s.round.triesLeft;
+      paintTries(s.round.triesLeft);
       return;
     }
     showState(
@@ -680,8 +783,14 @@ async function operation(endpoint, data, animate) {
   try {
     const s = await api(path() + endpoint, data);
     if (g !== serial) return;
-    if (endpoint === "/answer")
-      storage.save("draft:" + s.id + ":" + data.index, "");
+    if (endpoint === "/answer") {
+      if (!s.phase) {
+        tryResponse(s);
+        if (button.isConnected) button.disabled = performance.now() >= deadline;
+        return;
+      }
+      storage.remove("draft:" + s.id + ":" + data.index);
+    }
     showState(s, animate);
   } catch (err) {
     if (g === serial) {
@@ -697,7 +806,7 @@ function startRound(i) {
   return operation("/start", { index: i }, false);
 }
 function commitAnswer() {
-  if (screen === "battle" && !pending && performance.now() < deadline)
+  if (screen === "battle" && !pending && $("#answer").value.trim() && performance.now() < deadline)
     void operation(
       "/answer",
       {
@@ -724,77 +833,61 @@ function settle() {
     );
 }
 function feedback(s, animate) {
-  const previousHeight =
-    screen === "battle" ? $(".battle-box")?.offsetHeight : 0;
   screen = "feedback";
   const outcome = s.history.at(-1),
     hit = outcome.status === "hit",
     tier = rules().TIERS.find((t) => t.points === outcome.points);
-  const ko = hit && s.hits === rules().HITS_TO_KO,
-    bonus = s.hits > rules().HITS_TO_KO || (!hit && s.hp === 0);
-  const attack = hit
-    ? outcome.move
-      ? s.partner.name + " used " + outcome.move.name + "!"
-      : s.partner.name + " attacked!"
-    : s.partner.name + "'s attack missed!";
-  const message = hit
-    ? bonus
-      ? "Bonus answer scored."
-      : tier.message
-    : outcome.status === "timeout"
-      ? "Time ran out."
-      : outcome.submitted?.trim()
-        ? "That answer missed."
-        : "No answer this round.";
-  const detail = ko
-    ? `Wild ${s.opponent.name} fainted! +${s.ko} KO bonus.`
-    : s.complete && s.hp
-      ? `Wild ${s.opponent.name} got away…`
-      : s.escaping
-        ? "It’s getting away…"
-        : hit
-          ? bonus
-            ? `Wild ${s.opponent.name} already fainted.`
-            : `${s.partner.name} landed a hit.`
-          : s.hp
-            ? `${s.opponent.name} struck back.`
-            : `${s.partner.name} holds the field.`;
+  const attack = hit ? (outcome.move ? s.partner.name + " used " + outcome.move.name + "!" :
+    s.partner.name + " attacked!") : s.partner.name + "'s attack missed!";
+  const message = hit ? tier.message : outcome.status === "timeout" ? "Time ran out." : "Out of tries.";
+  const detail = s.escaping ? "It’s getting away…" :
+    hit ? s.partner.name + " landed a hit." : s.opponent.name + " struck back.";
   main.innerHTML =
     nameplate(s) +
-    `<section class="battle-box round-panel ${animate && motion() ? "playing-move" : ""}"><div class="battle-top"><span>${esc(outcome.category)}</span><span class="round-number">${bonus ? "Bonus round · " : ""}${s.index}/${rules().ROUNDS}</span>${pips(s)}</div>
+    `<section class="battle-box round-panel ${animate ? "playing-move" : ""}"><div class="battle-top"><span>${esc(outcome.category)}</span><span class="round-number">${s.index}/${rules().ROUNDS}</span>${pips(s)}</div>
     <div class="hit-line">${gem(tier)} ${esc(tier?.label || "Miss")} · +${outcome.points} pts</div>
     <div role="log" aria-live="polite"><h1 class="verdict" tabindex="-1">${esc(attack)}</h1><p id="attack-stage">${esc(message)}</p><p class="feedback-caption">${outcome.entry ? esc(outcome.entry.name) + " · " : ""}${esc(detail)}</p></div>
     <p class="era">${outcome.valid_count} valid answers${hit ? " · " + (outcome.basis === "observed" ? "Scored from Daily picks" : "Scored by estimated familiarity") : ""}</p>
-    <div class="button-row">${key("next", (s.complete ? "See result" : "Next round") + " " + icon("right"), "hot")}<strong>${s.total} pts</strong></div></section>`;
-  if (previousHeight)
-    $(".round-panel").style.minHeight =
-      `min(${previousHeight}px, calc(100% - 72px))`;
-  const target =
-    (s.hp > 0 && !s.complete) || (animate && !bonus && (ko || s.hp > 0));
-  frame(s.difficulty, "battle", s.partner.id, target ? s.opponent.id : null);
+    <div class="button-row">${key("next", "Next round" + " " + icon("right"), "hot")}<strong>${s.total} pts</strong></div></section>`;
+  frame(s.difficulty, "battle", s.partner.id, s.opponent.id);
   if (animate) {
-    field.play(
-      hit,
-      outcome.points,
-      ko,
-      !bonus,
-      s.complete && s.hp > 0,
-      outcome.move?.key,
-      settle,
-    );
-    if (motion()) {
-      const stage = $("#attack-stage");
-      ending = window.setTimeout(() => {
-        stage.closest(".battle-box")?.classList.remove("playing-move");
-      }, 600);
-    }
-    blip(hit, outcome.points >= 75, outcome.move?.key);
-    animation = window.setTimeout(settle, 1150);
+    field.play(hit, outcome.points, false, true, false, outcome.move?.key, settle);
+    if (hit && outcome.move) sound.play("move", outcome.move.key);
+    sound.play(hit ? "hit" : "miss", tier?.label);
+    animation = window.setTimeout(settle, 1100);
   }
-  $("#next").onclick = () =>
-    s.complete ? go("result/" + s.id) : startRound(s.index + 1);
+  $("#next").onclick = () => startRound(s.index + 1);
   tell(attack + " " + message + " " + detail);
   focus("#next");
+}
+function terminal(s) {
+  const outcome = s.history.at(-1), win = s.hp === 0;
+  const message = "Wild " + s.opponent.name + (win ? " fainted!" : " got away…");
+  screen = win ? "ko" : "loss";
+  main.innerHTML = nameplate(s) + '<section class="battle-box round-panel terminal-panel"><div class="battle-top">' +
+    esc(s.partner.name) + ' · ' + s.history.length + '/' + rules().ROUNDS +
+    '</div><h1 class="verdict" role="status">' + esc(message) + '</h1><p class="feedback-caption">' +
+    esc(outcome.status === "hit" ? (outcome.entry?.name || "") + " · +" + outcome.points + " pts" :
+      s.partner.name + "'s attack missed!") + '</p><div class="button-row">' + key("next","Skip","quiet") + '</div></section>';
+  frame(s.difficulty, "terminal", s.partner.id, s.opponent.id);
+  const generation = serial;
+  let finished = false;
+  const finish = () => {
+    if (finished || generation !== serial) return;
+    finished = true; terminalSkip = null; clearTimeout(animation);
+    field.settle(); nextState = s;
+    history.replaceState(null, "", "#result/" + s.id);
+    void route();
+  };
+  terminalSkip = finish; $("#next").onclick = finish;
+  if (outcome.status === "hit") {
+    sound.play("move", outcome.move?.key); sound.play("hit", outcome.tier);
+    field.play(true, outcome.points, false, true, false, outcome.move?.key, () => {});
+  } else sound.play("miss");
+  animation = window.setTimeout(() => {
+    if (!finished && serial === generation) field.terminal(win ? "ko" : "loss", finish);
+  }, outcome.status === "hit" ? 360 : 60);
+  tell(message); focus("#next");
 }
 function showState(s, animate = false) {
   stopRound();
@@ -802,8 +895,8 @@ function showState(s, animate = false) {
   field.settle();
   run = s;
   installGuard(s);
-  record(s);
-  if (s.phase === "intro") intro(s);
+  if (s.complete) terminal(s);
+  else if (s.phase === "intro") intro(s);
   else if (s.phase === "active") battleRound(s);
   else feedback(s, animate);
 }
@@ -816,51 +909,72 @@ function historyRow(r) {
     <p>${esc(r.prompt)}</p><p>${r.valid_count} valid answers · Your answer · ${esc(r.submitted || r.entry?.name || "—")}</p><p>Common picks · ${top}</p>
     <p><a href="${esc(r.sources[0])}" target="_blank" rel="noreferrer">Prompt source</a>${r.basis ? " · " + (r.basis === "fame" ? "Familiarity estimate" : "Observed Daily picks") : ""}</p></details>`;
 }
-function result(s) {
+async function evolutions(container, generation, runId = null) {
+  let event = profile.events?.find(e => !runId || e.runId === runId);
+  if (!event) return;
+  const [{presentEvolution}, data] = await Promise.all([import("./evolution.js"),
+    selectedDex || api("/api/battle/pokedex")]);
+  selectedDex = data;
+  const species = id => data.species.find(item => item.id === id);
+  while (event && generation === serial) {
+    screen = "evolution"; world.dataset.screen = screen;
+    await presentEvolution(container, event, {species, choose: async (id,toSpeciesId) => {
+      const updated = await account("evolutions/" + encodeURIComponent(id) + "/choice", {toSpeciesId});
+      return updated.events.find(e => e.id === id);
+    }});
+    if (generation !== serial) return;
+    await account("evolutions/" + encodeURIComponent(event.id) + "/seen", {});
+    event = profile.events.find(e => !runId || e.runId === runId);
+  }
+  roster = await api("/api/battle/partners");
+}
+async function result(s, gen) {
   screen = "result";
-  run = s;
-  installGuard(s);
-  record(s);
-  const win = s.hp === 0,
-    who = s.opponent.name;
-  const label = s.mode === "daily" ? "Daily #" + s.number : "Unlimited";
+  run = s; installGuard(s);
+  const win = s.hp === 0, who = s.opponent.name;
+  const label = s.mode === "daily" ? "Daily #" + s.number : UNLIMITED;
   const tier = rules().DIFFICULTIES[s.difficulty].label;
-  main.innerHTML = `<section class="screen"><div class="sheet result-sheet"><div class="sheet-heading"><div><p class="kicker">${esc(label)} · ${esc(tier)}</p>
+  const saved = s.result || {}, root = s.partner.rootSpeciesId;
+  const form = () => profile.partners?.find(row => row.rootSpeciesId === root)?.currentSpeciesId || s.partner.id;
+  const rows = [[s.answerPoints,"Answers +" + s.answerPoints], [s.ko,"KO +" + s.ko],
+    [s.speedBonus,"Rounds saved: " + s.roundsSaved + ", +" + s.speedBonus],
+    [s.perfectBonus,"Perfect KO +" + s.perfectBonus]];
+  if (saved.archived && s.total !== rows.reduce((sum,row) => sum + Number(row[0]),0)) {
+    const old = s.total - rows.reduce((sum,row) => sum + Number(row[0]),0);
+    rows.push([old, "Historical bonus +" + old]);
+  }
+  main.innerHTML = `<section class="screen result-main"><div class="sheet result-sheet"><div class="sheet-heading"><div><p class="kicker">${esc(label)} · ${esc(tier)}</p>
     <h1>Wild ${esc(who)} ${win ? "fainted!" : "got away…"}</h1></div>${icon(win ? "flag" : "grass")}</div>
-    <div class="scroll-pane" tabindex="0" aria-label="Battle result"><div class="result-actor">${frontImage(s.partner.id, s.partner.animated)}<div class="result-score">${s.total} pts</div></div>
-    <div class="score-list"><span>Answers +${s.total - s.ko - s.flawless}</span><span>KO +${s.ko}</span><span>Flawless +${s.flawless}</span></div>
-    <div class="gem-strip" aria-label="Seven round results">${s.history.map((r) => `<span role="img" aria-label="Round ${r.index}: ${esc(r.tier || "miss")}">${gem(rules().TIERS.find((t) => t.points === r.points))}</span>`).join("")}</div>
-    ${s.history.map(historyRow).join("")}</div>
-    <div class="button-row">${key("share", icon("copy") + " Copy result", "hot")}${action("daily", "Other difficulty")}${action("unlimited", "Unlimited")}${action("pokedex", "POKÉDEX")}</div>
-    <p class="era reset-clock"></p></div></section>`;
-  $("#share").onclick = async () => {
-    const text =
-      `PokeGuess ${label} · ${tier} · ${win ? "Victory" : "Escape"} ${s.hits}/${rules().ROUNDS} · ${s.total} pts\n` +
-      s.history
-        .map(
-          (r) =>
-            rules().TIERS.find((t) => t.points === r.points)?.square || "⬛",
-        )
-        .join("");
-    try {
-      await navigator.clipboard.writeText(text);
-      $("#share").textContent = "Copied";
-      tell("Result copied.");
-    } catch {
-      openDialog(
-        "Copy result",
-        '<textarea id="copy-caption" class="field-input" readonly></textarea>',
-      );
-      $("#copy-caption").value = text;
-      $("#copy-caption").select();
-    }
-  };
-  frame(s.difficulty, "result", s.partner.id, null);
-  watchReset();
-  focus("#share");
+    <div class="scroll-pane" tabindex="0" aria-label="Battle result"><div class="result-actor"><span id="result-partner">${frontImage(form(),true)}</span><div class="result-score">0 pts</div></div>
+    <div class="score-list">${rows.map(([value,caption]) => '<span data-points="' + value + '" hidden>' + esc(caption) + '</span>').join("")}</div>
+    ${saved.archived ? "" : '<div class="xp-progress" hidden><strong id="xp-award"></strong> <span id="xp-levels"></span><progress aria-label="Partner level progress"></progress></div>'}
+    <div class="gem-strip" aria-label="${s.history.length} played rounds">${s.history.map(r => '<span role="img" aria-label="Round ' + r.index + ': ' + esc(r.tier || 'miss') + '">' + gem(rules().TIERS.find(t => t.points === r.points)) + '</span>').join("")}</div>
+    ${s.history.map(historyRow).join("")}</div><div class="button-row" id="result-buttons">${key("skip-tally","Skip tally","quiet")}</div>
+    <p class="era reset-clock"></p></div></section><div id="evolution-slot" hidden></div>`;
+  frame(s.difficulty, "result", null, null);
+  const presentation = tally($(".result-sheet"), s, rules());
+  stopPresentation = presentation.finish;
+  await presentation.completed;
+  if (gen !== serial) return;
+  stopPresentation = null;
+  if (profile.events.some(e => e.runId === s.id)) {
+    const slot = $("#evolution-slot");
+    $(".result-main").hidden = true; slot.hidden = false;
+    await evolutions(slot, gen, s.id);
+    if (gen !== serial) return;
+    slot.hidden = true; slot.replaceChildren(); $(".result-main").hidden = false;
+    $("#result-partner").innerHTML = frontImage(form(), true);
+    screen = "result"; frame(s.difficulty, "result", null, null);
+  }
+  $("#result-buttons").innerHTML = key("share",icon("copy") + " Copy result","hot") +
+    action("daily","Other difficulty") + action("unlimited",UNLIMITED) + action("pokedex","Pokédex");
+  bindResultCopy($("#share"), s.share, openDialog, tell);
+  watchReset(); focus("#share");
 }
 async function route() {
   const gen = ++serial;
+  terminalSkip = null;
+  stopPresentation?.(); stopPresentation = null;
   homeCompanion?.dispose();
   homeCompanion = null;
   stopRound();
@@ -873,13 +987,21 @@ async function route() {
   const parts = location.hash.slice(1).split("/"),
     [page, id, tier] = parts;
   try {
-    if (!home || !page || page === "play" || page === "difficulty")
+    if (!home || !page || page === "play" || page === "difficulty" || offline)
       await refreshHome();
     if (gen !== serial) return;
-    if (!storage.read("trainer", null)) {
-      showHome();
-      nameDialog(true, () => void route());
-      return;
+    if (offline) { guardId = null; showHome(); return; }
+    if (!profile.trainerName) {
+      showHome(); nameDialog(true, () => void route()); return;
+    }
+    if (!profile.activePartner) { showHome(); firstPartner(); return; }
+    if (page !== "result" && page !== "battle" && profile.events?.length) {
+      screen = "evolution"; main.innerHTML = '<div id="evolution-slot"></div>';
+      frame("home", "setup", null, null);
+      await evolutions($("#evolution-slot"), gen);
+      if (gen !== serial) return;
+      await refreshHome();
+      if (gen !== serial) return;
     }
     if (page !== "battle") guardId = null;
     if (page === "journal") {
@@ -908,12 +1030,15 @@ async function route() {
           : await api("/api/battle/runs/" + encodeURIComponent(id));
       nextState = null;
       if (gen !== serial) return;
-      if (s.complete) result(s);
-      else showState(s);
+      if (s.complete) {
+        await account("me");
+        if (gen === serial) await result(s,gen);
+      } else showState(s);
     } else if (page === "pokedex") {
       screen = "pokedex";
       frame("home", "setup", null, null);
-      await showPokedex(main, openDialog, () => gen === serial);
+      await account("me");
+      if (gen === serial) await showPokedex(main, openDialog, () => gen === serial, profile);
     } else if (page === "run" && id) {
       const { legacy } = await import("./legacy-result.js");
       if (gen === serial) {
@@ -930,12 +1055,11 @@ async function route() {
     frame("home", "setup", null, null);
   }
 }
-$("#home-key").innerHTML = icon("house") + " HOME";
+$("#home-key").innerHTML = icon("house") + " Home";
 $("#home-key").onclick = () => go("play");
 $("#menu").innerHTML = icon("menu");
 $("#settings").innerHTML = icon("settings");
 syncSound();
-paintMotion();
 viewport();
 $(".loading").insertAdjacentHTML("afterbegin", icon("ball"));
 $("#menu").onclick = menu;
@@ -954,7 +1078,11 @@ dialog.addEventListener("close", () => {
     dialog.classList.remove("partner-modal");
     $("#dialog-body").replaceChildren();
   }
-  if (opener?.isConnected) opener.focus({ preventScroll: true });
+  if (!dialog.open) {
+    $("#dialog-body").replaceChildren();
+    sound.play("menu-close");
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  }
 });
 dialog.addEventListener("click", (e) => {
   if (e.target === dialog) {
@@ -965,7 +1093,7 @@ dialog.addEventListener("click", (e) => {
       e.clientY < b.top ||
       e.clientY > b.bottom
     )
-      dialog.close();
+      $("#close")?.click();
   }
 });
 $("#wipe").onclick = finishWipe;
@@ -973,11 +1101,11 @@ document.addEventListener(
   "keydown",
   (e) => {
     if (!$("#wipe").hidden) {
-      e.preventDefault();
       finishWipe();
-      return;
     }
     if (dialog.open) return;
+    if (terminalSkip && ["Enter"," "].includes(e.key)) { e.preventDefault(); terminalSkip(); return; }
+    if (stopPresentation && ["Enter"," "].includes(e.key)) { e.preventDefault(); stopPresentation(); return; }
     if (
       screen === "home" &&
       e.key === "Enter" &&
@@ -1001,7 +1129,13 @@ document.addEventListener(
   },
   true,
 );
-world.addEventListener("pointerdown", () => {
+world.addEventListener("pointerdown", (e) => {
+  if (dialog.open) return;
+  if (!$("#wipe").hidden) finishWipe();
+  if (e.target instanceof Element && !e.target.closest("button,a,input,summary")) {
+    if (terminalSkip) terminalSkip();
+    if (stopPresentation) stopPresentation();
+  }
   if (screen === "battle") finishTyping();
   if (screen === "feedback") settle();
 });
@@ -1024,9 +1158,14 @@ document.addEventListener("visibilitychange", () => {
   document.documentElement.classList.toggle("paused", document.hidden);
   if (!document.hidden && screen === "battle") syncRun();
 });
-preference.addEventListener("change", paintMotion);
 window.visualViewport?.addEventListener("resize", viewport);
 window.addEventListener("resize", viewport);
+document.addEventListener("click", e => {
+  if (e.target instanceof Element && e.target.closest("button")) sound.play("button");
+});
+window.addEventListener("online", () => { if (offline) void route(); });
+window.addEventListener("offline", () => { if (screen === "home") void route(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 void route();
 
 installGlyphs(document.body);
