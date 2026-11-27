@@ -24,6 +24,39 @@ async function click(page, selector) {
   }
 }
 const me = page => page.evaluate(async () => (await fetch("/api/v1/me")).json());
+async function finishEscapingBattle(page) {
+  const escape = "It’s getting away… You can still score.";
+  await click(page,"[data-action=unlimited]"); await click(page,"[data-diff=easy]");
+  await click(page,"#confirm"); await click(page,"#begin");
+  for (let i = 1; i <= 7; i++) {
+    await visible(page,"#answer"); await visible(page,".nameplate");
+    if (i <= 4) {
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        await page.locator("#answer").fill("no such answer " + attempt);
+        await click(page,"#submit");
+        if (attempt < 3) {
+          await page.waitForFunction(count => document.querySelector("#tries")?.getAttribute("aria-label")?.startsWith(String(count)), 3-attempt);
+          await pause(420);
+        }
+      }
+    } else {
+      assert((await page.locator(".round-panel").textContent()).includes(escape));
+      const prompt = await page.locator(".typed").getAttribute("aria-label");
+      const q = questions.find(question => question.text === prompt);
+      await page.locator("#answer").fill(facts[q.answers[0]].name); await click(page,"#submit");
+    }
+    if (i < 7) {
+      await visible(page,".verdict");
+      if (i >= 4) assert((await page.locator(".feedback-caption").textContent()).includes(escape));
+      await click(page,"#next");
+    }
+  }
+  await visible(page,".terminal-panel");
+  assert((await page.locator(".terminal-panel").textContent()).includes("got away"));
+  await click(page,"#next"); await visible(page,"#share");
+  assert.equal(await page.locator(".history-line").count(),7);
+  assert(Number((await page.locator("#xp-award").textContent()).match(/\d+/)[0]) > 0);
+}
 async function exercise(origin, browser) {
   const device = await browser.newContext({viewport:{width:390,height:844}});
   const errors = [];
@@ -94,6 +127,7 @@ async function exercise(origin, browser) {
   assert.equal(await page.locator(".history-line").count(), 4);
   assert.match(await page.locator(".score-list").textContent(), /Rounds saved: 3, \+150/);
   assert.match(await page.locator("#xp-award").textContent(), /XP \+\d+/);
+  await finishEscapingBattle(page);
   await click(page,"#settings"); await click(page,"#save-progress"); await click(page,"#confirm-progress");
   const code = await page.locator("#save-code").inputValue();
   assert.match(code,/^[A-Z2-7]{4}(-[A-Z2-7]{4}){4}$/);
@@ -145,7 +179,7 @@ async function main() {
     browser = await chromium.launch({headless:true, executablePath:process.env.POKEGUESS_CHROME ||
       (process.platform === "win32" ? "C:/Program Files/Google/Chrome/Application/chrome.exe" : undefined)});
     await exercise(origin,browser);
-    console.log("Passed: onboarding, saved family switching, retries, four-turn KO, XP tally, interrupted branch choice, recovery on a second device, reset and typed deletion.");
+    console.log("Passed: onboarding, saved families, retries, four-turn KO, XP, interrupted branch choice, scoring through a seven-round loss, two-device recovery, reset and typed deletion.");
   } finally {
     await browser?.close();
     if (server.exitCode === null) { const exit = once(server,"exit"); server.kill(); await exit; }

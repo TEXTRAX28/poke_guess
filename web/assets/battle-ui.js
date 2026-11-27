@@ -28,7 +28,7 @@ import {
 } from "./battle-client.js";
 
 const main = $("#main"),
-  dialog = $("#dialog"),
+  dialog = $("dialog"),
   world = $("#world");
 const field = new Field($("#landscape"));
 let home,
@@ -40,7 +40,6 @@ let home,
   pending = false,
   clock = 0,
   typing = 0,
-  ending = 0,
   animation = 0,
   wipeTimer = 0;
 let nextState,
@@ -56,6 +55,7 @@ let stopPresentation;
 let terminalSkip;
 const privacy = "A random session cookie connects this device to your private player ID. The server stores your trainer name, partners and XP, Pokédex, battle history and, if you save progress, a recovery-code hash. Other players cannot see this data. Shared results omit your name. There are no leaderboards.";
 const rules = () => home.rules;
+const escapingMessage = "It’s getting away… You can still score.";
 const path = () => "/api/battle/runs/" + encodeURIComponent(run.id);
 let guardId = null;
 function installGuard(s) {
@@ -111,8 +111,6 @@ const go = (hash) => {
   if (location.hash === "#" + hash) void route();
   else location.hash = hash;
 };
-const on = (selector, event, handler) =>
-  $(selector)?.addEventListener(event, handler);
 function focus(selector) {
   if (!dialog.open) $(selector)?.focus({ preventScroll: true });
 }
@@ -676,8 +674,8 @@ function battleRound(s) {
     <h1 class="typed" aria-label="${esc(r.text)}"><span class="reserve" aria-hidden="true">${esc(r.text)}</span><span id="typed" aria-hidden="true"></span></h1>
     <p class="era">${esc(r.era)}</p><div class="clock-line">${icon("timer")}<span class="time-bar" aria-hidden="true">${"<i></i>".repeat(rules().ROUND_SECONDS)}</span><span id="seconds"></span></div>
     ${moveRow(s.partner)}<form id="answer-form" class="answer-row" autocomplete="off"><label for="answer">Your answer</label><input class="field-input" id="answer" maxlength="120" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><span class="answer-controls"><button class="key" id="submit" type="submit">Answer</button><span id="tries" class="try-pips"></span></span></form><p id="try-status" class="try-status" role="status"></p>
-    ${s.escaping ? '<p class="era">It’s getting away…</p>' : ""}</section>`;
-  frame(s.difficulty, "battle", s.partner.id, s.hp ? s.opponent.id : null);
+    ${s.escaping ? '<p class="era">' + escapingMessage + '</p>' : ""}</section>`;
+  frame(s.difficulty, "battle", s.partner.id, s.opponent.id);
   paintTries(r.triesLeft);
   movesUI = controlMoves(s, error);
   writePrompt(r.text);
@@ -741,7 +739,6 @@ function tryResponse(response) {
 function stopRound() {
   clearInterval(clock);
   clearInterval(typing);
-  clearTimeout(ending);
 }
 async function syncRun() {
   if (pending || !run) return;
@@ -840,7 +837,7 @@ function feedback(s, animate) {
   const attack = hit ? (outcome.move ? s.partner.name + " used " + outcome.move.name + "!" :
     s.partner.name + " attacked!") : s.partner.name + "'s attack missed!";
   const message = hit ? tier.message : outcome.status === "timeout" ? "Time ran out." : "Out of tries.";
-  const detail = s.escaping ? "It’s getting away…" :
+  const detail = s.escaping ? escapingMessage :
     hit ? s.partner.name + " landed a hit." : s.opponent.name + " struck back.";
   main.innerHTML =
     nameplate(s) +
@@ -1074,11 +1071,8 @@ document.addEventListener("click", (e) => {
   }
 });
 dialog.addEventListener("close", () => {
-  if (!dialog.open && dialog.classList.contains("partner-modal")) {
-    dialog.classList.remove("partner-modal");
-    $("#dialog-body").replaceChildren();
-  }
   if (!dialog.open) {
+    dialog.classList.remove("partner-modal");
     $("#dialog-body").replaceChildren();
     sound.play("menu-close");
     if (opener?.isConnected) opener.focus({ preventScroll: true });
