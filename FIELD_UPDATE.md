@@ -1,13 +1,15 @@
-# PokeGuess field update
+# PokeGuess field update, round two
+
+This report records the round-two release. Round four adds private server profiles, evolved partners and played-round scoring. [Current rules and verification](ROUND4_REPORT.md)
 
 The home field now has one trainer house and a companion you can change before a battle. Each round stays on the same field while the selected move plays. The personal Pokédex counts Pokémon species you have identified.
 
 ## Play and navigation
 
-- Enter a name at the first visit or choose Skip to use **Trainer**. Settings lets you change it. Names stay in local storage. Sharing includes the battle score, difficulty and seven result squares.
+- Round two saved trainer names in browser storage. Round four imports the name into the private profile. Sharing includes the battle score, difficulty and one square per played round.
 - Tap the home partner or press Enter or Space for one of three reactions. The courtyard’s change button opens the same searchable roster as battle setup. [Current courtyard and screenshots](ROUND3_REPORT.md)
 - HOME and browser Back open the same confirmation during a battle. STAY has initial focus. Leaving Daily preserves its original deadline. Coming back to an expired round records zero points and offers the next round. Leaving Unlimited closes that run.
-- Use Tab to reach the move group and arrows to change its selection. Alt+1/2/3 works while typing. Submitting locks the choice. A successful move leads into the rarity message. A miss leads into the opponent’s dodge and counterattack. After the knockout, the partner continues alone.
+- Use Tab to reach the move group and arrows to change its selection. Alt+1/2/3 works while typing. Submitting locks the choice. A successful move leads into the rarity message. A miss leads into the opponent’s dodge and counterattack.
 
 ## Art, typography and data
 

@@ -1,6 +1,6 @@
-# PokeGuess battle release
+# Original PokeGuess battle release
 
-The preview opens in a pixel meadow with the saved partner and a single Daily entry button. A run continues in that same field from the opponent’s arrival to the last answer. The fourth accepted answer knocks out the opponent immediately. Remaining rounds still earn points. Easy uses a meadow, Medium a forest and Hard a dusk field.
+This report preserves the original release's measured scores. Its meadow, forest and dusk fields carried a run from the opponent's arrival to the last answer. Round four ends a victory at the fourth hit and keeps losing battles playable through round seven. [Current scoring and verification](ROUND4_REPORT.md)
 
 ## What passed
 

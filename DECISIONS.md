@@ -9,6 +9,9 @@
 - With 100 XP per level, levels 16, 20 and 36 require 1,500, 1,900 and 3,500 total XP. At 450 XP per Daily victory that is four, five and eight wins from level one. The gap from exactly level 16 to 36 is 2,000 XP, or five wins at that score. The run’s starting family receives the award even if the player has since switched partners.
 - Keep pixel button hit areas fixed when a pointer enters or presses. In the round-three build a press near the top edge could move the button out from under the pointer before release. Apply pressed feedback inside the hit area.
 - Use PokeGuess Field for player text. The face adapts the OFL-licensed DotGothic16 with an open C, different forms for i, l and I, a slashed zero and distinct 1, 7 and 8. Compare the actual question and button strings at 16, 18, 20 and 24 pixels. The extra bundled glyphs keep unusual names in the same pixel style. [Specimen](docs/font-specimen.html) · [Checks and licence sources](docs/font-checklist.json)
+- Give Daily battles full-score XP and Unlimited games half-score XP, rounded down. The 1,000-XP UTC practice cap belongs to the player across all families. Reset preserves the minimum Daily and allowance records that enforce these limits. Recovery transfers a device to a private player profile.
+- Generate music and effects from original patterns in one browser audio context. The two Settings switches independently control melodic cues and effects. Use a 300 ms crossfade for track changes and keep the evolution silhouettes at two changes per second. [Audio score](docs/audio.md)
+- Frame both battle sprites using their actual opaque bounds, the available field above the question panel and the controls around it. The result keeps XP and level visible while its detailed history can scroll.
 
 ## Second field update
 

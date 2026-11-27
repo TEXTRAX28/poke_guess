@@ -39,6 +39,19 @@ An HttpOnly cookie holds a random session token that identifies your player acco
 
 Save progress gives you a recovery code to keep privately. Restore progress opens the same account on another browser. Reset game erases your progress and keeps finished Dailies closed. Delete my data removes the account and its linked records. Aggregate question frequencies carry no player identifier. You can download your records from `GET /api/v1/me/export` while signed into the game.
 
+## Try an evolution locally
+
+Start the source checkout with `POKEGUESS_ENV=development`, an empty `DATABASE_URL` and `POKEGUESS_DB=var/evolution-preview.sqlite3`. Choose Charmander in a fresh test profile. Open `/api/v1/me` on the same local address and copy the profile's `id`. In a second terminal with the project's Python environment active, run the following commands with that ID.
+
+```powershell
+$env:POKEGUESS_ENV='development'
+$env:DATABASE_URL=''
+$env:POKEGUESS_DB='var/evolution-preview.sqlite3'
+npm run dev:set-xp -- --player "ID_FROM_YOUR_LOCAL_PROFILE" --root 4 --xp 1490
+```
+
+Finish a battle earning at least 10 XP to see Charmeleon. To try a branch, choose a fresh Eevee family, use `--root 133 --xp 1890`, then earn 10 XP. The same development server offers a daily reset in Settings and an audio room at `/dev/audio.html`.
+
 ## Build and verify
 
 The release includes the source-checked question bank and local assets. With the development environment activated, run the following from the repository.
@@ -53,8 +66,10 @@ npm test
 npm run validate:prompts
 npm run validate:partners
 npm run build
+npm run test:audio
 npm run test:browser
 npm run test:courtyard
+node scripts/progress-journey.cjs
 ```
 
 The build writes `dist/pokeguess.zip`. Extract it and run `python run.py` after installing its Python requirements. The browser check uses the ZIP, a disposable SQLite database, a clean Chrome profile and a live 25-second timer. Set `POKEGUESS_CHROME` if Chrome is installed elsewhere. To refresh the screenshots and measurement file, run `node scripts/browser-smoke.cjs --evidence`.
