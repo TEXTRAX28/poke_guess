@@ -1,0 +1,4599 @@
+{
+  "screens": [
+    "trainer-name-360x640.png",
+    "trainer-name-390x844.png",
+    "trainer-name-768x1024.png",
+    "trainer-name-1440x900.png",
+    "first-partner-360x640.png",
+    "first-partner-390x844.png",
+    "first-partner-768x1024.png",
+    "first-partner-1440x900.png",
+    "home-360x640.png",
+    "home-390x844.png",
+    "home-768x1024.png",
+    "home-1440x900.png",
+    "settings-360x640.png",
+    "settings-390x844.png",
+    "settings-768x1024.png",
+    "settings-1440x900.png",
+    "menu-360x640.png",
+    "menu-390x844.png",
+    "menu-768x1024.png",
+    "menu-1440x900.png",
+    "difficulty-360x640.png",
+    "difficulty-390x844.png",
+    "difficulty-768x1024.png",
+    "difficulty-1440x900.png",
+    "partner-360x640.png",
+    "partner-390x844.png",
+    "partner-768x1024.png",
+    "partner-1440x900.png",
+    "encounter-360x640.png",
+    "encounter-390x844.png",
+    "encounter-768x1024.png",
+    "encounter-1440x900.png",
+    "battle-360x640.png",
+    "battle-390x844.png",
+    "battle-768x1024.png",
+    "battle-1440x900.png",
+    "wrong-try-360x640.png",
+    "wrong-try-390x844.png",
+    "wrong-try-768x1024.png",
+    "wrong-try-1440x900.png",
+    "last-try-360x640.png",
+    "last-try-390x844.png",
+    "last-try-768x1024.png",
+    "last-try-1440x900.png",
+    "miss-360x640.png",
+    "miss-390x844.png",
+    "miss-768x1024.png",
+    "miss-1440x900.png",
+    "battle-partner-charmander-360x640.png",
+    "battle-partner-charmander-390x844.png",
+    "battle-partner-charmander-768x1024.png",
+    "battle-partner-charmander-1440x900.png",
+    "battle-partner-gyarados-360x640.png",
+    "battle-partner-gyarados-390x844.png",
+    "battle-partner-gyarados-768x1024.png",
+    "battle-partner-gyarados-1440x900.png",
+    "battle-partner-dragonite-360x640.png",
+    "battle-partner-dragonite-390x844.png",
+    "battle-partner-dragonite-768x1024.png",
+    "battle-partner-dragonite-1440x900.png",
+    "battle-partner-steelix-360x640.png",
+    "battle-partner-steelix-390x844.png",
+    "battle-partner-steelix-768x1024.png",
+    "battle-partner-steelix-1440x900.png",
+    "accepted-360x640.png",
+    "accepted-390x844.png",
+    "accepted-768x1024.png",
+    "accepted-1440x900.png",
+    "low-hp-360x640.png",
+    "low-hp-390x844.png",
+    "low-hp-768x1024.png",
+    "low-hp-1440x900.png",
+    "ko-impact-360x640.png",
+    "ko-impact-390x844.png",
+    "ko-impact-768x1024.png",
+    "ko-impact-1440x900.png",
+    "ko-faint-360x640.png",
+    "ko-faint-390x844.png",
+    "ko-faint-768x1024.png",
+    "ko-faint-1440x900.png",
+    "ko-celebrate-360x640.png",
+    "ko-celebrate-390x844.png",
+    "ko-celebrate-768x1024.png",
+    "ko-celebrate-1440x900.png",
+    "xp-tally-360x640.png",
+    "xp-tally-390x844.png",
+    "xp-tally-768x1024.png",
+    "xp-tally-1440x900.png",
+    "result-360x640.png",
+    "result-390x844.png",
+    "result-768x1024.png",
+    "result-1440x900.png",
+    "escape-warning-360x640.png",
+    "escape-warning-390x844.png",
+    "escape-warning-768x1024.png",
+    "escape-warning-1440x900.png",
+    "loss-turn-360x640.png",
+    "loss-turn-390x844.png",
+    "loss-turn-768x1024.png",
+    "loss-turn-1440x900.png",
+    "loss-run-360x640.png",
+    "loss-run-390x844.png",
+    "loss-run-768x1024.png",
+    "loss-run-1440x900.png",
+    "loss-dust-360x640.png",
+    "loss-dust-390x844.png",
+    "loss-dust-768x1024.png",
+    "loss-dust-1440x900.png",
+    "loss-result-360x640.png",
+    "loss-result-390x844.png",
+    "loss-result-768x1024.png",
+    "loss-result-1440x900.png",
+    "evolution-intro-360x640.png",
+    "evolution-intro-390x844.png",
+    "evolution-intro-768x1024.png",
+    "evolution-intro-1440x900.png",
+    "evolution-orbs-360x640.png",
+    "evolution-orbs-390x844.png",
+    "evolution-orbs-768x1024.png",
+    "evolution-orbs-1440x900.png",
+    "evolution-morph-360x640.png",
+    "evolution-morph-390x844.png",
+    "evolution-morph-768x1024.png",
+    "evolution-morph-1440x900.png",
+    "evolution-reveal-360x640.png",
+    "evolution-reveal-390x844.png",
+    "evolution-reveal-768x1024.png",
+    "evolution-reveal-1440x900.png",
+    "evolution-arrival-360x640.png",
+    "evolution-arrival-390x844.png",
+    "evolution-arrival-768x1024.png",
+    "evolution-arrival-1440x900.png",
+    "evolution-summary-360x640.png",
+    "evolution-summary-390x844.png",
+    "evolution-summary-768x1024.png",
+    "evolution-summary-1440x900.png",
+    "home-gyarados-360x640.png",
+    "home-gyarados-390x844.png",
+    "home-gyarados-768x1024.png",
+    "home-gyarados-1440x900.png",
+    "evolution-branches-360x640.png",
+    "evolution-branches-390x844.png",
+    "evolution-branches-768x1024.png",
+    "evolution-branches-1440x900.png",
+    "timeout-360x640.png",
+    "timeout-390x844.png",
+    "timeout-768x1024.png",
+    "timeout-1440x900.png",
+    "move-tackle-360x640.png",
+    "move-tackle-390x844.png",
+    "move-tackle-768x1024.png",
+    "move-tackle-1440x900.png",
+    "move-scratch-360x640.png",
+    "move-scratch-390x844.png",
+    "move-scratch-768x1024.png",
+    "move-scratch-1440x900.png",
+    "move-slash-360x640.png",
+    "move-slash-390x844.png",
+    "move-slash-768x1024.png",
+    "move-slash-1440x900.png",
+    "move-quick-attack-360x640.png",
+    "move-quick-attack-390x844.png",
+    "move-quick-attack-768x1024.png",
+    "move-quick-attack-1440x900.png"
+  ],
+  "overlaps": [
+    "trainer-name 360x640",
+    "trainer-name 390x844",
+    "trainer-name 768x1024",
+    "trainer-name 1440x900",
+    "first-partner 360x640",
+    "first-partner 390x844",
+    "first-partner 768x1024",
+    "first-partner 1440x900",
+    "home 360x640",
+    "home 390x844",
+    "home 768x1024",
+    "home 1440x900",
+    "settings 360x640",
+    "settings 390x844",
+    "settings 768x1024",
+    "settings 1440x900",
+    "menu 360x640",
+    "menu 390x844",
+    "menu 768x1024",
+    "menu 1440x900",
+    "difficulty 360x640",
+    "difficulty 390x844",
+    "difficulty 768x1024",
+    "difficulty 1440x900",
+    "partner 360x640",
+    "partner 390x844",
+    "partner 768x1024",
+    "partner 1440x900",
+    "encounter 360x640",
+    "encounter 390x844",
+    "encounter 768x1024",
+    "encounter 1440x900",
+    "battle 360x640",
+    "battle 390x844",
+    "battle 768x1024",
+    "battle 1440x900",
+    "wrong-try 360x640",
+    "wrong-try 390x844",
+    "wrong-try 768x1024",
+    "wrong-try 1440x900",
+    "last-try 360x640",
+    "last-try 390x844",
+    "last-try 768x1024",
+    "last-try 1440x900",
+    "miss 360x640",
+    "miss 390x844",
+    "miss 768x1024",
+    "miss 1440x900",
+    "battle-partner-charmander 360x640",
+    "battle-partner-charmander 390x844",
+    "battle-partner-charmander 768x1024",
+    "battle-partner-charmander 1440x900",
+    "battle-partner-gyarados 360x640",
+    "battle-partner-gyarados 390x844",
+    "battle-partner-gyarados 768x1024",
+    "battle-partner-gyarados 1440x900",
+    "battle-partner-dragonite 360x640",
+    "battle-partner-dragonite 390x844",
+    "battle-partner-dragonite 768x1024",
+    "battle-partner-dragonite 1440x900",
+    "battle-partner-steelix 360x640",
+    "battle-partner-steelix 390x844",
+    "battle-partner-steelix 768x1024",
+    "battle-partner-steelix 1440x900",
+    "accepted 360x640",
+    "accepted 390x844",
+    "accepted 768x1024",
+    "accepted 1440x900",
+    "low-hp 360x640",
+    "low-hp 390x844",
+    "low-hp 768x1024",
+    "low-hp 1440x900",
+    "ko-impact 360x640",
+    "ko-impact 390x844",
+    "ko-impact 768x1024",
+    "ko-impact 1440x900",
+    "ko-faint 360x640",
+    "ko-faint 390x844",
+    "ko-faint 768x1024",
+    "ko-faint 1440x900",
+    "ko-celebrate 360x640",
+    "ko-celebrate 390x844",
+    "ko-celebrate 768x1024",
+    "ko-celebrate 1440x900",
+    "xp-tally 360x640",
+    "xp-tally 390x844",
+    "xp-tally 768x1024",
+    "xp-tally 1440x900",
+    "result 360x640",
+    "result 390x844",
+    "result 768x1024",
+    "result 1440x900",
+    "escape-warning 360x640",
+    "escape-warning 390x844",
+    "escape-warning 768x1024",
+    "escape-warning 1440x900",
+    "loss-turn 360x640",
+    "loss-turn 390x844",
+    "loss-turn 768x1024",
+    "loss-turn 1440x900",
+    "loss-run 360x640",
+    "loss-run 390x844",
+    "loss-run 768x1024",
+    "loss-run 1440x900",
+    "loss-dust 360x640",
+    "loss-dust 390x844",
+    "loss-dust 768x1024",
+    "loss-dust 1440x900",
+    "loss-result 360x640",
+    "loss-result 390x844",
+    "loss-result 768x1024",
+    "loss-result 1440x900",
+    "evolution-intro 360x640",
+    "evolution-intro 390x844",
+    "evolution-intro 768x1024",
+    "evolution-intro 1440x900",
+    "evolution-orbs 360x640",
+    "evolution-orbs 390x844",
+    "evolution-orbs 768x1024",
+    "evolution-orbs 1440x900",
+    "evolution-morph 360x640",
+    "evolution-morph 390x844",
+    "evolution-morph 768x1024",
+    "evolution-morph 1440x900",
+    "evolution-reveal 360x640",
+    "evolution-reveal 390x844",
+    "evolution-reveal 768x1024",
+    "evolution-reveal 1440x900",
+    "evolution-arrival 360x640",
+    "evolution-arrival 390x844",
+    "evolution-arrival 768x1024",
+    "evolution-arrival 1440x900",
+    "evolution-summary 360x640",
+    "evolution-summary 390x844",
+    "evolution-summary 768x1024",
+    "evolution-summary 1440x900",
+    "home-gyarados 360x640",
+    "home-gyarados 390x844",
+    "home-gyarados 768x1024",
+    "home-gyarados 1440x900",
+    "evolution-branches 360x640",
+    "evolution-branches 390x844",
+    "evolution-branches 768x1024",
+    "evolution-branches 1440x900",
+    "timeout 360x640",
+    "timeout 390x844",
+    "timeout 768x1024",
+    "timeout 1440x900"
+  ],
+  "keyboard": [
+    {
+      "difficulty": "easy",
+      "outcome": "victory",
+      "rounds": 4,
+      "score": 675,
+      "xp": 675,
+      "audio": {
+        "scenes": [
+          "home",
+          "setup",
+          "battle",
+          "silent",
+          "result"
+        ],
+        "cues": [
+          "button",
+          "encounter",
+          "move",
+          "hit",
+          "ko",
+          "victory",
+          "tally",
+          "xp",
+          "level"
+        ]
+      }
+    },
+    {
+      "difficulty": "easy",
+      "outcome": "loss",
+      "rounds": 7,
+      "score": 0,
+      "xp": 0,
+      "audio": {
+        "scenes": [
+          "home",
+          "setup",
+          "battle",
+          "silent",
+          "result"
+        ],
+        "cues": [
+          "button",
+          "encounter",
+          "wrong",
+          "miss",
+          "loss",
+          "tally"
+        ]
+      }
+    },
+    {
+      "difficulty": "medium",
+      "outcome": "victory",
+      "rounds": 4,
+      "score": 800,
+      "xp": 800,
+      "audio": {
+        "scenes": [
+          "home",
+          "setup",
+          "battle",
+          "silent",
+          "result"
+        ],
+        "cues": [
+          "button",
+          "encounter",
+          "move",
+          "hit",
+          "ko",
+          "victory",
+          "tally",
+          "xp",
+          "level"
+        ]
+      }
+    },
+    {
+      "difficulty": "medium",
+      "outcome": "loss",
+      "rounds": 7,
+      "score": 0,
+      "xp": 0,
+      "audio": {
+        "scenes": [
+          "home",
+          "setup",
+          "battle",
+          "silent",
+          "result"
+        ],
+        "cues": [
+          "button",
+          "encounter",
+          "wrong",
+          "miss",
+          "loss",
+          "tally"
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "outcome": "victory",
+      "rounds": 4,
+      "score": 750,
+      "xp": 750,
+      "audio": {
+        "scenes": [
+          "home",
+          "setup",
+          "battle",
+          "silent",
+          "result"
+        ],
+        "cues": [
+          "button",
+          "encounter",
+          "move",
+          "hit",
+          "ko",
+          "victory",
+          "tally",
+          "xp",
+          "level"
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "outcome": "loss",
+      "rounds": 7,
+      "score": 0,
+      "xp": 0,
+      "audio": {
+        "scenes": [
+          "home",
+          "setup",
+          "battle",
+          "silent",
+          "result"
+        ],
+        "cues": [
+          "button",
+          "encounter",
+          "wrong",
+          "miss",
+          "loss",
+          "tally"
+        ]
+      }
+    }
+  ],
+  "progression": [
+    {
+      "family": 129,
+      "form": 130,
+      "xpBefore": 1890,
+      "xpAfter": 2565,
+      "levels": 26,
+      "newMove": "Water Gun",
+      "branch": false,
+      "reopened": false,
+      "nextBattleBack": 130,
+      "resultAction": true,
+      "discovery": true,
+      "audioCues": [
+        "button",
+        "encounter",
+        "move",
+        "hit",
+        "ko",
+        "victory",
+        "tally",
+        "level",
+        "xp",
+        "evolution",
+        "evolution-step",
+        "arrival"
+      ]
+    },
+    {
+      "family": 133,
+      "form": 135,
+      "xpBefore": 1890,
+      "xpAfter": 2565,
+      "levels": 26,
+      "newMove": null,
+      "branch": true,
+      "reopened": false,
+      "nextBattleBack": null,
+      "resultAction": true,
+      "discovery": true,
+      "audioCues": [
+        "button",
+        "encounter",
+        "move",
+        "hit",
+        "ko",
+        "victory",
+        "tally",
+        "level",
+        "xp",
+        "evolution",
+        "arrival"
+      ]
+    },
+    {
+      "family": 4,
+      "form": 5,
+      "xpBefore": 1490,
+      "xpAfter": 2165,
+      "levels": 22,
+      "newMove": null,
+      "branch": false,
+      "reopened": true,
+      "nextBattleBack": null,
+      "resultAction": true,
+      "discovery": true,
+      "audioCues": [
+        "evolution",
+        "arrival"
+      ]
+    }
+  ],
+  "primaryActions": [
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "how",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "How to play",
+      "action": "how",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "companion",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "change-partner",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Utilities",
+      "action": "sound",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Utilities",
+      "action": "sound",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Menu",
+      "action": "help",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Menu",
+      "action": "about",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Menu",
+      "action": "privacy",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Menu",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Menu",
+      "action": "daily",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Utilities",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Menu",
+      "action": "unlimited",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Utilities",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Menu",
+      "action": "pokedex",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Utilities",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "launch",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Difficulty",
+      "action": "easy",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Partner setup",
+      "action": "back",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Difficulty",
+      "action": "medium",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Partner setup",
+      "action": "back",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Difficulty",
+      "action": "hard",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Partner setup",
+      "action": "back",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Difficulty",
+      "action": "choose-difficulty",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Partner setup",
+      "action": "Types",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Partner filter",
+      "action": "Fire",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Partner filters",
+      "action": "Types",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Partner setup",
+      "action": "#004CharmanderLV 6 ●○○",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Partner setup",
+      "action": "confirm",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Encounter",
+      "action": "begin",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Move selection",
+      "action": "scratch",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Move selection",
+      "action": "slash",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Move selection",
+      "action": "tackle",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Battle",
+      "action": "submit",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Battle",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Leave battle",
+      "action": "stay",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Battle",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Leave battle",
+      "action": "leave",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "pokedex",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex",
+      "action": "dex-next",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex",
+      "action": "dex-prev",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex",
+      "action": "Filters",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex filters",
+      "action": "dex-only",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex filters",
+      "action": "dex-only",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex",
+      "action": "Filters",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex",
+      "action": "dex-lookup",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex",
+      "action": "#130GyaradosWaterFlying",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Pokédex",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "music",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "fx",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "rename",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Rename",
+      "action": "name-skip",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "save-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Confirm save",
+      "action": "cancel-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "restore-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Confirm restore",
+      "action": "cancel-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "reset-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Confirm reset",
+      "action": "cancel-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "delete-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Confirm delete",
+      "action": "cancel-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "save-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Save progress",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Recovery code",
+      "action": "copy-code",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Recovery code",
+      "action": "code-done",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Welcome",
+      "action": "name-skip",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "First partner",
+      "action": "first-partner",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "restore-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Restore progress",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Restore code",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "reset-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Reset game",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Welcome",
+      "action": "OK",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "First partner",
+      "action": "first-partner",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Settings",
+      "action": "delete-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Delete data",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "mouse",
+      "screen": "Delete confirmation",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "how",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "How to play",
+      "action": "how",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "companion",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "change-partner",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Utilities",
+      "action": "sound",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Utilities",
+      "action": "sound",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Menu",
+      "action": "help",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Menu",
+      "action": "about",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Menu",
+      "action": "privacy",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Menu",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Menu",
+      "action": "daily",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Utilities",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Menu",
+      "action": "unlimited",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Utilities",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "menu",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Menu",
+      "action": "pokedex",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Utilities",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "launch",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Difficulty",
+      "action": "easy",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Partner setup",
+      "action": "back",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Difficulty",
+      "action": "medium",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Partner setup",
+      "action": "back",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Difficulty",
+      "action": "hard",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Partner setup",
+      "action": "back",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Difficulty",
+      "action": "choose-difficulty",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Partner setup",
+      "action": "Types",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Partner filter",
+      "action": "Fire",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Partner filters",
+      "action": "Types",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Partner setup",
+      "action": "#004CharmanderLV 6 ●○○",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Partner setup",
+      "action": "confirm",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Encounter",
+      "action": "begin",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Move selection",
+      "action": "scratch",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Move selection",
+      "action": "slash",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Move selection",
+      "action": "tackle",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Battle",
+      "action": "submit",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Battle",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Leave battle",
+      "action": "stay",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Battle",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Leave battle",
+      "action": "leave",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "pokedex",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex",
+      "action": "dex-next",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex",
+      "action": "dex-prev",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex",
+      "action": "Filters",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex filters",
+      "action": "dex-only",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex filters",
+      "action": "dex-only",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex",
+      "action": "Filters",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex",
+      "action": "dex-lookup",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex",
+      "action": "#130GyaradosWaterFlying",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Dialog",
+      "action": "close",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Pokédex",
+      "action": "home-key",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "music",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "fx",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "rename",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Rename",
+      "action": "name-skip",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "save-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Confirm save",
+      "action": "cancel-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "restore-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Confirm restore",
+      "action": "cancel-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "reset-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Confirm reset",
+      "action": "cancel-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "delete-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Confirm delete",
+      "action": "cancel-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "save-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Save progress",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Recovery code",
+      "action": "copy-code",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Recovery code",
+      "action": "code-done",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Welcome",
+      "action": "name-skip",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "First partner",
+      "action": "first-partner",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "restore-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Restore progress",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Restore code",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "reset-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Reset game",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Welcome",
+      "action": "OK",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "First partner",
+      "action": "first-partner",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Home",
+      "action": "settings",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Settings",
+      "action": "delete-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Delete data",
+      "action": "confirm-progress",
+      "activated": true
+    },
+    {
+      "device": "touch",
+      "screen": "Delete confirmation",
+      "action": "confirm-progress",
+      "activated": true
+    }
+  ],
+  "checks": [
+    "mouse saved, cleared cookies and restored level 6; sound switches persisted and the disposable account was reset/deleted.",
+    "touch saved, cleared cookies and restored level 6; sound switches persisted and the disposable account was reset/deleted.",
+    "Page Visibility handler froze the field during a simulated hidden-tab event.",
+    "A second evolution journey on the same archive verified the actual Gyarados back art and Water Gun in the next battle."
+  ],
+  "release": {
+    "artifact": "pokeguess.zip",
+    "bytes": 25601209,
+    "sha256": "96bb16a715bd60b3249331496b87950e2aade8504d33557352539915c35df2fe"
+  },
+  "battleActors": [
+    {
+      "screen": "encounter 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 33,
+          "top": 250,
+          "right": 153,
+          "bottom": 373,
+          "scale": 3
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 109,
+          "right": 335,
+          "bottom": 241.00000000000003,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "encounter 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 404,
+          "right": 180,
+          "bottom": 568,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 231,
+          "right": 360,
+          "bottom": 363,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "encounter 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 570,
+          "right": 295,
+          "bottom": 775,
+          "scale": 5
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 230,
+          "right": 711,
+          "bottom": 494.00000000000006,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "encounter 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 456,
+          "right": 448,
+          "bottom": 620,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 936,
+          "top": 155,
+          "right": 1208,
+          "bottom": 419,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 163,
+          "right": 133,
+          "bottom": 245,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 66,
+          "right": 335,
+          "bottom": 198,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "battle 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 250,
+          "right": 180,
+          "bottom": 414,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 137,
+          "right": 360,
+          "bottom": 269,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "battle 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 398,
+          "right": 295,
+          "bottom": 603,
+          "scale": 5
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 158,
+          "right": 711,
+          "bottom": 422,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 274,
+          "right": 448,
+          "bottom": 438,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 970,
+          "top": 155,
+          "right": 1174,
+          "bottom": 353,
+          "scale": 3
+        }
+      ]
+    },
+    {
+      "screen": "wrong-try 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 156,
+          "right": 133,
+          "bottom": 238,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 69,
+          "right": 335,
+          "bottom": 201,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "wrong-try 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 217,
+          "right": 180,
+          "bottom": 381,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 117,
+          "right": 360,
+          "bottom": 249,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "wrong-try 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 365,
+          "right": 295,
+          "bottom": 570,
+          "scale": 5
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 158,
+          "right": 711,
+          "bottom": 422,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "wrong-try 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 238,
+          "right": 448,
+          "bottom": 402,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 970,
+          "top": 155,
+          "right": 1174,
+          "bottom": 353,
+          "scale": 3
+        }
+      ]
+    },
+    {
+      "screen": "last-try 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 156,
+          "right": 133,
+          "bottom": 238,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 69,
+          "right": 335,
+          "bottom": 201,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "last-try 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 217,
+          "right": 180,
+          "bottom": 381,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 117,
+          "right": 360,
+          "bottom": 249,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "last-try 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 365,
+          "right": 295,
+          "bottom": 570,
+          "scale": 5
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 158,
+          "right": 711,
+          "bottom": 422,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "last-try 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 238,
+          "right": 448,
+          "bottom": 402,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 970,
+          "top": 155,
+          "right": 1174,
+          "bottom": 353,
+          "scale": 3
+        }
+      ]
+    },
+    {
+      "screen": "miss 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 177,
+          "right": 133,
+          "bottom": 259,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 66,
+          "right": 335,
+          "bottom": 198,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "miss 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 281,
+          "right": 180,
+          "bottom": 445,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 155,
+          "right": 360,
+          "bottom": 287,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "miss 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 452,
+          "right": 295,
+          "bottom": 657,
+          "scale": 5
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 159,
+          "right": 711,
+          "bottom": 423.00000000000006,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "miss 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 319,
+          "right": 448,
+          "bottom": 483,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 936,
+          "top": 159,
+          "right": 1208,
+          "bottom": 423,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-charmander 360x640",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 66,
+          "right": 335,
+          "bottom": 198,
+          "scale": 2
+        },
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 163,
+          "right": 133,
+          "bottom": 245,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-charmander 390x844",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 137,
+          "right": 360,
+          "bottom": 269,
+          "scale": 2
+        },
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 250,
+          "right": 180,
+          "bottom": 414,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-charmander 768x1024",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 158,
+          "right": 711,
+          "bottom": 422,
+          "scale": 4
+        },
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 398,
+          "right": 295,
+          "bottom": 603,
+          "scale": 5
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-charmander 1440x900",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 970,
+          "top": 155,
+          "right": 1174,
+          "bottom": 353,
+          "scale": 3
+        },
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 274,
+          "right": 448,
+          "bottom": 438,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-gyarados 360x640",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 66,
+          "right": 335,
+          "bottom": 198,
+          "scale": 2
+        },
+        {
+          "pose": "back",
+          "species": 130,
+          "sw": 91,
+          "sh": 77,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 48,
+          "top": 168,
+          "right": 139,
+          "bottom": 244.99999999999997,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-gyarados 390x844",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 137,
+          "right": 360,
+          "bottom": 269,
+          "scale": 2
+        },
+        {
+          "pose": "back",
+          "species": 130,
+          "sw": 91,
+          "sh": 77,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 55,
+          "top": 337,
+          "right": 146,
+          "bottom": 414,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-gyarados 768x1024",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 158,
+          "right": 711,
+          "bottom": 422,
+          "scale": 4
+        },
+        {
+          "pose": "back",
+          "species": 130,
+          "sw": 91,
+          "sh": 77,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 59,
+          "top": 396,
+          "right": 332,
+          "bottom": 627,
+          "scale": 3
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-gyarados 1440x900",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 936,
+          "top": 159,
+          "right": 1208,
+          "bottom": 423,
+          "scale": 4
+        },
+        {
+          "pose": "back",
+          "species": 130,
+          "sw": 91,
+          "sh": 77,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 186,
+          "top": 158,
+          "right": 550,
+          "bottom": 466,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-dragonite 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 149,
+          "sw": 69,
+          "sh": 80,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 59,
+          "top": 215,
+          "right": 128,
+          "bottom": 295,
+          "scale": 1
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 66,
+          "right": 335,
+          "bottom": 198,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-dragonite 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 149,
+          "sw": 69,
+          "sh": 80,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 31,
+          "top": 304,
+          "right": 169,
+          "bottom": 464,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 168,
+          "right": 360,
+          "bottom": 300,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-dragonite 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 149,
+          "sw": 69,
+          "sh": 80,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 57,
+          "top": 313,
+          "right": 333.00000000000006,
+          "bottom": 633,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 158,
+          "right": 711,
+          "bottom": 422,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-dragonite 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 149,
+          "sw": 69,
+          "sh": 80,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 230,
+          "top": 152,
+          "right": 506,
+          "bottom": 472,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 936,
+          "top": 159,
+          "right": 1208,
+          "bottom": 423,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-steelix 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 208,
+          "sw": 80,
+          "sh": 79,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 186,
+          "right": 133,
+          "bottom": 265,
+          "scale": 1
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 66,
+          "right": 335,
+          "bottom": 198,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-steelix 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 208,
+          "sw": 80,
+          "sh": 79,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 276,
+          "right": 180,
+          "bottom": 434,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 149,
+          "right": 360,
+          "bottom": 281,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-steelix 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 208,
+          "sw": 80,
+          "sh": 79,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 35,
+          "top": 336,
+          "right": 355,
+          "bottom": 652,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 154,
+          "right": 711,
+          "bottom": 418.00000000000006,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "battle-partner-steelix 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 208,
+          "sw": 80,
+          "sh": 79,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 208,
+          "top": 176,
+          "right": 528,
+          "bottom": 492,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 936,
+          "top": 155,
+          "right": 1208,
+          "bottom": 419,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "accepted 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 153,
+          "right": 133,
+          "bottom": 235,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 66,
+          "right": 335,
+          "bottom": 198,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "accepted 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 257,
+          "right": 180,
+          "bottom": 421,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 140,
+          "right": 360,
+          "bottom": 272,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "accepted 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 447,
+          "right": 295,
+          "bottom": 652,
+          "scale": 5
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 154,
+          "right": 711,
+          "bottom": 418.00000000000006,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "accepted 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 319,
+          "right": 448,
+          "bottom": 483,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 936,
+          "top": 159,
+          "right": 1208,
+          "bottom": 423,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "low-hp 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 166,
+          "right": 133,
+          "bottom": 248,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 69,
+          "right": 335,
+          "bottom": 201,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "low-hp 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 250,
+          "right": 180,
+          "bottom": 414,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 137,
+          "right": 360,
+          "bottom": 269,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "low-hp 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 398,
+          "right": 295,
+          "bottom": 603,
+          "scale": 5
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 158,
+          "right": 711,
+          "bottom": 422,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "low-hp 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 278,
+          "right": 448,
+          "bottom": 442,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 970,
+          "top": 159,
+          "right": 1174,
+          "bottom": 357,
+          "scale": 3
+        }
+      ]
+    },
+    {
+      "screen": "escape-warning 360x640",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 66,
+          "right": 335,
+          "bottom": 198,
+          "scale": 2
+        },
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 153,
+          "right": 133,
+          "bottom": 235,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "escape-warning 390x844",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 83,
+          "right": 360,
+          "bottom": 215,
+          "scale": 2
+        },
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 163,
+          "right": 180,
+          "bottom": 327,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "escape-warning 768x1024",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 158,
+          "right": 711,
+          "bottom": 422,
+          "scale": 4
+        },
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 329,
+          "right": 295,
+          "bottom": 534,
+          "scale": 5
+        }
+      ]
+    },
+    {
+      "screen": "escape-warning 1440x900",
+      "actors": [
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 970,
+          "top": 159,
+          "right": 1174,
+          "bottom": 357,
+          "scale": 3
+        },
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 242,
+          "right": 448,
+          "bottom": 406,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "timeout 360x640",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 53,
+          "top": 180,
+          "right": 133,
+          "bottom": 262,
+          "scale": 2
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            360,
+            640
+          ],
+          "left": 199,
+          "top": 69,
+          "right": 335,
+          "bottom": 201,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "timeout 390x844",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 20,
+          "top": 281,
+          "right": 180,
+          "bottom": 445,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            390,
+            844
+          ],
+          "left": 224,
+          "top": 155,
+          "right": 360,
+          "bottom": 287,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "screen": "timeout 768x1024",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 95,
+          "top": 447,
+          "right": 295,
+          "bottom": 652,
+          "scale": 5
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            768,
+            1024
+          ],
+          "left": 439,
+          "top": 154,
+          "right": 711,
+          "bottom": 418.00000000000006,
+          "scale": 4
+        }
+      ]
+    },
+    {
+      "screen": "timeout 1440x900",
+      "actors": [
+        {
+          "pose": "back",
+          "species": 4,
+          "sw": 40,
+          "sh": 41,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 288,
+          "top": 315,
+          "right": 448,
+          "bottom": 479,
+          "scale": 4
+        },
+        {
+          "pose": "front",
+          "species": 131,
+          "sw": 68,
+          "sh": 66,
+          "viewport": [
+            1440,
+            900
+          ],
+          "left": 936,
+          "top": 155,
+          "right": 1208,
+          "bottom": 419,
+          "scale": 4
+        }
+      ]
+    }
+  ],
+  "xpVisibility": [
+    {
+      "screen": "xp-tally 360x640",
+      "visible": true,
+      "gained": "XP +168",
+      "level": "LV 1 → LV 2",
+      "value": 68,
+      "tally": true
+    },
+    {
+      "screen": "xp-tally 390x844",
+      "visible": true,
+      "gained": "XP +168",
+      "level": "LV 1 → LV 2",
+      "value": 68,
+      "tally": true
+    },
+    {
+      "screen": "xp-tally 768x1024",
+      "visible": true,
+      "gained": "XP +225",
+      "level": "LV 1 → LV 3",
+      "value": 25,
+      "tally": true
+    },
+    {
+      "screen": "xp-tally 1440x900",
+      "visible": true,
+      "gained": "XP +225",
+      "level": "LV 1 → LV 3",
+      "value": 25,
+      "tally": true
+    },
+    {
+      "screen": "result 360x640",
+      "visible": true,
+      "gained": "XP +675",
+      "level": "LV 1 → LV 7",
+      "value": 75,
+      "tally": false
+    },
+    {
+      "screen": "result 390x844",
+      "visible": true,
+      "gained": "XP +675",
+      "level": "LV 1 → LV 7",
+      "value": 75,
+      "tally": false
+    },
+    {
+      "screen": "result 768x1024",
+      "visible": true,
+      "gained": "XP +675",
+      "level": "LV 1 → LV 7",
+      "value": 75,
+      "tally": false
+    },
+    {
+      "screen": "result 1440x900",
+      "visible": true,
+      "gained": "XP +675",
+      "level": "LV 1 → LV 7",
+      "value": 75,
+      "tally": false
+    },
+    {
+      "screen": "loss-result 360x640",
+      "visible": true,
+      "gained": "XP +0",
+      "level": "LV 1",
+      "value": 0,
+      "tally": false
+    },
+    {
+      "screen": "loss-result 390x844",
+      "visible": true,
+      "gained": "XP +0",
+      "level": "LV 1",
+      "value": 0,
+      "tally": false
+    },
+    {
+      "screen": "loss-result 768x1024",
+      "visible": true,
+      "gained": "XP +0",
+      "level": "LV 1",
+      "value": 0,
+      "tally": false
+    },
+    {
+      "screen": "loss-result 1440x900",
+      "visible": true,
+      "gained": "XP +0",
+      "level": "LV 1",
+      "value": 0,
+      "tally": false
+    }
+  ],
+  "firstResultActions": [
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "border",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "border",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "border",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "border",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "border",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "border",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "border",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "border",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "border",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "border",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "border",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "position": "border",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "centre",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "border",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "border",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "border",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "position": "border",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "centre",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown share",
+        "pointerup share",
+        "click share"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown pokedex",
+        "pointerup pokedex",
+        "click pokedex"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown daily",
+        "pointerup daily",
+        "click daily"
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "position": "border",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1,
+      "events": [
+        "pointerdown unlimited",
+        "pointerup unlimited",
+        "click unlimited"
+      ]
+    }
+  ],
+  "evolvedFirstActions": [
+    {
+      "device": "mouse",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1
+    },
+    {
+      "device": "mouse",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1
+    },
+    {
+      "device": "mouse",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1
+    },
+    {
+      "device": "mouse",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1
+    },
+    {
+      "device": "touch",
+      "action": "copy",
+      "activated": true,
+      "buttonMounts": 1
+    },
+    {
+      "device": "touch",
+      "action": "unlimited",
+      "activated": true,
+      "buttonMounts": 1
+    },
+    {
+      "device": "touch",
+      "action": "daily",
+      "activated": true,
+      "buttonMounts": 1
+    },
+    {
+      "device": "touch",
+      "action": "pokedex",
+      "activated": true,
+      "buttonMounts": 1
+    }
+  ],
+  "clipboard": [
+    {
+      "mode": "native",
+      "passed": true
+    },
+    {
+      "mode": "denied",
+      "passed": true
+    },
+    {
+      "mode": "missing",
+      "passed": true
+    },
+    {
+      "mode": "manual",
+      "passed": true
+    }
+  ],
+  "courtyard": {
+    "forms": 170,
+    "sizes": 5
+  },
+  "contrast": {
+    "ink/cloud": 12.25,
+    "ink/paper": 10.12,
+    "ink/cream": 12.72,
+    "ink/gold": 7.33,
+    "forest/cream": 6.96,
+    "cream/deep": 10.64,
+    "cream/forest": 6.96,
+    "cream/ink": 12.72,
+    "paper/deep": 8.47,
+    "ink/haze": 10.55,
+    "ink/mist": 8.33
+  },
+  "performance": {
+    "frames": 43,
+    "fps": 11.82,
+    "medianMs": 85,
+    "p95Ms": 85,
+    "cpuSlowdown": 4,
+    "viewport": "390x844",
+    "engine": "Chrome",
+    "hardware": "desktop mobile emulation"
+  }
+}
