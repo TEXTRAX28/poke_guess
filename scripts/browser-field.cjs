@@ -6,6 +6,8 @@ const {gunzipSync} = require("node:zlib");
 const root = path.resolve(__dirname, "..");
 const facts = JSON.parse(gunzipSync(fs.readFileSync(path.join(root, "battle/data/facts.json.gz"))));
 const questions = Object.values(JSON.parse(gunzipSync(fs.readFileSync(path.join(root, "battle/data/release.json.gz")))).questions);
+const masks = JSON.parse(gunzipSync(fs.readFileSync(path.join(root, "battle/data/silhouettes.json.gz"))));
+const maskNames = new Map(Object.entries(masks).map(([id, bits]) => [bits, facts["pokemon-species-" + id].name]));
 const rules = require("../battle/rules.json");
 const families = require("../battle/data/partner-families.json").families;
 const sizes = [[360,640], [390,844], [768,1024], [1440,900]];
@@ -33,13 +35,27 @@ function answerFor(text, difficulty, hint) {
   keys.sort((a,b) => facts[a].fame-facts[b].fame || facts[a].name.length-facts[b].name.length);
   return facts[keys[0]].name;
 }
+async function silhouetteName(ctx, url) {
+  const image = await ctx.request.get(url);
+  assert(image.ok(), "The silhouette must load for its player");
+  const name = maskNames.get((await image.body()).toString("base64"));
+  assert(name, "Unknown silhouette artwork");
+  return name;
+}
+async function visibleAnswer(page, difficulty) {
+  const image = page.locator(".silhouette-window img");
+  if (await image.count()) return silhouetteName(page.context(), new URL(await image.getAttribute("src"), page.url()).href);
+  return answerFor(await page.locator(".typed").getAttribute("aria-label"), difficulty,
+    await page.locator(".round-panel .era").first().textContent());
+}
 async function seedWins(ctx,base,number,difficulty="easy") {
   let state = await request(ctx,base,"POST","/api/battle/runs",{mode:"unlimited",difficulty});
   const endpoint = "/api/battle/runs/" + state.id;
   for (let i=1;i<=number;i++) {
     const active = await request(ctx,base,"POST",endpoint+"/start",{index:i});
     state = await request(ctx,base,"POST",endpoint+"/answer",{
-      index:i,token:active.round.token,text:answerFor(active.round.text,difficulty,active.round.era)
+      index:i,token:active.round.token,text:active.round.silhouette
+        ? await silhouetteName(ctx, base + active.round.silhouette) : answerFor(active.round.text,difficulty,active.round.era)
     });
     assert.equal(state.hits,i,"Fixture answer failed for "+active.round.text+" ("+state.status+")");
   }
@@ -70,4 +86,4 @@ async function resize(page, width, height) {
     await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
   });
 }
-module.exports = {root, facts, rules, families, sizes, delay, request, enroll, answerFor, seedWins, tabTo, keyPress, enterText, resize};
+module.exports = {root, facts, rules, families, sizes, delay, request, enroll, answerFor, visibleAnswer, seedWins, tabTo, keyPress, enterText, resize};

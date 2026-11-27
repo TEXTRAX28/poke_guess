@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const {sizes,rules,delay,request,enroll,answerFor,seedWins,tabTo,keyPress,enterText} = require("./browser-field.cjs");
+const {sizes,rules,delay,request,enroll,visibleAnswer,seedWins,tabTo,keyPress,enterText} = require("./browser-field.cjs");
 const {firstPointer,auditOverlap} = require("./ui-audit.cjs");
 const {watchActors} = require("./field-qa.cjs");
 
@@ -68,6 +68,16 @@ async function layout({browser,base,shot}) {
     await shot(page,"last-try");
     await enterText(page,"#answer","missing three");await page.keyboard.press("Enter");
     await visible(page,"#next");await visible(page,".feedback-caption");await shot(page,"miss");
+    await keyPress(page,"#next");
+    await visible(page,".silhouette-window img");
+    await page.locator(".silhouette-window img").evaluate(img=>img.decode());
+    await shot(page,"silhouette-clue");
+    const name=await visibleAnswer(page,"easy");
+    await enterText(page,"#answer",name);await page.keyboard.press("Enter");
+    await visible(page,".silhouette-reveal");
+    assert.equal(await page.locator(".silhouette-reveal strong").textContent(),name);
+    assert.match(await page.locator(".hit-line").textContent(),/Identified.*\+50 pts/);
+    await visible(page,".feedback-caption");await shot(page,"silhouette-reveal");
   } finally {await ctx.close();}
 }
 
@@ -112,7 +122,7 @@ async function daily(b,tier,winning,photograph) {
       if(photograph && winning && i===4) await shot(page,"low-hp");
       if(photograph && !winning && i===5) await shot(page,"escape-warning");
       if(winning) {
-        const text=answerFor(await page.locator(".typed").getAttribute("aria-label"),tier,await page.locator(".round-panel > .era").first().textContent());
+        const text=await visibleAnswer(page,tier);
         if(i===count&&photograph)await freeze(page);
         await submit(page,text);
       } else {
@@ -186,7 +196,7 @@ async function evolution(args) {
       for(let i=1;i<=4;i++) {
         await visible(page,"#answer");
         sid=new URL(page.url()).hash.split("/").at(-1);
-        const answer=answerFor(await page.locator(".typed").getAttribute("aria-label"),"easy",await page.locator(".round-panel > .era").first().textContent());
+        const answer=await visibleAnswer(page,"easy");
         if(i===4)await freeze(page);
         await submit(page,answer);
         if(i<4)await keyPress(page,"#next");

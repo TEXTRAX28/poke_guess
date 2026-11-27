@@ -4,7 +4,7 @@ import { bindResultCopy } from "./result-actions.js";
 import { companionMarkup, installCompanion } from "./companion.js";
 import { validateName } from "./trainer.js";
 import { showPokedex } from "./pokedex.js";
-import { frontImage } from "./front.js";
+import { frontImage, frontUrl } from "./front.js";
 import { account, acceptProfile, loadAccount, profile, cachedProfile, clearClient } from "./account.js";
 import { progressMarkup, setupProgress } from "./progress.js";
 import { sound } from "./audio.js";
@@ -679,12 +679,14 @@ function writePrompt(text) {
 function battleRound(s) {
   screen = "battle";
   const r = s.round;
+  const prompt = `<h1 class="typed" aria-label="${esc(r.text)}"><span class="reserve" aria-hidden="true">${esc(r.text)}</span><span id="typed" aria-hidden="true"></span></h1>
+    <p class="era">${esc(r.era)}</p>`;
   main.innerHTML =
     nameplate(s) +
-    `<section class="battle-box round-panel"><div class="battle-top"><span>${esc(r.category)}</span>
+    `<section class="battle-box round-panel"><div class="battle-top"><span>${esc(r.category)}${r.silhouette ? " · " + rules().SILHOUETTE_POINTS + " pts" : ""}</span>
     <span class="round-number">${s.index}/${rules().ROUNDS}</span>${pips(s)}</div>
-    <h1 class="typed" aria-label="${esc(r.text)}"><span class="reserve" aria-hidden="true">${esc(r.text)}</span><span id="typed" aria-hidden="true"></span></h1>
-    <p class="era">${esc(r.era)}</p><div class="clock-line">${icon("timer")}<span class="time-bar" aria-hidden="true">${"<i></i>".repeat(rules().ROUND_SECONDS)}</span><span id="seconds"></span></div>
+    ${r.silhouette ? `<div class="silhouette-prompt"><div class="silhouette-window"><img src="${esc(r.silhouette)}" alt="Mystery Pokémon silhouette"></div><div>${prompt}</div></div>` : prompt}
+    <div class="clock-line">${icon("timer")}<span class="time-bar" aria-hidden="true">${"<i></i>".repeat(rules().ROUND_SECONDS)}</span><span id="seconds"></span></div>
     ${moveRow(s.partner)}<form id="answer-form" class="answer-row" autocomplete="off"><label for="answer">Your answer</label><input class="field-input" id="answer" maxlength="120" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><span class="answer-controls"><button class="key" id="submit" type="submit">Answer</button><span id="tries" class="try-pips"></span></span></form><p id="try-status" class="try-status" role="status"></p>
     ${s.escaping ? '<p class="era">' + escapingMessage + '</p>' : ""}</section>`;
   frame(s.difficulty, "battle", s.partner.id, s.opponent.id);
@@ -843,22 +845,30 @@ function settle() {
       run.hp && !run.complete ? run.opponent.id : null,
     );
 }
+function silhouetteReveal(entry) {
+  const bounds = entry.bounds || [0, 0, 96, 96];
+  return `<figure class="silhouette-reveal feedback-caption"><span class="silhouette-window"><svg aria-hidden="true" viewBox="${bounds.join(" ")}"><image href="${frontUrl(entry.dex)}" width="96" height="96"/></svg></span>
+    <figcaption>It was <strong>${esc(entry.name)}</strong>!</figcaption></figure>`;
+}
 function feedback(s, animate) {
   screen = "feedback";
   const outcome = s.history.at(-1),
     hit = outcome.status === "hit",
-    tier = rules().TIERS.find((t) => t.points === outcome.points);
+    mystery = outcome.silhouetteAnswer,
+    tier = mystery ? null : rules().TIERS.find((t) => t.points === outcome.points);
   const attack = hit ? (outcome.move ? s.partner.name + " used " + outcome.move.name + "!" :
     s.partner.name + " attacked!") : s.partner.name + "'s attack missed!";
-  const message = hit ? tier.message : outcome.status === "timeout" ? "Time ran out." : "Out of tries.";
+  const message = hit ? (mystery ? "You recognized the silhouette!" : tier.message) : outcome.status === "timeout" ? "Time ran out." : "Out of tries.";
+  const label = mystery && hit ? "Identified" : tier?.label || "Miss";
   const detail = s.escaping ? escapingMessage :
     hit ? s.partner.name + " landed a hit." : s.opponent.name + " struck back.";
   main.innerHTML =
     nameplate(s) +
     `<section class="battle-box round-panel ${animate ? "playing-move" : ""}"><div class="battle-top"><span>${esc(outcome.category)}</span><span class="round-number">${s.index}/${rules().ROUNDS}</span>${pips(s)}</div>
-    <div class="hit-line">${gem(tier)} ${esc(tier?.label || "Miss")} · +${outcome.points} pts</div>
-    <div role="log" aria-live="polite"><h1 class="verdict" tabindex="-1">${esc(attack)}</h1><p id="attack-stage">${esc(message)}</p><p class="feedback-caption">${outcome.entry ? esc(outcome.entry.name) + " · " : ""}${esc(detail)}</p></div>
-    <p class="era">${outcome.valid_count} valid answers${hit ? " · " + (outcome.basis === "observed" ? "Scored from Daily picks" : "Scored by estimated familiarity") : ""}</p>
+    <div class="hit-line">${gem(mystery && hit ? {gem:"check"} : tier)} ${esc(label)} · +${outcome.points} pts</div>
+    <div role="log" aria-live="polite"><h1 class="verdict" tabindex="-1">${esc(attack)}</h1><p id="attack-stage"${mystery && hit ? " hidden" : ""}>${esc(message)}</p>
+    ${mystery ? silhouetteReveal(mystery) : `<p class="feedback-caption">${outcome.entry ? esc(outcome.entry.name) + " · " : ""}${esc(detail)}</p>`}</div>
+    ${mystery ? "" : `<p class="era">${outcome.valid_count} valid answers${hit ? " · " + (outcome.basis === "observed" ? "Scored from Daily picks" : "Scored by estimated familiarity") : ""}</p>`}
     <div class="button-row">${key("next", "Next round" + " " + icon("right"), "hot")}<strong>${s.total} pts</strong></div></section>`;
   frame(s.difficulty, "battle", s.partner.id, s.opponent.id);
   if (animate) {
@@ -912,6 +922,12 @@ function showState(s, animate = false) {
   else feedback(s, animate);
 }
 function historyRow(r) {
+  if (r.silhouetteAnswer) {
+    const name = esc(r.silhouetteAnswer.name);
+    return `<details class="history-line"><summary>${r.index}. Silhouette · ${name} · ${r.points} pts</summary>
+      <p>${r.status === "hit" ? "Identified" : r.status === "timeout" ? "Timed out" : "Out of tries"}. Your guess · ${esc(r.submitted || r.entry?.name || "—")}</p>
+      <p>A correct silhouette earns ${rules().SILHOUETTE_POINTS} points. <a href="${esc(r.silhouetteAnswer.source)}" target="_blank" rel="noreferrer">Pokédex source</a></p></details>`;
+  }
   const tier = rules().TIERS.find((t) => t.points === r.points);
   const top = r.top
     ? r.top.map((a) => esc(a.name) + " (" + a.count + ")").join(", ")

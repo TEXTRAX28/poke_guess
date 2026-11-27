@@ -25,7 +25,7 @@ The local server listens on port 8765. On macOS or Linux, use `.venv/bin/python`
 - **Home.** The ball-and-arrows button opens the partner picker. Daily battles can resume while their original timer continues. Leaving an Unlimited game abandons it.
 - **Moves.** Each form uses its own learnset. Use the arrow keys in the move group or Alt+1/2/3 while typing. Choose a move to change the attack animation.
 
-Each round gives you 25 seconds and three distinct guesses. A repeat or blank entry costs no try. A correct answer earns 10, 25, 50, 75 or 100 points. A knockout adds 100 on Easy, 150 on Medium or 200 on Hard, plus 50 points for each unused round. Four first-try hits in the first four rounds add 100 more. The maximum scores are 750, 800 and 850.
+Each round gives you 25 seconds and three distinct guesses. A repeat or blank entry costs no try. On Easy and Medium, round two shows a Pokémon silhouette with a generation and type clue. Identifying it earns 50 points and one hit. Other correct answers earn 10, 25, 50, 75 or 100 points based on rarity. A knockout adds 100 on Easy, 150 on Medium or 200 on Hard, plus 50 points for each unused round. Four first-try hits in the first four rounds add 100 more. The maximum scores for new decks are 700, 750 and 850.
 
 A question starts with explicit familiarity ratings. After 200 accepted Daily answers, the server uses observed answer frequencies with a smoothed prior. Result details distinguish those two scoring methods. Top picks appear after 50 accepted Daily answers. The server locks each award at submission. The weight, cutoffs, bonuses, timing and roster ranges are in [the battle rules](battle/rules.json).
 

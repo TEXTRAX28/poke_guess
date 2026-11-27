@@ -13,6 +13,7 @@
     "hard": {"label":"Hard","description":"Game-specific discoveries and spin-offs.","minimum":20,"ko":200}
   },
   "SPEED_BONUS_PER_UNUSED_ROUND": 50, "PERFECT_KO_BONUS": 100,
+  "SILHOUETTE_POINTS": 50,
   "OBSERVED_MINIMUM": 200, "PRIOR_WEIGHT": 50, "REVEAL_MINIMUM": 50,
   "MIN_LIBRARY": 60, "CATEGORY_CAP": 2,
   "TIERS": [

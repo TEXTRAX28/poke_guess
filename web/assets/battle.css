@@ -1715,6 +1715,42 @@ small {
 .silhouette {
   filter: brightness(0);
 }
+.silhouette-prompt, .silhouette-reveal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(4 * var(--u));
+  align-items: center;
+  margin: 0;
+}
+.silhouette-window {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  padding: 8px;
+  border: var(--u) solid var(--forest);
+  background: var(--mist);
+  box-shadow: inset 0 calc(-1 * var(--u)) var(--hill);
+}
+.silhouette-window > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.gem-back .check { color: var(--reed); }
+.round-panel:not(.playing-move) .silhouette-reveal svg {
+  animation: identify-pokemon 340ms ease-out both;
+}
+@keyframes identify-pokemon {
+  from { filter: brightness(0); }
+  to { filter: brightness(1); }
+}
+@media (max-width: 700px), (max-height: 600px) {
+  .silhouette-window { width: 80px; height: 80px; padding: 5px; }
+  .silhouette-prompt, .silhouette-reveal { gap: calc(3 * var(--u)); }
+}
 .dex-entry .types {
   justify-content: center;
 }

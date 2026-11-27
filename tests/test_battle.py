@@ -2,11 +2,13 @@ import copy
 import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from io import BytesIO
 
 import pytest
+from PIL import Image
 
 from battle import families
-from battle.config import DIFFICULTIES, RULES
+from battle.config import DIFFICULTIES, ROOT, RULES
 from battle.content import validate
 from battle.game import Battles, award, resources, score
 from battle.matching import BattleMatcher, distance, normalise
@@ -34,8 +36,82 @@ def guess(game, state, fame=None):
     )
 
 
-@pytest.mark.parametrize("tier,maximum", [("easy", 750), ("medium", 800), ("hard", 850)])
-def test_four_legendary_hits_end_run_and_freeze_maximum(game, tier, maximum):
+def second_round(service, clock, guest, mode, difficulty):
+    run = service.create(guest, mode, difficulty)
+    service.start(guest, run["id"], 1)
+    clock[0] += RULES["ROUND_SECONDS"]
+    return service.start(guest, run["id"], 2)
+
+
+@pytest.mark.parametrize("mode", ["daily", "unlimited"])
+@pytest.mark.parametrize("tier", ["easy", "medium"])
+def test_silhouette_fixed_award_and_discovery(game, mode, tier):
+    svc, clock = game
+    state = second_round(svc, clock, "trainer", mode, tier)
+    sid, clue = state["id"], state["round"]
+    assert clue["text"] == "Guess the Pokémon" and clue["silhouette"].endswith("/rounds/2/silhouette.png")
+    assert "answers" not in clue and "silhouetteAnswer" not in clue
+    image = Image.open(BytesIO(svc.silhouette_image("trainer", sid, 2))).convert("RGBA")
+    assert {color for _, color in image.getcolors()} == {(0, 0, 0, 255), (0, 0, 0, 0)}
+    with pytest.raises(GameError):
+        svc.silhouette_image("another-player", sid, 2)
+    with pytest.raises(GameError):
+        svc.silhouette_image("trainer", sid, 3)
+    name = guess(svc, state)
+    assert svc.answer("trainer", sid, 2, clue["token"], "unknown") == {"status": "wrong", "triesLeft": 2}
+    resumed = svc.get("trainer", sid)["round"]
+    assert (resumed["token"], resumed["deadline"], resumed["silhouette"]) == (clue["token"], clue["deadline"], clue["silhouette"])
+    clock[0] += 1
+    result = svc.answer("trainer", sid, 2, clue["token"], name)
+    turn = result["history"][-1]
+    assert (result["total"], result["hits"], turn["basis"], turn["points"]) == (50, 1, "silhouette", 50)
+    assert turn["top"] is None and turn["tier"] is None and turn["silhouetteAnswer"]["name"] == name
+    number = turn["silhouetteAnswer"]["dex"]
+    assert state["opponent"]["id"] != number
+    with Image.open(ROOT / f"web/assets/sprites/front/{number}.png") as front:
+        alpha = front.convert("RGBA").getchannel("A")
+        assert alpha.crop(alpha.getbbox()).tobytes() == image.getchannel("A").tobytes()
+    assert svc.answer("trainer", sid, 2, clue["token"], name)["total"] == 50
+    with svc.engine._connection() as db:
+        assert db.execute("SELECT COUNT(*) FROM battle_picks").fetchone()[0] == 0
+        assert db.execute("SELECT 1 FROM pokedex_discoveries WHERE player_id=? AND species_id=?", ("trainer", number)).fetchone()
+    if mode == "daily":
+        other = second_round(svc, clock, "friend", mode, tier)
+        assert svc.silhouette_image("friend", other["id"], 2) == svc.silhouette_image("trainer", sid, 2)
+
+
+@pytest.mark.parametrize("status", ["miss", "timeout"])
+def test_silhouette_reveals_after_unsuccessful_round(game, status):
+    svc, clock = game
+    state = second_round(svc, clock, "trainer", "unlimited", "medium")
+    name, sid, token = guess(svc, state), state["id"], state["round"]["token"]
+    if status == "timeout":
+        clock[0] += RULES["ROUND_SECONDS"]
+        state = svc.get("trainer", sid)
+    else:
+        for wrong in ("one", "two", "three"):
+            clock[0] += 1
+            state = svc.answer("trainer", sid, 2, token, wrong)
+    turn = state["history"][-1]
+    assert (turn["status"], turn["points"], turn["silhouetteAnswer"]["name"]) == (status, 0, name)
+    assert turn["entry"] is None and "silhouette" not in svc.start("trainer", sid, 3)["round"]
+
+
+def test_hard_and_already_issued_daily_keep_their_decks(game):
+    svc, clock = game
+    assert "silhouette" not in second_round(svc, clock, "player", "daily", "hard")["round"]
+    old = svc.create("first", "daily", "easy")
+    deck = svc.release["calendar"]["easy"][0]
+    with svc.engine._transaction() as db:
+        db.execute("UPDATE battles SET deck=? WHERE id=?", (json.dumps(deck), old["id"]))
+    assert "silhouette" not in second_round(svc, clock, "second", "daily", "easy")["round"]
+
+
+@pytest.mark.parametrize("tier,visual,maximum", [
+    ("easy", True, 700), ("medium", True, 750), ("hard", False, 850),
+    ("easy", False, 750), ("medium", False, 800),  # Previously issued all-rarity decks.
+])
+def test_perfect_ko_freezes_the_deck_maximum(game, tier, visual, maximum):
     service, _ = game
     state = service.create("guest", "daily", tier, 172)
     deck = [
@@ -44,24 +120,26 @@ def test_four_legendary_hits_end_run_and_freeze_maximum(game, tier, maximum):
         if q["difficulty"] == tier and any(service.facts[a]["fame"] == 1 for a in q["answers"])
     ][:7]
     with service.engine._transaction() as db:
+        if visual:
+            issued = db.execute("SELECT deck FROM battles WHERE id=?", (state["id"],)).fetchone()
+            deck[1] = json.loads(issued["deck"])[1]
         db.execute("UPDATE battles SET deck=? WHERE id=?", (json.dumps(deck), state["id"]))
     for i in range(1, 5):
         s = service.start("guest", state["id"], i)
-        name = guess(service, s, 1)
+        name = guess(service, s, None if visual and i == 2 else 1)
         token = s["round"]["token"]
         state = service.answer("guest", s["id"], i, token, name)
         assert state["hits"] == i and state["hp"] == 4 - i
         assert state["complete"] == (i == 4)
     assert state["total"] == state["result"]["score"] == state["result"]["xpAwarded"] == maximum
     assert (state["answerPoints"], state["roundsSaved"], state["speedBonus"], state["perfectBonus"]) == (
-        400,
+        350 if visual else 400,
         3,
         150,
         100,
     )
-    assert (
-        state["share"] == f"PokeGuess Daily #1 · {tier.title()} · Victory in 4/7 · {maximum} pts\n" + "🟨" * 4
-    )
+    squares = "🟨🟦🟨🟨" if visual else "🟨" * 4
+    assert state["share"] == f"PokeGuess Daily #1 · {tier.title()} · Victory in 4/7 · {maximum} pts\n" + squares
     assert service.answer("guest", s["id"], 4, token, name)["result"] == state["result"]
     for request in (
         lambda: service.start("guest", s["id"], 5),

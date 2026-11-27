@@ -7,15 +7,10 @@ const net = require("node:net");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || "playwright-core");
-const { answerFor } = require("./browser-field.cjs");
+const { visibleAnswer } = require("./browser-field.cjs");
 const root = path.resolve(__dirname, "..");
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const visible = (page, selector) => page.locator(selector).waitFor({state:"visible", timeout:12000});
-async function visibleAnswer(page, difficulty) {
-  const text = await page.locator(".round-panel .typed").getAttribute("aria-label");
-  const edition = await page.locator(".round-panel .typed + .era").innerText();
-  return answerFor(text, difficulty, edition);
-}
 async function click(page, selector) {
   try { await page.locator(selector).click({timeout:10000}); }
   catch (err) {

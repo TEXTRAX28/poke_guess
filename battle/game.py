@@ -1,5 +1,6 @@
 """Server-authoritative battle turns, rarity awards and transactional run completion."""
 
+import base64
 import hashlib
 import json
 import random
@@ -12,7 +13,7 @@ from engine import GameError
 from .config import DIFFICULTIES, ROOT, RULES, TIERS
 from .content import choose_set, release
 from .import_data import read_archive
-from . import families, moves, pokedex
+from . import families, moves, pokedex, silhouettes
 from .accounts import Accounts
 from .matching import BattleMatcher, normalise
 
@@ -69,7 +70,11 @@ class Battles:
         self.facts, self.matcher, self.release = resources()
         self.dex = pokedex.index()["species"]
         self.animated = set(json.loads((ROOT / "battle/dex-art.json").read_text())["animated"])
-        self.questions = self.release["questions"]
+        visual = silhouettes.questions(self.dex, self.facts)
+        self.silhouette_pool = {
+            tier: [key for key, q in visual.items() if q["difficulty"] == tier] for tier in ("easy", "medium")
+        }
+        self.questions = {**self.release["questions"], **visual}
         self.portraits = json.loads((ROOT / "battle/assets.lock.json").read_text())["portraits"]
         self.tz = ZoneInfo(RULES["DAILY_RESET_TZ"])
         self.launch = date.fromisoformat(RULES["LAUNCH_DATE"])
@@ -149,6 +154,7 @@ class Battles:
             sid = secrets.token_urlsafe(24)
             rng = random.Random(f"{day}/{difficulty}" if mode == "daily" else sid)
             version = self.release["version"]
+            issued = None
             if mode == "daily":
                 issued = db.execute("SELECT deck,version FROM battles WHERE mode='daily' AND day=? "
                                     "AND difficulty=? ORDER BY id LIMIT 1", (day, difficulty)).fetchone()
@@ -158,7 +164,12 @@ class Battles:
                     rotation = self.release["calendar"][difficulty]
                     deck = rotation[(number - 1) % len(rotation)]
             else:
-                deck = choose_set([q for q in self.questions.values() if q["difficulty"] == difficulty], rng)
+                deck = choose_set([q for q in self.release["questions"].values() if q["difficulty"] == difficulty], rng)
+            if not issued and difficulty in self.silhouette_pool:
+                seed = day if mode == "daily" else sid
+                deck = list(deck)
+                deck[1] = random.Random(f"silhouette/{seed}/{difficulty}").choice(self.silhouette_pool[difficulty])
+            mystery = self.questions[deck[1]].get("silhouette")
             low, high = RULES["OPPONENT_POOL"]
             opponents = list(range(low, high + 1))
             if difficulty == "easy":
@@ -171,7 +182,7 @@ class Battles:
                     and "mythical" not in self.facts[f"pokemon-species-{i}"]["tags"]
                 ]
             rng.shuffle(opponents)
-            opponent = next(i for i in opponents if families.family_root(i) != root)
+            opponent = next(i for i in opponents if i != mystery and families.family_root(i) != root)
             db.execute(
                 """INSERT INTO battles(id,guest,mode,difficulty,day,daily_number,version,deck,partner,
                      opponent,player_id,partner_root_species_id,partner_species_id_at_start,rules_version)
@@ -232,6 +243,17 @@ class Battles:
             bounds=self.portraits["front"].get(str(e.get("dex"))),
         )
 
+    def silhouette_image(self, guest, sid, position):
+        with self.engine._connection() as db:
+            self._run(db, guest, sid)
+            turn = db.execute(
+                "SELECT prompt FROM battle_turns WHERE battle=? AND position=?", (sid, position)
+            ).fetchone()
+        species = self.questions[turn["prompt"]].get("silhouette") if turn else None
+        if species is None:
+            raise GameError(404, "No silhouette for this round.")
+        return base64.b64decode(silhouettes.masks()[str(species)])
+
     def _finish(self, db, run, turn, text, status, key=None, form=None):
         question = self.questions[turn["prompt"]]
         # A round opened by an older client may predate the choices table.
@@ -244,7 +266,9 @@ class Battles:
         if form:
             db.execute("INSERT INTO battle_forms VALUES(?,?,?)", (run["id"], turn["position"], form[1]))
         points, tier_name, basis = 0, None, None
-        if key:
+        if key and "silhouette" in question:
+            points, basis = RULES["SILHOUETTE_POINTS"], "silhouette"
+        elif key:
             total, count = db.execute(
                 """SELECT COALESCE(SUM(count),0),
                     COALESCE(SUM(CASE WHEN answer=? THEN count ELSE 0 END),0)
@@ -259,6 +283,7 @@ class Battles:
                           ON CONFLICT(version,prompt,answer) DO UPDATE SET count=battle_picks.count+1""",
                     (run["version"], question["id"], key),
                 )
+        if key:
             entry = self.facts[key]
             if entry["kind"] == "Species" and entry.get("dex") and run["player_id"]:
                 self.accounts.discover(db, run["player_id"], entry["dex"], "answer", run["id"])
@@ -369,7 +394,7 @@ class Battles:
         ):
             q = self.questions[r["prompt"]]
             top = None
-            if (
+            if "silhouette" not in q and (
                 db.execute(
                     "SELECT COALESCE(SUM(count),0) FROM battle_picks WHERE version=? AND prompt=?",
                     (run["version"], q["id"]),
@@ -402,6 +427,8 @@ class Battles:
                     top=top,
                 )
             )
+            if "silhouette" in q:
+                history[-1]["silhouetteAnswer"] = self.entry(q["answers"][0])
         run = self._run(db, run["guest"], run["id"])
         tally = score(run["difficulty"], history)
         hits = tally["hits"]
@@ -455,6 +482,8 @@ class Battles:
                 triesLeft=RULES["ATTEMPTS_PER_ROUND"] - current["try_count"],
                 deadline=int((current["started"] + RULES["ROUND_SECONDS"]) * 1000),
             )
+            if "silhouette" in q:
+                state["round"]["silhouette"] = f"/api/battle/runs/{run['id']}/rounds/{current['position']}/silhouette.png"
         return state
 
     def get(self, guest, sid):

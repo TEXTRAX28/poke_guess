@@ -13,6 +13,7 @@ from battle.families import reachable
 from battle.import_data import read_archive
 from battle.moves import availability_table
 from scripts.build_partners import validate as validate_partners
+from scripts.build_silhouettes import build_masks
 from scripts.front_bounds import measure_fronts
 
 
@@ -79,6 +80,7 @@ def build(destination=None):
     validate(data, facts)
     assert data["questions"] == compile_library(facts)[0]
     validate_partners()
+    assert read_archive("silhouettes.json.gz") == build_masks(), "Rebuild the silhouette clues from the front sprites"
     subprocess.run(["node", str(ROOT / "scripts/check-shipped-type.cjs")], cwd=ROOT, check=True)
     assets = ROOT / "web/assets"
     locks = json.loads((ROOT / "battle/assets.lock.json").read_text())["files"]
