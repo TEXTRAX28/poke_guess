@@ -232,8 +232,10 @@ def test_import_ineligible_partner_and_retention(accounts):
     with accounts.engine.database.transaction() as db:
         for name in ("old", "linked", "current"):
             accounts.new_player(db, name)
+        accounts.set_name(db, "current", "Fern")
         accounts.import_local(db, "current", "Scout", 128, [649,1025])
         profile = accounts.profile(db, "current")
+        assert profile["trainerName"] == "Fern"
         assert not profile["partners"] and {d["speciesId"] for d in profile["discoveries"]} == {128,649,1025}
         ident._issue(db, "old", token)
     class SampleProvider:

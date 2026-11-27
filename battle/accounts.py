@@ -140,7 +140,9 @@ class Accounts:
         if not set(discoveries) <= self.species:
             raise GameError(422, "The saved Pokédex contains an unknown species.")
         if name is not None:
-            self.set_name(db, player, name)
+            validated = trainer_name(name)
+            if owner["trainer_name"] is None:
+                self.set_name(db, player, validated)
         for species in set(discoveries):
             self.discover(db, player, species, "import")
         if old_partner is not None:
