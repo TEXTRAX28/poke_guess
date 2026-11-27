@@ -273,7 +273,25 @@ async function controls({browser,base,metrics,seedXp}) {
       const settings=async()=>{await tap("Home","#settings","#music");};
       const leave=()=>tap("Dialog","#close",()=>closed(page));
       await goHome();
-      await tap("Home","#how","#inline-help");await tap("How to play","#how",()=>page.locator("#inline-help").waitFor({state:"hidden"}));
+      const helpClosed=()=>page.locator("#inline-help").waitFor({state:"hidden"});
+      await tap("Home","#how","#inline-help");await tap("How to play","#how",helpClosed);
+      const usualViewport=page.viewportSize();
+      for(const viewport of [{width:320,height:568},{width:568,height:320}]) {
+        await page.setViewportSize(viewport);
+        await tap("Home","#how","#close-help");
+        const closeHelp=page.locator("#close-help"), closeBox=await closeHelp.boundingBox();
+        assert(closeBox.width>=44 && closeBox.height>=44);
+        await page.locator(".help-panel-body").evaluate(el=>{el.scrollTop=el.scrollHeight;});
+        assert.deepEqual(await closeHelp.boundingBox(),closeBox);
+        await tap("How to play","#close-help",helpClosed);
+        assert.equal(await page.locator(":focus").getAttribute("id"),"how");
+      }
+      await page.setViewportSize(usualViewport);
+      await page.keyboard.press("Enter");await page.keyboard.press("Tab");
+      assert.equal(await page.locator(":focus").getAttribute("id"),"close-help");
+      await page.keyboard.press("Escape");await helpClosed();
+      assert.equal(await page.locator("#how").getAttribute("aria-expanded"),"false");
+      assert.equal(await page.locator(":focus").getAttribute("id"),"how");
       await tap("Home","#companion",()=>page.waitForFunction(()=>Boolean(document.querySelector("#companion")?.dataset.reaction)));
       await tap("Home","#change-partner","#partner-search");await leave();
       const muted=await page.locator("#sound").getAttribute("aria-pressed");

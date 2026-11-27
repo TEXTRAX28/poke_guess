@@ -325,16 +325,22 @@ h3,
   gap: calc(3 * var(--u));
 }
 .how-toggle {
-  justify-self: start;
-  min-height: 45px;
-  background: var(--deep);
-  border: 0;
-  color: var(--cream);
-  padding: 0 calc(2 * var(--u));
-  font: 500 16px/1.5 var(--pixel);
-  letter-spacing: var(--u);
+  grid-area: how;
+  justify-self: end;
+}
+.how-toggle .help-caret {
+  width: 16px;
+  height: 16px;
+  transition: transform 160ms steps(4, end);
+}
+.how-toggle:is(:hover, :focus-visible) .help-caret {
+  transform: translateX(2px);
+}
+.how-toggle[aria-expanded="true"] .help-caret {
+  transform: rotate(-90deg);
 }
 .launch {
+  grid-area: launch;
   position: relative;
   display: flex;
   justify-content: space-evenly;
@@ -371,6 +377,7 @@ h3,
   height: calc(7 * var(--u));
 }
 .home-row {
+  grid-area: shortcuts;
   display: flex;
   align-items: center;
   gap: calc(2 * var(--u));
@@ -383,10 +390,11 @@ h3,
   background: var(--deep);
   padding: var(--u);
 }
-.home-row .key {
+.home-shortcut {
   background: var(--deep);
   border-color: var(--hill);
-  font-size: 16px;
+  color: var(--cream);
+  letter-spacing: normal;
   padding: var(--u) calc(3 * var(--u));
 }
 .home-footer {
@@ -424,14 +432,68 @@ h3,
   color: var(--gold);
 }
 .inline-help {
-  position: absolute;
-  bottom: 100%;
-  left: 0;
-  right: 0;
-  max-height: 52dvh;
-  overflow: auto;
+  grid-area: help;
+  align-self: end;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: min(52dvh, calc(100% - var(--u)));
+  overflow: hidden;
   z-index: 3;
   color: var(--ink);
+  transition: opacity 180ms ease-out, display 180ms allow-discrete;
+}
+.help-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: var(--u) solid var(--paper);
+}
+.help-panel-head h2 {
+  margin: 0;
+  font: 700 24px/1 var(--pixel);
+}
+.help-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+}
+.help-close span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--hill);
+  background: var(--deep);
+  box-shadow: 2px 2px var(--ink);
+}
+.help-close:is(:hover, :focus-visible) span {
+  border-color: var(--gold);
+}
+.help-close .pixel-icon {
+  width: 16px;
+  height: 16px;
+}
+.help-panel-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: calc(2 * var(--u));
+  transition: translate 180ms ease-out;
+}
+.help-panel-body:focus-visible {
+  outline-offset: calc(-1 * var(--u));
+}
+.inline-help[hidden] { opacity: 0; }
+.inline-help[hidden] .help-panel-body { translate: 0 8px; }
+@starting-style {
+  .inline-help:not([hidden]) { opacity: 0; }
+  .inline-help:not([hidden]) .help-panel-body { translate: 0 8px; }
 }
 .sheet,
 dialog {
@@ -1112,7 +1174,7 @@ html.paused *::after {
   .button-row {
     gap: calc(2 * var(--u));
   }
-  .home-row .key {
+  .home-shortcut {
     padding-inline: calc(2 * var(--u));
   }
 }
@@ -1178,7 +1240,7 @@ html.paused *::after {
 #world[data-screen="home"] #main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto minmax(var(--u), 5dvh) auto;
+  grid-template-rows: minmax(0, 1fr) minmax(var(--u), 5dvh) auto;
   justify-items: center;
 }
 .home-console {
@@ -1186,17 +1248,17 @@ html.paused *::after {
   inset: auto;
   transform: none;
   pointer-events: none;
-  grid-row: 2;
+  grid-row: 1;
   min-width: 0;
+  min-height: 0;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "help" "how" "launch" "shortcuts";
 }
 .home-console > * { pointer-events: auto; }
-.home-row .key {
-  color: var(--cream);
-}
 .home-footer {
   position: static;
-  grid-row: 4;
+  grid-row: 3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1720,15 +1782,25 @@ small {
 .subtitle {
   margin: 0 0 6px;
 }
-.home-console .how-toggle {
-  justify-self: end;
-}
 .home-title,
 .home-console {
   z-index: 2;
 }
 @media (orientation: landscape) and (max-height: 500px) {
   #world[data-screen="home"] .subtitle { width: max-content; max-width: 100%; margin-inline: auto; }
+  .home-console {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "help ." "help how" "launch launch" "shortcuts shortcuts";
+  }
+  .inline-help {
+    margin-inline-start: 48px;
+    padding-block: var(--u);
+  }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .inline-help {
+    max-height: min(52dvh, calc(100% - 45px - 6 * var(--u)));
+  }
 }
 .home-footer .compact-credit {
   display: none;
@@ -1859,11 +1931,8 @@ dialog.partner-modal {
   .home-row {
     gap: 3px;
   }
-  .home-console .home-row .key {
+  .home-shortcut {
     padding-inline: 6px;
-  }
-  .home-console .how-toggle {
-    min-height: 44px;
   }
 }
 @media (max-width: 540px) {
@@ -1877,7 +1946,7 @@ dialog.partner-modal {
     width: min(560px, calc(100% - 30px));
   }
   #world[data-screen="home"] #main {
-    grid-template-rows: minmax(0, 1fr) auto 8px auto;
+    grid-template-rows: minmax(0, 1fr) 8px auto;
   }
   .home-title .home-stats {
     padding: 0 5px;

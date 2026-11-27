@@ -46,7 +46,6 @@ let nextState,
   opener,
   deadline = 0,
   lastTick = -1;
-let inlineHelp = false;
 let movesUI = null;
 let homeCompanion;
 let offline = false;
@@ -396,7 +395,6 @@ function offlineNotice() {
 }
 function showHome() {
   screen = "home";
-  inlineHelp = false;
   const r = rules(),
     daily = home.daily;
   const active = [settings.difficulty, ...Object.keys(daily)]
@@ -408,11 +406,17 @@ function showHome() {
   main.innerHTML = `<div class="home-title"><h1 class="wordmark"><span class="visually-hidden">PokeGuess</span><img src="/assets/pokeguess.png" alt=""></h1>
     <div class="subtitle">The daily battle</div><p class="home-stats">${offline ? '<span class="badge">OFFLINE</span> ' : ""}Up to ${r.ROUNDS} questions · ${r.ROUND_SECONDS} seconds each · rarer answers hit harder</p></div>
     ${companionMarkup()}
-    <div class="home-console"><div class="sheet inline-help" id="inline-help" hidden>${help(r)}</div>
-    <button id="how" class="how-toggle" aria-controls="inline-help" aria-expanded="false">▸ How to play</button>
+    <div class="home-console">
+    <button type="button" id="how" class="key home-shortcut how-toggle" aria-controls="inline-help" aria-expanded="false">${icon("right", "help-caret")}How to play</button>
+    <section class="sheet inline-help" id="inline-help" aria-labelledby="help-title" hidden inert>
+      <header class="help-panel-head"><h2 id="help-title">How to play</h2>
+        <button type="button" id="close-help" class="help-close" aria-label="Close How to play"><span>${icon("close")}</span></button>
+      </header>
+      <div class="help-panel-body" tabindex="0">${help(r)}</div>
+    </section>
     <button class="launch" id="launch">${icon("ball")}<span>${active ? "Resume battle" : finished ? "See today's result" : esc(r.START_LABEL || "Start battle")}</span>${icon("ball")}</button>
     <div class="home-row"><span class="daily-number">Daily #${home.number}${finished ? '<br><span class="reset-clock"></span>' : ""}</span>
-    ${action("unlimited", UNLIMITED)}${action("pokedex", "Pokédex")}</div></div>
+    ${action("unlimited", UNLIMITED, "home-shortcut")}${action("pokedex", "Pokédex", "home-shortcut")}</div></div>
     <footer class="home-footer"${storage.read("privacy-notice-dismissed", false) ? " hidden" : ""}><span>${disclaimer}</span><a class="compact-credit" href="#about" data-action="about">Fan project · Credits</a> <a href="#privacy" data-action="privacy" aria-haspopup="dialog">Privacy</a>
     ${action("dismiss-privacy", "Got it", "quiet")}</footer>`;
   $("#launch").onclick = () =>
@@ -421,12 +425,16 @@ function showHome() {
       : finished
         ? go("result/" + finished.id)
         : transition("difficulty/daily");
-  $("#how").onclick = () => {
-    inlineHelp = !inlineHelp;
-    $("#inline-help").hidden = !inlineHelp;
-    $("#how").setAttribute("aria-expanded", String(inlineHelp));
-    $("#how").textContent = (inlineHelp ? "▾" : "▸") + " How to play";
-  };
+  const how = $("#how"), panel = $("#inline-help");
+  function setHelpOpen(open) {
+    how.setAttribute("aria-expanded", String(open));
+    if (!open) how.focus({ preventScroll: true });
+    panel.inert = !open;
+    panel.hidden = !open;
+    if (open) $(".help-panel-body", panel).scrollTop = 0;
+  }
+  how.onclick = () => setHelpOpen(panel.hidden);
+  $("#close-help").onclick = () => setHelpOpen(false);
   frame("home", "home", null, null);
   homeCompanion = installCompanion(roster, frontBounds, profile?.activePartner?.currentSpeciesId || r.DEFAULT_PARTNER_ROOT, field, offline ? offlineNotice : homePicker, tell);
   if (!offline) watchReset();
@@ -1113,9 +1121,9 @@ document.addEventListener(
       $("#launch").click();
       return;
     }
-    if (screen === "home" && e.key === "Escape" && inlineHelp) {
-      $("#how").click();
-      $("#how").focus();
+    if (screen === "home" && e.key === "Escape" && $("#how[aria-expanded=true]")) {
+      e.preventDefault();
+      $("#close-help").click();
       return;
     }
     if (screen === "battle") {
