@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageSequence
 
-from battle.config import RULES
+from battle.families import reachable
 
 # Upright frames from the original 151-partner release, used when a broad idle
 # loop cannot clear both the door and the controls at the historic display size.
@@ -58,7 +58,7 @@ def measure_fronts(assets, files):
     """Union the nontransparent pixels of every composited frame, including GIF disposal."""
     manifest = {}
     grounded = {}
-    partners = range(RULES["PARTNER_POOL"][0], RULES["PARTNER_POOL"][1] + 1)
+    partners = set(reachable())
     output = assets / "sprites/grounded"
     output.mkdir(exist_ok=True)
     profiles = {}
@@ -121,6 +121,8 @@ def measure_fronts(assets, files):
     portrait_dir = assets / "sprites/compact"
     portrait_dir.mkdir(exist_ok=True)
     for n, (index, mirror, degrees) in COMPACT.items():
+        if n not in partners:
+            continue
         with Image.open(assets / f"sprites/animated/{n}.gif") as gif:
             gif.seek(index)
             portrait = field_pose(gif, mirror, degrees)
@@ -138,6 +140,11 @@ def measure_fronts(assets, files):
         for pose, boxes in manifest.items()
     ]
     (assets / "sprites/bounds.json").write_text("{\n" + ",\n".join(sections) + "\n}\n", encoding="utf8")
+    # These two directories are entirely generated. Retire poses removed from the active pool.
+    for folder, extension, active in [(output, ".webp", grounded), (portrait_dir, ".png", compact)]:
+        for item in folder.glob("*" + extension):
+            if item.stem.isdecimal() and item.stem not in active:
+                item.unlink()
     return [output / f"{n}.webp" for n in grounded] + [portrait_dir / f"{n}.png" for n in compact]
 
 

@@ -5,7 +5,8 @@ import json
 from collections import defaultdict
 from functools import lru_cache
 
-from .config import ROOT, RULES
+from .config import ROOT
+from .families import reachable
 from .pokedex import index
 
 CORE = ("tackle", "scratch", "slash", "quick-attack")
@@ -21,11 +22,14 @@ def compile_moves(stretch=False):
     types = {r["id"]: r["identifier"].capitalize() for r in rows("types")}
     classes = {r["id"]: r["identifier"] for r in rows("move_damage_classes")}
     names = {r["move_id"]: r["name"] for r in rows("move_names") if r["local_language_id"] == "9"}
-    lo, hi = RULES["PARTNER_POOL"]
+    species = set(reachable())
+    # Keep verified menus for former partners so their saved battle histories can display move names.
+    old_backs = json.loads((ROOT / "battle/assets.lock.json").read_bytes())["portraits"]["back"]
+    species.update(map(int, old_backs))
     identities = {
         r["id"]: int(r["species_id"])
         for r in rows("pokemon")
-        if r["is_default"] == "1" and lo <= int(r["species_id"]) <= hi
+        if r["is_default"] == "1" and int(r["species_id"]) in species
     }
     metadata = {}
     ids = {}
@@ -48,7 +52,7 @@ def compile_moves(stretch=False):
     partners = {}
     for entry in index()["species"]:
         n = entry["id"]
-        if not lo <= n <= hi:
+        if n not in species:
             continue
         choices = [k for k in CORE if k in learned[n]][:3]
         if stretch and len(choices) < 2:
@@ -76,9 +80,8 @@ def available(number):
 
 def availability_table():
     dex = {row["id"]: row for row in index()["species"]}
-    lo, hi = RULES["PARTNER_POOL"]
     lines = ["| Dex | Partner | Offered moves | Availability |", "| --- | --- | --- | --- |"]
-    for number in range(lo, hi + 1):
+    for number in reachable():
         choices = available(number)
         status = "Choice" if len(choices) > 1 else "Single move" if choices else "No library move"
         names = ", ".join(m["name"] for m in choices) or "Unnamed gesture"

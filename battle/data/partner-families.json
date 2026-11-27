@@ -1,0 +1,2434 @@
+{
+  "dataRevision": "cd5f6c6232f23430aa6089896d96230f5f7ecef4",
+  "spriteRevision": "c0542f7c51215d9672439012838c99f520596cbd",
+  "filter": {
+    "member_species_range": [
+      1,
+      151
+    ],
+    "max_species_id": 649
+  },
+  "families": [
+    {
+      "root": 1,
+      "chain": 1,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 1,
+          "defaultId": 1,
+          "name": "Bulbasaur",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            2
+          ],
+          "front": "/assets/sprites/front/1.png",
+          "back": "/assets/sprites/back/1.png"
+        },
+        {
+          "id": 2,
+          "defaultId": 2,
+          "name": "Ivysaur",
+          "parent": 1,
+          "stage": 2,
+          "children": [
+            3
+          ],
+          "front": "/assets/sprites/front/2.png",
+          "back": "/assets/sprites/back/2.png"
+        },
+        {
+          "id": 3,
+          "defaultId": 3,
+          "name": "Venusaur",
+          "parent": 2,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/3.png",
+          "back": "/assets/sprites/back/3.png"
+        }
+      ]
+    },
+    {
+      "root": 4,
+      "chain": 2,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 4,
+          "defaultId": 4,
+          "name": "Charmander",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            5
+          ],
+          "front": "/assets/sprites/front/4.png",
+          "back": "/assets/sprites/back/4.png"
+        },
+        {
+          "id": 5,
+          "defaultId": 5,
+          "name": "Charmeleon",
+          "parent": 4,
+          "stage": 2,
+          "children": [
+            6
+          ],
+          "front": "/assets/sprites/front/5.png",
+          "back": "/assets/sprites/back/5.png"
+        },
+        {
+          "id": 6,
+          "defaultId": 6,
+          "name": "Charizard",
+          "parent": 5,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/6.png",
+          "back": "/assets/sprites/back/6.png"
+        }
+      ]
+    },
+    {
+      "root": 7,
+      "chain": 3,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 7,
+          "defaultId": 7,
+          "name": "Squirtle",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            8
+          ],
+          "front": "/assets/sprites/front/7.png",
+          "back": "/assets/sprites/back/7.png"
+        },
+        {
+          "id": 8,
+          "defaultId": 8,
+          "name": "Wartortle",
+          "parent": 7,
+          "stage": 2,
+          "children": [
+            9
+          ],
+          "front": "/assets/sprites/front/8.png",
+          "back": "/assets/sprites/back/8.png"
+        },
+        {
+          "id": 9,
+          "defaultId": 9,
+          "name": "Blastoise",
+          "parent": 8,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/9.png",
+          "back": "/assets/sprites/back/9.png"
+        }
+      ]
+    },
+    {
+      "root": 10,
+      "chain": 4,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 10,
+          "defaultId": 10,
+          "name": "Caterpie",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            11
+          ],
+          "front": "/assets/sprites/front/10.png",
+          "back": "/assets/sprites/back/10.png"
+        },
+        {
+          "id": 11,
+          "defaultId": 11,
+          "name": "Metapod",
+          "parent": 10,
+          "stage": 2,
+          "children": [
+            12
+          ],
+          "front": "/assets/sprites/front/11.png",
+          "back": "/assets/sprites/back/11.png"
+        },
+        {
+          "id": 12,
+          "defaultId": 12,
+          "name": "Butterfree",
+          "parent": 11,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/12.png",
+          "back": "/assets/sprites/back/12.png"
+        }
+      ]
+    },
+    {
+      "root": 13,
+      "chain": 5,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 13,
+          "defaultId": 13,
+          "name": "Weedle",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            14
+          ],
+          "front": "/assets/sprites/front/13.png",
+          "back": "/assets/sprites/back/13.png"
+        },
+        {
+          "id": 14,
+          "defaultId": 14,
+          "name": "Kakuna",
+          "parent": 13,
+          "stage": 2,
+          "children": [
+            15
+          ],
+          "front": "/assets/sprites/front/14.png",
+          "back": "/assets/sprites/back/14.png"
+        },
+        {
+          "id": 15,
+          "defaultId": 15,
+          "name": "Beedrill",
+          "parent": 14,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/15.png",
+          "back": "/assets/sprites/back/15.png"
+        }
+      ]
+    },
+    {
+      "root": 16,
+      "chain": 6,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 16,
+          "defaultId": 16,
+          "name": "Pidgey",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            17
+          ],
+          "front": "/assets/sprites/front/16.png",
+          "back": "/assets/sprites/back/16.png"
+        },
+        {
+          "id": 17,
+          "defaultId": 17,
+          "name": "Pidgeotto",
+          "parent": 16,
+          "stage": 2,
+          "children": [
+            18
+          ],
+          "front": "/assets/sprites/front/17.png",
+          "back": "/assets/sprites/back/17.png"
+        },
+        {
+          "id": 18,
+          "defaultId": 18,
+          "name": "Pidgeot",
+          "parent": 17,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/18.png",
+          "back": "/assets/sprites/back/18.png"
+        }
+      ]
+    },
+    {
+      "root": 19,
+      "chain": 7,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 19,
+          "defaultId": 19,
+          "name": "Rattata",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            20
+          ],
+          "front": "/assets/sprites/front/19.png",
+          "back": "/assets/sprites/back/19.png"
+        },
+        {
+          "id": 20,
+          "defaultId": 20,
+          "name": "Raticate",
+          "parent": 19,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/20.png",
+          "back": "/assets/sprites/back/20.png"
+        }
+      ]
+    },
+    {
+      "root": 21,
+      "chain": 8,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 21,
+          "defaultId": 21,
+          "name": "Spearow",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            22
+          ],
+          "front": "/assets/sprites/front/21.png",
+          "back": "/assets/sprites/back/21.png"
+        },
+        {
+          "id": 22,
+          "defaultId": 22,
+          "name": "Fearow",
+          "parent": 21,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/22.png",
+          "back": "/assets/sprites/back/22.png"
+        }
+      ]
+    },
+    {
+      "root": 23,
+      "chain": 9,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 23,
+          "defaultId": 23,
+          "name": "Ekans",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            24
+          ],
+          "front": "/assets/sprites/front/23.png",
+          "back": "/assets/sprites/back/23.png"
+        },
+        {
+          "id": 24,
+          "defaultId": 24,
+          "name": "Arbok",
+          "parent": 23,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/24.png",
+          "back": "/assets/sprites/back/24.png"
+        }
+      ]
+    },
+    {
+      "root": 27,
+      "chain": 11,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 27,
+          "defaultId": 27,
+          "name": "Sandshrew",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            28
+          ],
+          "front": "/assets/sprites/front/27.png",
+          "back": "/assets/sprites/back/27.png"
+        },
+        {
+          "id": 28,
+          "defaultId": 28,
+          "name": "Sandslash",
+          "parent": 27,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/28.png",
+          "back": "/assets/sprites/back/28.png"
+        }
+      ]
+    },
+    {
+      "root": 29,
+      "chain": 12,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 29,
+          "defaultId": 29,
+          "name": "Nidoran♀",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            30
+          ],
+          "front": "/assets/sprites/front/29.png",
+          "back": "/assets/sprites/back/29.png"
+        },
+        {
+          "id": 30,
+          "defaultId": 30,
+          "name": "Nidorina",
+          "parent": 29,
+          "stage": 2,
+          "children": [
+            31
+          ],
+          "front": "/assets/sprites/front/30.png",
+          "back": "/assets/sprites/back/30.png"
+        },
+        {
+          "id": 31,
+          "defaultId": 31,
+          "name": "Nidoqueen",
+          "parent": 30,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/31.png",
+          "back": "/assets/sprites/back/31.png"
+        }
+      ]
+    },
+    {
+      "root": 32,
+      "chain": 13,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 32,
+          "defaultId": 32,
+          "name": "Nidoran♂",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            33
+          ],
+          "front": "/assets/sprites/front/32.png",
+          "back": "/assets/sprites/back/32.png"
+        },
+        {
+          "id": 33,
+          "defaultId": 33,
+          "name": "Nidorino",
+          "parent": 32,
+          "stage": 2,
+          "children": [
+            34
+          ],
+          "front": "/assets/sprites/front/33.png",
+          "back": "/assets/sprites/back/33.png"
+        },
+        {
+          "id": 34,
+          "defaultId": 34,
+          "name": "Nidoking",
+          "parent": 33,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/34.png",
+          "back": "/assets/sprites/back/34.png"
+        }
+      ]
+    },
+    {
+      "root": 37,
+      "chain": 15,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 37,
+          "defaultId": 37,
+          "name": "Vulpix",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            38
+          ],
+          "front": "/assets/sprites/front/37.png",
+          "back": "/assets/sprites/back/37.png"
+        },
+        {
+          "id": 38,
+          "defaultId": 38,
+          "name": "Ninetales",
+          "parent": 37,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/38.png",
+          "back": "/assets/sprites/back/38.png"
+        }
+      ]
+    },
+    {
+      "root": 41,
+      "chain": 17,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 41,
+          "defaultId": 41,
+          "name": "Zubat",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            42
+          ],
+          "front": "/assets/sprites/front/41.png",
+          "back": "/assets/sprites/back/41.png"
+        },
+        {
+          "id": 42,
+          "defaultId": 42,
+          "name": "Golbat",
+          "parent": 41,
+          "stage": 2,
+          "children": [
+            169
+          ],
+          "front": "/assets/sprites/front/42.png",
+          "back": "/assets/sprites/back/42.png"
+        },
+        {
+          "id": 169,
+          "defaultId": 169,
+          "name": "Crobat",
+          "parent": 42,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/169.png",
+          "back": "/assets/sprites/back/169.png"
+        }
+      ]
+    },
+    {
+      "root": 43,
+      "chain": 18,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 43,
+          "defaultId": 43,
+          "name": "Oddish",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            44
+          ],
+          "front": "/assets/sprites/front/43.png",
+          "back": "/assets/sprites/back/43.png"
+        },
+        {
+          "id": 44,
+          "defaultId": 44,
+          "name": "Gloom",
+          "parent": 43,
+          "stage": 2,
+          "children": [
+            45,
+            182
+          ],
+          "front": "/assets/sprites/front/44.png",
+          "back": "/assets/sprites/back/44.png"
+        },
+        {
+          "id": 45,
+          "defaultId": 45,
+          "name": "Vileplume",
+          "parent": 44,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/45.png",
+          "back": "/assets/sprites/back/45.png"
+        },
+        {
+          "id": 182,
+          "defaultId": 182,
+          "name": "Bellossom",
+          "parent": 44,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/182.png",
+          "back": "/assets/sprites/back/182.png"
+        }
+      ]
+    },
+    {
+      "root": 46,
+      "chain": 19,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 46,
+          "defaultId": 46,
+          "name": "Paras",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            47
+          ],
+          "front": "/assets/sprites/front/46.png",
+          "back": "/assets/sprites/back/46.png"
+        },
+        {
+          "id": 47,
+          "defaultId": 47,
+          "name": "Parasect",
+          "parent": 46,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/47.png",
+          "back": "/assets/sprites/back/47.png"
+        }
+      ]
+    },
+    {
+      "root": 48,
+      "chain": 20,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 48,
+          "defaultId": 48,
+          "name": "Venonat",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            49
+          ],
+          "front": "/assets/sprites/front/48.png",
+          "back": "/assets/sprites/back/48.png"
+        },
+        {
+          "id": 49,
+          "defaultId": 49,
+          "name": "Venomoth",
+          "parent": 48,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/49.png",
+          "back": "/assets/sprites/back/49.png"
+        }
+      ]
+    },
+    {
+      "root": 50,
+      "chain": 21,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 50,
+          "defaultId": 50,
+          "name": "Diglett",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            51
+          ],
+          "front": "/assets/sprites/front/50.png",
+          "back": "/assets/sprites/back/50.png"
+        },
+        {
+          "id": 51,
+          "defaultId": 51,
+          "name": "Dugtrio",
+          "parent": 50,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/51.png",
+          "back": "/assets/sprites/back/51.png"
+        }
+      ]
+    },
+    {
+      "root": 52,
+      "chain": 22,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 52,
+          "defaultId": 52,
+          "name": "Meowth",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            53
+          ],
+          "front": "/assets/sprites/front/52.png",
+          "back": "/assets/sprites/back/52.png"
+        },
+        {
+          "id": 53,
+          "defaultId": 53,
+          "name": "Persian",
+          "parent": 52,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/53.png",
+          "back": "/assets/sprites/back/53.png"
+        }
+      ]
+    },
+    {
+      "root": 54,
+      "chain": 23,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 54,
+          "defaultId": 54,
+          "name": "Psyduck",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            55
+          ],
+          "front": "/assets/sprites/front/54.png",
+          "back": "/assets/sprites/back/54.png"
+        },
+        {
+          "id": 55,
+          "defaultId": 55,
+          "name": "Golduck",
+          "parent": 54,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/55.png",
+          "back": "/assets/sprites/back/55.png"
+        }
+      ]
+    },
+    {
+      "root": 56,
+      "chain": 24,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 56,
+          "defaultId": 56,
+          "name": "Mankey",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            57
+          ],
+          "front": "/assets/sprites/front/56.png",
+          "back": "/assets/sprites/back/56.png"
+        },
+        {
+          "id": 57,
+          "defaultId": 57,
+          "name": "Primeape",
+          "parent": 56,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/57.png",
+          "back": "/assets/sprites/back/57.png"
+        }
+      ]
+    },
+    {
+      "root": 58,
+      "chain": 25,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 58,
+          "defaultId": 58,
+          "name": "Growlithe",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            59
+          ],
+          "front": "/assets/sprites/front/58.png",
+          "back": "/assets/sprites/back/58.png"
+        },
+        {
+          "id": 59,
+          "defaultId": 59,
+          "name": "Arcanine",
+          "parent": 58,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/59.png",
+          "back": "/assets/sprites/back/59.png"
+        }
+      ]
+    },
+    {
+      "root": 60,
+      "chain": 26,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 60,
+          "defaultId": 60,
+          "name": "Poliwag",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            61
+          ],
+          "front": "/assets/sprites/front/60.png",
+          "back": "/assets/sprites/back/60.png"
+        },
+        {
+          "id": 61,
+          "defaultId": 61,
+          "name": "Poliwhirl",
+          "parent": 60,
+          "stage": 2,
+          "children": [
+            62,
+            186
+          ],
+          "front": "/assets/sprites/front/61.png",
+          "back": "/assets/sprites/back/61.png"
+        },
+        {
+          "id": 62,
+          "defaultId": 62,
+          "name": "Poliwrath",
+          "parent": 61,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/62.png",
+          "back": "/assets/sprites/back/62.png"
+        },
+        {
+          "id": 186,
+          "defaultId": 186,
+          "name": "Politoed",
+          "parent": 61,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/186.png",
+          "back": "/assets/sprites/back/186.png"
+        }
+      ]
+    },
+    {
+      "root": 63,
+      "chain": 27,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 63,
+          "defaultId": 63,
+          "name": "Abra",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            64
+          ],
+          "front": "/assets/sprites/front/63.png",
+          "back": "/assets/sprites/back/63.png"
+        },
+        {
+          "id": 64,
+          "defaultId": 64,
+          "name": "Kadabra",
+          "parent": 63,
+          "stage": 2,
+          "children": [
+            65
+          ],
+          "front": "/assets/sprites/front/64.png",
+          "back": "/assets/sprites/back/64.png"
+        },
+        {
+          "id": 65,
+          "defaultId": 65,
+          "name": "Alakazam",
+          "parent": 64,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/65.png",
+          "back": "/assets/sprites/back/65.png"
+        }
+      ]
+    },
+    {
+      "root": 66,
+      "chain": 28,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 66,
+          "defaultId": 66,
+          "name": "Machop",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            67
+          ],
+          "front": "/assets/sprites/front/66.png",
+          "back": "/assets/sprites/back/66.png"
+        },
+        {
+          "id": 67,
+          "defaultId": 67,
+          "name": "Machoke",
+          "parent": 66,
+          "stage": 2,
+          "children": [
+            68
+          ],
+          "front": "/assets/sprites/front/67.png",
+          "back": "/assets/sprites/back/67.png"
+        },
+        {
+          "id": 68,
+          "defaultId": 68,
+          "name": "Machamp",
+          "parent": 67,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/68.png",
+          "back": "/assets/sprites/back/68.png"
+        }
+      ]
+    },
+    {
+      "root": 69,
+      "chain": 29,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 69,
+          "defaultId": 69,
+          "name": "Bellsprout",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            70
+          ],
+          "front": "/assets/sprites/front/69.png",
+          "back": "/assets/sprites/back/69.png"
+        },
+        {
+          "id": 70,
+          "defaultId": 70,
+          "name": "Weepinbell",
+          "parent": 69,
+          "stage": 2,
+          "children": [
+            71
+          ],
+          "front": "/assets/sprites/front/70.png",
+          "back": "/assets/sprites/back/70.png"
+        },
+        {
+          "id": 71,
+          "defaultId": 71,
+          "name": "Victreebel",
+          "parent": 70,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/71.png",
+          "back": "/assets/sprites/back/71.png"
+        }
+      ]
+    },
+    {
+      "root": 72,
+      "chain": 30,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 72,
+          "defaultId": 72,
+          "name": "Tentacool",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            73
+          ],
+          "front": "/assets/sprites/front/72.png",
+          "back": "/assets/sprites/back/72.png"
+        },
+        {
+          "id": 73,
+          "defaultId": 73,
+          "name": "Tentacruel",
+          "parent": 72,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/73.png",
+          "back": "/assets/sprites/back/73.png"
+        }
+      ]
+    },
+    {
+      "root": 74,
+      "chain": 31,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 74,
+          "defaultId": 74,
+          "name": "Geodude",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            75
+          ],
+          "front": "/assets/sprites/front/74.png",
+          "back": "/assets/sprites/back/74.png"
+        },
+        {
+          "id": 75,
+          "defaultId": 75,
+          "name": "Graveler",
+          "parent": 74,
+          "stage": 2,
+          "children": [
+            76
+          ],
+          "front": "/assets/sprites/front/75.png",
+          "back": "/assets/sprites/back/75.png"
+        },
+        {
+          "id": 76,
+          "defaultId": 76,
+          "name": "Golem",
+          "parent": 75,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/76.png",
+          "back": "/assets/sprites/back/76.png"
+        }
+      ]
+    },
+    {
+      "root": 77,
+      "chain": 32,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 77,
+          "defaultId": 77,
+          "name": "Ponyta",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            78
+          ],
+          "front": "/assets/sprites/front/77.png",
+          "back": "/assets/sprites/back/77.png"
+        },
+        {
+          "id": 78,
+          "defaultId": 78,
+          "name": "Rapidash",
+          "parent": 77,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/78.png",
+          "back": "/assets/sprites/back/78.png"
+        }
+      ]
+    },
+    {
+      "root": 79,
+      "chain": 33,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 79,
+          "defaultId": 79,
+          "name": "Slowpoke",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            80,
+            199
+          ],
+          "front": "/assets/sprites/front/79.png",
+          "back": "/assets/sprites/back/79.png"
+        },
+        {
+          "id": 80,
+          "defaultId": 80,
+          "name": "Slowbro",
+          "parent": 79,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/80.png",
+          "back": "/assets/sprites/back/80.png"
+        },
+        {
+          "id": 199,
+          "defaultId": 199,
+          "name": "Slowking",
+          "parent": 79,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/199.png",
+          "back": "/assets/sprites/back/199.png"
+        }
+      ]
+    },
+    {
+      "root": 81,
+      "chain": 34,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 81,
+          "defaultId": 81,
+          "name": "Magnemite",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            82
+          ],
+          "front": "/assets/sprites/front/81.png",
+          "back": "/assets/sprites/back/81.png"
+        },
+        {
+          "id": 82,
+          "defaultId": 82,
+          "name": "Magneton",
+          "parent": 81,
+          "stage": 2,
+          "children": [
+            462
+          ],
+          "front": "/assets/sprites/front/82.png",
+          "back": "/assets/sprites/back/82.png"
+        },
+        {
+          "id": 462,
+          "defaultId": 462,
+          "name": "Magnezone",
+          "parent": 82,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/462.png",
+          "back": "/assets/sprites/back/462.png"
+        }
+      ]
+    },
+    {
+      "root": 84,
+      "chain": 36,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 84,
+          "defaultId": 84,
+          "name": "Doduo",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            85
+          ],
+          "front": "/assets/sprites/front/84.png",
+          "back": "/assets/sprites/back/84.png"
+        },
+        {
+          "id": 85,
+          "defaultId": 85,
+          "name": "Dodrio",
+          "parent": 84,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/85.png",
+          "back": "/assets/sprites/back/85.png"
+        }
+      ]
+    },
+    {
+      "root": 86,
+      "chain": 37,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 86,
+          "defaultId": 86,
+          "name": "Seel",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            87
+          ],
+          "front": "/assets/sprites/front/86.png",
+          "back": "/assets/sprites/back/86.png"
+        },
+        {
+          "id": 87,
+          "defaultId": 87,
+          "name": "Dewgong",
+          "parent": 86,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/87.png",
+          "back": "/assets/sprites/back/87.png"
+        }
+      ]
+    },
+    {
+      "root": 88,
+      "chain": 38,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 88,
+          "defaultId": 88,
+          "name": "Grimer",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            89
+          ],
+          "front": "/assets/sprites/front/88.png",
+          "back": "/assets/sprites/back/88.png"
+        },
+        {
+          "id": 89,
+          "defaultId": 89,
+          "name": "Muk",
+          "parent": 88,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/89.png",
+          "back": "/assets/sprites/back/89.png"
+        }
+      ]
+    },
+    {
+      "root": 90,
+      "chain": 39,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 90,
+          "defaultId": 90,
+          "name": "Shellder",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            91
+          ],
+          "front": "/assets/sprites/front/90.png",
+          "back": "/assets/sprites/back/90.png"
+        },
+        {
+          "id": 91,
+          "defaultId": 91,
+          "name": "Cloyster",
+          "parent": 90,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/91.png",
+          "back": "/assets/sprites/back/91.png"
+        }
+      ]
+    },
+    {
+      "root": 92,
+      "chain": 40,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 92,
+          "defaultId": 92,
+          "name": "Gastly",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            93
+          ],
+          "front": "/assets/sprites/front/92.png",
+          "back": "/assets/sprites/back/92.png"
+        },
+        {
+          "id": 93,
+          "defaultId": 93,
+          "name": "Haunter",
+          "parent": 92,
+          "stage": 2,
+          "children": [
+            94
+          ],
+          "front": "/assets/sprites/front/93.png",
+          "back": "/assets/sprites/back/93.png"
+        },
+        {
+          "id": 94,
+          "defaultId": 94,
+          "name": "Gengar",
+          "parent": 93,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/94.png",
+          "back": "/assets/sprites/back/94.png"
+        }
+      ]
+    },
+    {
+      "root": 95,
+      "chain": 41,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 95,
+          "defaultId": 95,
+          "name": "Onix",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            208
+          ],
+          "front": "/assets/sprites/front/95.png",
+          "back": "/assets/sprites/back/95.png"
+        },
+        {
+          "id": 208,
+          "defaultId": 208,
+          "name": "Steelix",
+          "parent": 95,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/208.png",
+          "back": "/assets/sprites/back/208.png"
+        }
+      ]
+    },
+    {
+      "root": 96,
+      "chain": 42,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 96,
+          "defaultId": 96,
+          "name": "Drowzee",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            97
+          ],
+          "front": "/assets/sprites/front/96.png",
+          "back": "/assets/sprites/back/96.png"
+        },
+        {
+          "id": 97,
+          "defaultId": 97,
+          "name": "Hypno",
+          "parent": 96,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/97.png",
+          "back": "/assets/sprites/back/97.png"
+        }
+      ]
+    },
+    {
+      "root": 98,
+      "chain": 43,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 98,
+          "defaultId": 98,
+          "name": "Krabby",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            99
+          ],
+          "front": "/assets/sprites/front/98.png",
+          "back": "/assets/sprites/back/98.png"
+        },
+        {
+          "id": 99,
+          "defaultId": 99,
+          "name": "Kingler",
+          "parent": 98,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/99.png",
+          "back": "/assets/sprites/back/99.png"
+        }
+      ]
+    },
+    {
+      "root": 100,
+      "chain": 44,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 100,
+          "defaultId": 100,
+          "name": "Voltorb",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            101
+          ],
+          "front": "/assets/sprites/front/100.png",
+          "back": "/assets/sprites/back/100.png"
+        },
+        {
+          "id": 101,
+          "defaultId": 101,
+          "name": "Electrode",
+          "parent": 100,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/101.png",
+          "back": "/assets/sprites/back/101.png"
+        }
+      ]
+    },
+    {
+      "root": 102,
+      "chain": 45,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 102,
+          "defaultId": 102,
+          "name": "Exeggcute",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            103
+          ],
+          "front": "/assets/sprites/front/102.png",
+          "back": "/assets/sprites/back/102.png"
+        },
+        {
+          "id": 103,
+          "defaultId": 103,
+          "name": "Exeggutor",
+          "parent": 102,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/103.png",
+          "back": "/assets/sprites/back/103.png"
+        }
+      ]
+    },
+    {
+      "root": 104,
+      "chain": 46,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 104,
+          "defaultId": 104,
+          "name": "Cubone",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            105
+          ],
+          "front": "/assets/sprites/front/104.png",
+          "back": "/assets/sprites/back/104.png"
+        },
+        {
+          "id": 105,
+          "defaultId": 105,
+          "name": "Marowak",
+          "parent": 104,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/105.png",
+          "back": "/assets/sprites/back/105.png"
+        }
+      ]
+    },
+    {
+      "root": 108,
+      "chain": 48,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 108,
+          "defaultId": 108,
+          "name": "Lickitung",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            463
+          ],
+          "front": "/assets/sprites/front/108.png",
+          "back": "/assets/sprites/back/108.png"
+        },
+        {
+          "id": 463,
+          "defaultId": 463,
+          "name": "Lickilicky",
+          "parent": 108,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/463.png",
+          "back": "/assets/sprites/back/463.png"
+        }
+      ]
+    },
+    {
+      "root": 109,
+      "chain": 49,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 109,
+          "defaultId": 109,
+          "name": "Koffing",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            110
+          ],
+          "front": "/assets/sprites/front/109.png",
+          "back": "/assets/sprites/back/109.png"
+        },
+        {
+          "id": 110,
+          "defaultId": 110,
+          "name": "Weezing",
+          "parent": 109,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/110.png",
+          "back": "/assets/sprites/back/110.png"
+        }
+      ]
+    },
+    {
+      "root": 111,
+      "chain": 50,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 111,
+          "defaultId": 111,
+          "name": "Rhyhorn",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            112
+          ],
+          "front": "/assets/sprites/front/111.png",
+          "back": "/assets/sprites/back/111.png"
+        },
+        {
+          "id": 112,
+          "defaultId": 112,
+          "name": "Rhydon",
+          "parent": 111,
+          "stage": 2,
+          "children": [
+            464
+          ],
+          "front": "/assets/sprites/front/112.png",
+          "back": "/assets/sprites/back/112.png"
+        },
+        {
+          "id": 464,
+          "defaultId": 464,
+          "name": "Rhyperior",
+          "parent": 112,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/464.png",
+          "back": "/assets/sprites/back/464.png"
+        }
+      ]
+    },
+    {
+      "root": 114,
+      "chain": 52,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 114,
+          "defaultId": 114,
+          "name": "Tangela",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            465
+          ],
+          "front": "/assets/sprites/front/114.png",
+          "back": "/assets/sprites/back/114.png"
+        },
+        {
+          "id": 465,
+          "defaultId": 465,
+          "name": "Tangrowth",
+          "parent": 114,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/465.png",
+          "back": "/assets/sprites/back/465.png"
+        }
+      ]
+    },
+    {
+      "root": 116,
+      "chain": 54,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 116,
+          "defaultId": 116,
+          "name": "Horsea",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            117
+          ],
+          "front": "/assets/sprites/front/116.png",
+          "back": "/assets/sprites/back/116.png"
+        },
+        {
+          "id": 117,
+          "defaultId": 117,
+          "name": "Seadra",
+          "parent": 116,
+          "stage": 2,
+          "children": [
+            230
+          ],
+          "front": "/assets/sprites/front/117.png",
+          "back": "/assets/sprites/back/117.png"
+        },
+        {
+          "id": 230,
+          "defaultId": 230,
+          "name": "Kingdra",
+          "parent": 117,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/230.png",
+          "back": "/assets/sprites/back/230.png"
+        }
+      ]
+    },
+    {
+      "root": 118,
+      "chain": 55,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 118,
+          "defaultId": 118,
+          "name": "Goldeen",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            119
+          ],
+          "front": "/assets/sprites/front/118.png",
+          "back": "/assets/sprites/back/118.png"
+        },
+        {
+          "id": 119,
+          "defaultId": 119,
+          "name": "Seaking",
+          "parent": 118,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/119.png",
+          "back": "/assets/sprites/back/119.png"
+        }
+      ]
+    },
+    {
+      "root": 120,
+      "chain": 56,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 120,
+          "defaultId": 120,
+          "name": "Staryu",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            121
+          ],
+          "front": "/assets/sprites/front/120.png",
+          "back": "/assets/sprites/back/120.png"
+        },
+        {
+          "id": 121,
+          "defaultId": 121,
+          "name": "Starmie",
+          "parent": 120,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/121.png",
+          "back": "/assets/sprites/back/121.png"
+        }
+      ]
+    },
+    {
+      "root": 123,
+      "chain": 58,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 123,
+          "defaultId": 123,
+          "name": "Scyther",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            212
+          ],
+          "front": "/assets/sprites/front/123.png",
+          "back": "/assets/sprites/back/123.png"
+        },
+        {
+          "id": 212,
+          "defaultId": 212,
+          "name": "Scizor",
+          "parent": 123,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/212.png",
+          "back": "/assets/sprites/back/212.png"
+        }
+      ]
+    },
+    {
+      "root": 129,
+      "chain": 64,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 129,
+          "defaultId": 129,
+          "name": "Magikarp",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            130
+          ],
+          "front": "/assets/sprites/front/129.png",
+          "back": "/assets/sprites/back/129.png"
+        },
+        {
+          "id": 130,
+          "defaultId": 130,
+          "name": "Gyarados",
+          "parent": 129,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/130.png",
+          "back": "/assets/sprites/back/130.png"
+        }
+      ]
+    },
+    {
+      "root": 133,
+      "chain": 67,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 133,
+          "defaultId": 133,
+          "name": "Eevee",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            134,
+            135,
+            136,
+            196,
+            197,
+            470,
+            471
+          ],
+          "front": "/assets/sprites/front/133.png",
+          "back": "/assets/sprites/back/133.png"
+        },
+        {
+          "id": 134,
+          "defaultId": 134,
+          "name": "Vaporeon",
+          "parent": 133,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/134.png",
+          "back": "/assets/sprites/back/134.png"
+        },
+        {
+          "id": 135,
+          "defaultId": 135,
+          "name": "Jolteon",
+          "parent": 133,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/135.png",
+          "back": "/assets/sprites/back/135.png"
+        },
+        {
+          "id": 136,
+          "defaultId": 136,
+          "name": "Flareon",
+          "parent": 133,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/136.png",
+          "back": "/assets/sprites/back/136.png"
+        },
+        {
+          "id": 196,
+          "defaultId": 196,
+          "name": "Espeon",
+          "parent": 133,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/196.png",
+          "back": "/assets/sprites/back/196.png"
+        },
+        {
+          "id": 197,
+          "defaultId": 197,
+          "name": "Umbreon",
+          "parent": 133,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/197.png",
+          "back": "/assets/sprites/back/197.png"
+        },
+        {
+          "id": 470,
+          "defaultId": 470,
+          "name": "Leafeon",
+          "parent": 133,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/470.png",
+          "back": "/assets/sprites/back/470.png"
+        },
+        {
+          "id": 471,
+          "defaultId": 471,
+          "name": "Glaceon",
+          "parent": 133,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/471.png",
+          "back": "/assets/sprites/back/471.png"
+        }
+      ]
+    },
+    {
+      "root": 137,
+      "chain": 68,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 137,
+          "defaultId": 137,
+          "name": "Porygon",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            233
+          ],
+          "front": "/assets/sprites/front/137.png",
+          "back": "/assets/sprites/back/137.png"
+        },
+        {
+          "id": 233,
+          "defaultId": 233,
+          "name": "Porygon2",
+          "parent": 137,
+          "stage": 2,
+          "children": [
+            474
+          ],
+          "front": "/assets/sprites/front/233.png",
+          "back": "/assets/sprites/back/233.png"
+        },
+        {
+          "id": 474,
+          "defaultId": 474,
+          "name": "Porygon-Z",
+          "parent": 233,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/474.png",
+          "back": "/assets/sprites/back/474.png"
+        }
+      ]
+    },
+    {
+      "root": 138,
+      "chain": 69,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 138,
+          "defaultId": 138,
+          "name": "Omanyte",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            139
+          ],
+          "front": "/assets/sprites/front/138.png",
+          "back": "/assets/sprites/back/138.png"
+        },
+        {
+          "id": 139,
+          "defaultId": 139,
+          "name": "Omastar",
+          "parent": 138,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/139.png",
+          "back": "/assets/sprites/back/139.png"
+        }
+      ]
+    },
+    {
+      "root": 140,
+      "chain": 70,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 140,
+          "defaultId": 140,
+          "name": "Kabuto",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            141
+          ],
+          "front": "/assets/sprites/front/140.png",
+          "back": "/assets/sprites/back/140.png"
+        },
+        {
+          "id": 141,
+          "defaultId": 141,
+          "name": "Kabutops",
+          "parent": 140,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/141.png",
+          "back": "/assets/sprites/back/141.png"
+        }
+      ]
+    },
+    {
+      "root": 147,
+      "chain": 76,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 147,
+          "defaultId": 147,
+          "name": "Dratini",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            148
+          ],
+          "front": "/assets/sprites/front/147.png",
+          "back": "/assets/sprites/back/147.png"
+        },
+        {
+          "id": 148,
+          "defaultId": 148,
+          "name": "Dragonair",
+          "parent": 147,
+          "stage": 2,
+          "children": [
+            149
+          ],
+          "front": "/assets/sprites/front/148.png",
+          "back": "/assets/sprites/back/148.png"
+        },
+        {
+          "id": 149,
+          "defaultId": 149,
+          "name": "Dragonite",
+          "parent": 148,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/149.png",
+          "back": "/assets/sprites/back/149.png"
+        }
+      ]
+    },
+    {
+      "root": 172,
+      "chain": 10,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 172,
+          "defaultId": 172,
+          "name": "Pichu",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            25
+          ],
+          "front": "/assets/sprites/front/172.png",
+          "back": "/assets/sprites/back/172.png"
+        },
+        {
+          "id": 25,
+          "defaultId": 25,
+          "name": "Pikachu",
+          "parent": 172,
+          "stage": 2,
+          "children": [
+            26
+          ],
+          "front": "/assets/sprites/front/25.png",
+          "back": "/assets/sprites/back/25.png"
+        },
+        {
+          "id": 26,
+          "defaultId": 26,
+          "name": "Raichu",
+          "parent": 25,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/26.png",
+          "back": "/assets/sprites/back/26.png"
+        }
+      ]
+    },
+    {
+      "root": 173,
+      "chain": 14,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 173,
+          "defaultId": 173,
+          "name": "Cleffa",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            35
+          ],
+          "front": "/assets/sprites/front/173.png",
+          "back": "/assets/sprites/back/173.png"
+        },
+        {
+          "id": 35,
+          "defaultId": 35,
+          "name": "Clefairy",
+          "parent": 173,
+          "stage": 2,
+          "children": [
+            36
+          ],
+          "front": "/assets/sprites/front/35.png",
+          "back": "/assets/sprites/back/35.png"
+        },
+        {
+          "id": 36,
+          "defaultId": 36,
+          "name": "Clefable",
+          "parent": 35,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/36.png",
+          "back": "/assets/sprites/back/36.png"
+        }
+      ]
+    },
+    {
+      "root": 174,
+      "chain": 16,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 174,
+          "defaultId": 174,
+          "name": "Igglybuff",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            39
+          ],
+          "front": "/assets/sprites/front/174.png",
+          "back": "/assets/sprites/back/174.png"
+        },
+        {
+          "id": 39,
+          "defaultId": 39,
+          "name": "Jigglypuff",
+          "parent": 174,
+          "stage": 2,
+          "children": [
+            40
+          ],
+          "front": "/assets/sprites/front/39.png",
+          "back": "/assets/sprites/back/39.png"
+        },
+        {
+          "id": 40,
+          "defaultId": 40,
+          "name": "Wigglytuff",
+          "parent": 39,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/40.png",
+          "back": "/assets/sprites/back/40.png"
+        }
+      ]
+    },
+    {
+      "root": 236,
+      "chain": 47,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 236,
+          "defaultId": 236,
+          "name": "Tyrogue",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            106,
+            107,
+            237
+          ],
+          "front": "/assets/sprites/front/236.png",
+          "back": "/assets/sprites/back/236.png"
+        },
+        {
+          "id": 106,
+          "defaultId": 106,
+          "name": "Hitmonlee",
+          "parent": 236,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/106.png",
+          "back": "/assets/sprites/back/106.png"
+        },
+        {
+          "id": 107,
+          "defaultId": 107,
+          "name": "Hitmonchan",
+          "parent": 236,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/107.png",
+          "back": "/assets/sprites/back/107.png"
+        },
+        {
+          "id": 237,
+          "defaultId": 237,
+          "name": "Hitmontop",
+          "parent": 236,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/237.png",
+          "back": "/assets/sprites/back/237.png"
+        }
+      ]
+    },
+    {
+      "root": 238,
+      "chain": 59,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 238,
+          "defaultId": 238,
+          "name": "Smoochum",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            124
+          ],
+          "front": "/assets/sprites/front/238.png",
+          "back": "/assets/sprites/back/238.png"
+        },
+        {
+          "id": 124,
+          "defaultId": 124,
+          "name": "Jynx",
+          "parent": 238,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/124.png",
+          "back": "/assets/sprites/back/124.png"
+        }
+      ]
+    },
+    {
+      "root": 239,
+      "chain": 60,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 239,
+          "defaultId": 239,
+          "name": "Elekid",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            125
+          ],
+          "front": "/assets/sprites/front/239.png",
+          "back": "/assets/sprites/back/239.png"
+        },
+        {
+          "id": 125,
+          "defaultId": 125,
+          "name": "Electabuzz",
+          "parent": 239,
+          "stage": 2,
+          "children": [
+            466
+          ],
+          "front": "/assets/sprites/front/125.png",
+          "back": "/assets/sprites/back/125.png"
+        },
+        {
+          "id": 466,
+          "defaultId": 466,
+          "name": "Electivire",
+          "parent": 125,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/466.png",
+          "back": "/assets/sprites/back/466.png"
+        }
+      ]
+    },
+    {
+      "root": 240,
+      "chain": 61,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 240,
+          "defaultId": 240,
+          "name": "Magby",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            126
+          ],
+          "front": "/assets/sprites/front/240.png",
+          "back": "/assets/sprites/back/240.png"
+        },
+        {
+          "id": 126,
+          "defaultId": 126,
+          "name": "Magmar",
+          "parent": 240,
+          "stage": 2,
+          "children": [
+            467
+          ],
+          "front": "/assets/sprites/front/126.png",
+          "back": "/assets/sprites/back/126.png"
+        },
+        {
+          "id": 467,
+          "defaultId": 467,
+          "name": "Magmortar",
+          "parent": 126,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/467.png",
+          "back": "/assets/sprites/back/467.png"
+        }
+      ]
+    },
+    {
+      "root": 439,
+      "chain": 57,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 439,
+          "defaultId": 439,
+          "name": "Mime Jr.",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            122
+          ],
+          "front": "/assets/sprites/front/439.png",
+          "back": "/assets/sprites/back/439.png"
+        },
+        {
+          "id": 122,
+          "defaultId": 122,
+          "name": "Mr. Mime",
+          "parent": 439,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/122.png",
+          "back": "/assets/sprites/back/122.png"
+        }
+      ]
+    },
+    {
+      "root": 440,
+      "chain": 51,
+      "depth": 3,
+      "stages": [
+        {
+          "id": 440,
+          "defaultId": 440,
+          "name": "Happiny",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            113
+          ],
+          "front": "/assets/sprites/front/440.png",
+          "back": "/assets/sprites/back/440.png"
+        },
+        {
+          "id": 113,
+          "defaultId": 113,
+          "name": "Chansey",
+          "parent": 440,
+          "stage": 2,
+          "children": [
+            242
+          ],
+          "front": "/assets/sprites/front/113.png",
+          "back": "/assets/sprites/back/113.png"
+        },
+        {
+          "id": 242,
+          "defaultId": 242,
+          "name": "Blissey",
+          "parent": 113,
+          "stage": 3,
+          "children": [],
+          "front": "/assets/sprites/front/242.png",
+          "back": "/assets/sprites/back/242.png"
+        }
+      ]
+    },
+    {
+      "root": 446,
+      "chain": 72,
+      "depth": 2,
+      "stages": [
+        {
+          "id": 446,
+          "defaultId": 446,
+          "name": "Munchlax",
+          "parent": null,
+          "stage": 1,
+          "children": [
+            143
+          ],
+          "front": "/assets/sprites/front/446.png",
+          "back": "/assets/sprites/back/446.png"
+        },
+        {
+          "id": 143,
+          "defaultId": 143,
+          "name": "Snorlax",
+          "parent": 446,
+          "stage": 2,
+          "children": [],
+          "front": "/assets/sprites/front/143.png",
+          "back": "/assets/sprites/back/143.png"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "root": 83,
+      "name": "Farfetch’d",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 115,
+      "name": "Kangaskhan",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 127,
+      "name": "Pinsir",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 128,
+      "name": "Tauros",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 131,
+      "name": "Lapras",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 132,
+      "name": "Ditto",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 142,
+      "name": "Aerodactyl",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 144,
+      "name": "Articuno",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 145,
+      "name": "Zapdos",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 146,
+      "name": "Moltres",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 150,
+      "name": "Mewtwo",
+      "reason": "No complete evolution path through #649."
+    },
+    {
+      "root": 151,
+      "name": "Mew",
+      "reason": "No complete evolution path through #649."
+    }
+  ]
+}

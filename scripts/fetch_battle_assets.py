@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import struct
+import sys
 import time
 import zipfile
 from pathlib import Path
@@ -46,11 +47,17 @@ def tables():
 
 
 def assets():
+    from battle.families import reachable
+
     files = []
+    lock = ROOT / "battle/assets.lock.json"
+    previous = json.loads(lock.read_text())["files"] if lock.exists() else {}
     sprite_root = f"https://raw.githubusercontent.com/PokeAPI/sprites/{SPRITES_REV}/sprites/pokemon/versions/generation-v/black-white/"
-    for pose, pool in (("front", "OPPONENT_POOL"), ("back", "PARTNER_POOL")):
-        lo, hi = RULES[pool]
-        for number in range(lo, hi + 1):
+    lo, hi = RULES["OPPONENT_POOL"]
+    # Saved historical battles can still reference older, retired partner sprites.
+    old_backs = {int(Path(name).stem) for name in previous if name.startswith("sprites/back/")}
+    for pose, numbers in (("front", range(lo, hi + 1)), ("back", sorted(old_backs | set(reachable())))):
+        for number in numbers:
             name = str(number) + ".png"
             files.append((f"sprites/{pose}/{name}", sprite_root + ("back/" if pose == "back" else "") + name))
     for family, file in (
@@ -59,9 +66,6 @@ def assets():
     ):
         base = f"https://raw.githubusercontent.com/google/fonts/{FONTS_REV}/ofl/{family}/"
         files.extend([(f"fonts/{family}.ttf", base + file), (f"fonts/{family}-OFL.txt", base + "OFL.txt")])
-    lock = ROOT / "battle/assets.lock.json"
-    previous = json.loads(lock.read_text())["files"] if lock.exists() else {}
-
     def acquire(item):
         name, url = item
         path = ASSETS / name
@@ -96,6 +100,8 @@ def assets():
 
 
 if __name__ == "__main__":
+    if not __package__:
+        sys.path.insert(0, str(ROOT))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("part", choices=("data", "art", "all"), default="all", nargs="?")
     part = parser.parse_args().part

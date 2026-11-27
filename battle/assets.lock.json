@@ -64,15 +64,34 @@
     "sprites/back/150.png": "b4b962c5c64581fbb8f3f7a1a7fb7eb2460f05369a481825d286082520e3393c",
     "sprites/back/151.png": "e3c7583da468bf1722bf63a1100a8304820bd288b16a1afd572d69c8349d9598",
     "sprites/back/16.png": "9c8246c3ad4e0d47c672ff640766d61f65c7a45872b1671ba24e077a6d8fbc7b",
+    "sprites/back/169.png": "8b59add8e14358a3e35c06408997311b472b89464844b5faf71699fd153dd97f",
     "sprites/back/17.png": "8f19fbffccf91f215ea12c379e1257f360130d3699bcb0e3083342810b8ba284",
+    "sprites/back/172.png": "c0f9e1e5c72e3495903c06b955d5d676228555300dc507a6b528f3bdef4d6af9",
+    "sprites/back/173.png": "761227c8e8aadef8c46f8b4d826fbe0c12065753a737bcabc05e701ab03cba4a",
+    "sprites/back/174.png": "6d9e5c2bcf3777d52742558ec6f8c67f998a748a2e86d1a68b26b3faa124a522",
     "sprites/back/18.png": "e3d271ba54a525cfad88228c98df98090a77c70a39fe08f0bb1917f0f88310f0",
+    "sprites/back/182.png": "dc1cd4bb0382e9900908d0a79068af80dfbb300c9702b54e9d70620170993529",
+    "sprites/back/186.png": "5f184e9672fc9b0f694d4074136b97339eb5ddef66a879d1e2686d677dd675ac",
     "sprites/back/19.png": "1543e1c9f609b6fe406be96efc515b942b3655db4f2b5de46ce2c326c86d5e88",
+    "sprites/back/196.png": "fc1cb63b9b9b6c0b3776f6549c14aa70533fff4ed13be29c08ab8b3aae2fec26",
+    "sprites/back/197.png": "2636bf6ffe8989b2c840592d0a38ae8395dbc991731932d29124f6d2dc0e1bc2",
+    "sprites/back/199.png": "9cdc5376fe8948191ef2a506a23bec8cee68a3f52194e8dee19e94bebc3bfce4",
     "sprites/back/2.png": "d5f3dd721ebae28ec052004cf4dd92a3b48d3b7ffb383c7804dbb43fd5b242cd",
     "sprites/back/20.png": "b19292097ed71a5b9b5acc5ad3a02cc6cc63ee4252e504239d37980261842426",
+    "sprites/back/208.png": "5d069408d24c0ba870c283774cc4d80c20c2229916fee21692ccaeb0e677a177",
     "sprites/back/21.png": "5c54efd1d424a92363c513369294c59ceeac18e61a21d61a8d5b290d23d319f3",
+    "sprites/back/212.png": "a78c462b83593159a81360b76283403b65dee1b405a2e8881a018d91a53ea4b8",
     "sprites/back/22.png": "2e11554e2df1877b04da87cddabd966b065cfed694ce81bd08c7825870270db1",
     "sprites/back/23.png": "0806240fc4bab0f6f96c5c750b7016a146c989e8ae7616af5f9d17f5da35f519",
+    "sprites/back/230.png": "4db1245ccc1b135fce24df4a7c6e31b85b36476de5f8c57bc85a8b14c68110c8",
+    "sprites/back/233.png": "c37d31be304978009cb6994359e4ce97a2e36c79ce3c3607b368e7ced6a54949",
+    "sprites/back/236.png": "85b7383d6388a3cbebb4f6068025e8c9df8683f675204351379c1b4875b57d4d",
+    "sprites/back/237.png": "fe1547e0107439c8983e08e878a45b38719a4d5e9a1d8fe5348ac2ffd318aadb",
+    "sprites/back/238.png": "a4ce9c9a566668ae4197a1ef756a7d9088762b3c1772ea4a717f86742205603b",
+    "sprites/back/239.png": "9129c61ebe9963f866487785d01b958f93285808ce37eedcd7433ea09b6a6cbc",
     "sprites/back/24.png": "ef68c4fb1d487b4ed8d7e47976e5d045648a26c6af08b38e6b4a3ed26f984e97",
+    "sprites/back/240.png": "9eb044103981c2204bf34cddac95811abf9a06699d3becb961522e6609e3023b",
+    "sprites/back/242.png": "636e64aa4c2e5bd47728992ba1fae9deab11687f0a094d251d1d3951c1863f27",
     "sprites/back/25.png": "a3a1bfcbdbcbf7a37619be62dd369f88785f9b601fa92816325cda036fc1d958",
     "sprites/back/26.png": "bfa43562ca8a156794181f57665ee536b9add488519813d153f16e2a0a3e1a8b",
     "sprites/back/27.png": "cec7cd57ba83ef0b637c74fc0ceb3d6b9492902cb69a739fb59e88bb496826f3",
@@ -94,10 +113,22 @@
     "sprites/back/41.png": "45c9fbf2882e908ac7fc1ea1bd6e64622c7b8ccd89a50cbab0b91f0231bd01ae",
     "sprites/back/42.png": "b8c44a4a9c2489e65c81b8ed823dbba1c7c5d3c6955848771d8b6cc1470aefd5",
     "sprites/back/43.png": "83a2873986b46e291acf49d0f36b255f0ae75020401c11545a268f785233108b",
+    "sprites/back/439.png": "42d69ec7bda6e3e5200c60fc36feff8f1b23ba7b7caf6d16a93d6e603bf35826",
     "sprites/back/44.png": "900893b5905a948f0aace2547783841ede440f969f34d6e7d781b46c57165bc0",
+    "sprites/back/440.png": "c438d6301518ee9a3bab7e16bf2b8ef9c603c2bb4732e7295bc1f9f65d92a819",
+    "sprites/back/446.png": "f2909550ecc53b8b51003d9d9263f3320a53262f30a01cc436587a89cd653777",
     "sprites/back/45.png": "65d8f5be31e360d9c7a44f315f5bbc570307ab76cb204937ec96ba34a95cfb74",
     "sprites/back/46.png": "e84dc9da0b3161afa180a9b65f6a6c684ebf983ae800baca5ed9cd94641f6449",
+    "sprites/back/462.png": "bb168cefa16e29b20bfb7ab898c826ac2963605a7b887b939c7f641ceabd226a",
+    "sprites/back/463.png": "c7cf31a074fe718b847617c3747bdd4ae87139b85b231f182fec4b7e69301af8",
+    "sprites/back/464.png": "d12669a35186f4fa65c2485ddf46406b129c699a0a3018aa15420b8df4c8e13f",
+    "sprites/back/465.png": "6013cae8fc785bc54eb6b261e9a14aa247d462853e02e8b944abff44f70d5510",
+    "sprites/back/466.png": "df1a094dedac31e15338b2acc90c28e51a012ecf11ea729f1b18f832c2c510a1",
+    "sprites/back/467.png": "63477d3e4fe1fc724ac585f2706071575efa22e72c65e6a06aa5f3e9af4a7ad9",
     "sprites/back/47.png": "0052c78acf90e469420419f528a562f5f67e7cc003c6fe27f668a1a49ad7c954",
+    "sprites/back/470.png": "ac393934fe90c2e05c07ba6f80752ef62f385b580d5bc2064c2b8c9071191e03",
+    "sprites/back/471.png": "acbd20ebc9c1eba0d30e6e8eb972e5b2e54c54f716f28359c580c16b20655fb0",
+    "sprites/back/474.png": "6d4bf37093190a41cdc13fe28fdd93ec4a4ca4db76b242ab50d9b01c246f31b9",
     "sprites/back/48.png": "182ecbb104a5cecb943b48a4439eb42d0dc757187351540be2c0cfc604e445a3",
     "sprites/back/49.png": "cae3022de0825d0fc555ceaed152ed1516453fb105c4f225afc2d2dd59885d5a",
     "sprites/back/5.png": "8fc9f7c47fa8bdabf9b6e4796a6e0ac6251333b2746bfb01a12140516e31b933",
@@ -1168,11 +1199,35 @@
         40,
         40
       ],
+      "169": [
+        6,
+        19,
+        85,
+        49
+      ],
       "17": [
         11,
         10,
         75,
         77
+      ],
+      "172": [
+        31,
+        30,
+        26,
+        37
+      ],
+      "173": [
+        34,
+        35,
+        28,
+        27
+      ],
+      "174": [
+        34,
+        33,
+        28,
+        31
       ],
       "18": [
         14,
@@ -1180,11 +1235,41 @@
         63,
         66
       ],
+      "182": [
+        30,
+        31,
+        34,
+        35
+      ],
+      "186": [
+        28,
+        17,
+        39,
+        57
+      ],
       "19": [
         23,
         24,
         48,
         42
+      ],
+      "196": [
+        23,
+        18,
+        40,
+        50
+      ],
+      "197": [
+        23,
+        21,
+        44,
+        51
+      ],
+      "199": [
+        20,
+        11,
+        46,
+        68
       ],
       "2": [
         19,
@@ -1198,11 +1283,23 @@
         57,
         52
       ],
+      "208": [
+        8,
+        9,
+        80,
+        79
+      ],
       "21": [
         31,
         27,
         34,
         40
+      ],
+      "212": [
+        19,
+        11,
+        61,
+        74
       ],
       "22": [
         13,
@@ -1216,11 +1313,59 @@
         43,
         47
       ],
+      "230": [
+        25,
+        14,
+        47,
+        69
+      ],
+      "233": [
+        26,
+        32,
+        44,
+        34
+      ],
+      "236": [
+        34,
+        25,
+        29,
+        45
+      ],
+      "237": [
+        18,
+        21,
+        51,
+        52
+      ],
+      "238": [
+        35,
+        29,
+        25,
+        37
+      ],
+      "239": [
+        24,
+        25,
+        46,
+        40
+      ],
       "24": [
         16,
         15,
         63,
         66
+      ],
+      "240": [
+        35,
+        27,
+        27,
+        40
+      ],
+      "242": [
+        22,
+        23,
+        52,
+        50
       ],
       "25": [
         26,
@@ -1348,11 +1493,29 @@
         38,
         36
       ],
+      "439": [
+        29,
+        19,
+        38,
+        59
+      ],
       "44": [
         24,
         26,
         48,
         45
+      ],
+      "440": [
+        33,
+        27,
+        29,
+        42
+      ],
+      "446": [
+        30,
+        25,
+        36,
+        46
       ],
       "45": [
         20,
@@ -1366,10 +1529,64 @@
         47,
         32
       ],
+      "462": [
+        8,
+        21,
+        75,
+        50
+      ],
+      "463": [
+        17,
+        15,
+        61,
+        66
+      ],
+      "464": [
+        3,
+        15,
+        90,
+        66
+      ],
+      "465": [
+        8,
+        15,
+        81,
+        65
+      ],
+      "466": [
+        11,
+        14,
+        75,
+        68
+      ],
+      "467": [
+        13,
+        11,
+        68,
+        70
+      ],
       "47": [
         18,
         22,
         60,
+        52
+      ],
+      "470": [
+        26,
+        22,
+        54,
+        52
+      ],
+      "471": [
+        18,
+        21,
+        60,
+        54
+      ],
+      "474": [
+        29,
+        22,
+        38,
         52
       ],
       "48": [
