@@ -2069,5 +2069,6 @@ dialog.partner-modal {
   }
 }
 @media (max-width: 540px) and (max-height: 720px) {
-  .round-panel { max-height: 59dvh; }
+  .round-panel { max-height: 59dvh; gap: calc(2 * var(--ui-px)); }
+  .answer-controls { flex-flow: row nowrap; }
 }

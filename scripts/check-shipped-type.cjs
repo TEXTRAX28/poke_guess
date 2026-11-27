@@ -35,7 +35,7 @@ async function check() {
       res.writeHead(200, {"content-type":"text/html; charset=utf-8"}).end(html);
       return;
     }
-    if (!/^\/assets\/(?:battle\.css|fonts\/[a-z_0-9.-]+\.(?:css|woff))$/.test(uri)) {
+    if (!/^\/assets\/(?:[a-z_0-9-]+\.css|fonts\/[a-z_0-9.-]+\.(?:css|woff))$/.test(uri)) {
       res.writeHead(404).end();
       return;
     }

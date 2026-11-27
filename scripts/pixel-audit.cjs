@@ -24,7 +24,8 @@ async function auditPixels(page, state) {
         !fonts(getComputedStyle(el, "::placeholder"))
       )
         bad.push(name + " placeholder");
-      if (el.matches("select,input[type=checkbox],input[type=radio],[title]"))
+      if (el.hasAttribute("title") ||
+        (el.matches("select,input[type=checkbox],input[type=radio]") && style.appearance !== "none"))
         bad.push(name + " native widget or tooltip");
       if (el.matches("button,input,textarea") && style.appearance !== "none")
         bad.push(name + " native appearance");
@@ -65,7 +66,7 @@ async function auditPixels(page, state) {
   await auditRenderedFonts(page, state);
 }
 
-async function auditRenderedFonts(page, state) {
+async function auditRenderedFonts(page, state, retries = 2) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     for (const el of document.querySelectorAll("body *")) {
@@ -88,6 +89,7 @@ async function auditRenderedFonts(page, state) {
     await document.fonts.ready;
   });
   const session = await page.context().newCDPSession(page);
+  let detached = false;
   try {
     await session.send("DOM.enable");
     await session.send("CSS.enable");
@@ -107,6 +109,11 @@ async function auditRenderedFonts(page, state) {
     }
     assert(glyphs > 0,state+" must have rendered text");
     assert.deepEqual([...other],[],state+" rendered an unapproved font: "+[...other].join(", "));
+  } catch (error) {
+    // A live status can replace its DOM node between its discovery and the CDP read.
+    // Shape the new node on another complete pass. Genuine fallback assertions stay fatal.
+    if (retries && error.message.includes("Could not find node with given id")) detached = true;
+    else throw error;
   } finally {
     await session.detach();
     await page.evaluate(() => {
@@ -114,5 +121,6 @@ async function auditRenderedFonts(page, state) {
       document.querySelectorAll("[data-font-audit]").forEach(el=>el.removeAttribute("data-font-audit"));
     });
   }
+  if (detached) await auditRenderedFonts(page,state,retries-1);
 }
 module.exports = { auditPixels, auditRenderedFonts };

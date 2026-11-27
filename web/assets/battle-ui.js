@@ -151,7 +151,7 @@ function alignBattle() {
   const box = $(".battle-box") || $(".result-sheet");
   const origin = world.getBoundingClientRect();
   const edge = box ? Math.round(box.getBoundingClientRect().top - origin.top) : null;
-  field.hud = [...document.querySelectorAll(".utilities button, .nameplate")].filter(el => el.offsetWidth)
+  field.hud = [...document.querySelectorAll(".utilities button, .nameplate")].filter(el => el.getClientRects().length)
     .map(el => {
       const r = el.getBoundingClientRect();
       return {left:r.left-origin.left, right:r.right-origin.left, bottom:r.bottom-origin.top};
@@ -164,6 +164,7 @@ function alignBattle() {
 }
 const boxSize = new ResizeObserver(alignBattle);
 function frame(mode, phase, partner, foe) {
+  homeCompanion?.dispose(); homeCompanion = null;
   boxSize.disconnect();
   field.boxY = null;
   world.dataset.screen = screen;
@@ -977,8 +978,6 @@ async function route() {
   const gen = ++serial;
   terminalSkip = null;
   stopPresentation?.(); stopPresentation = null;
-  homeCompanion?.dispose();
-  homeCompanion = null;
   stopRound();
   clearTimeout(animation);
 
