@@ -1,0 +1,45 @@
+split,input,answer_type,valid_ids,intended_id,origin
+calibration,blastose,species,blastoise,blastoise,brief
+calibration,blastiose,species,blastoise,blastoise,brief
+calibration,poke berry,item,pomeg,,brief
+calibration,pome,item,pomeg,pomeg,brief
+calibration,pomeg berry,item,pomeg,pomeg,brief
+calibration,pomeg,item,pomeg,pomeg,brief
+calibration,mew,species,mewtwo,,brief
+calibration,platinum,game,platinum,platinum,brief
+calibration,mewt,species,mewtwo,,synthetic negative
+calibration,blasto,species,blastoise,,synthetic negative
+calibration,poke,item,pomeg,,brief
+calibration,berry,item,pomeg,,synthetic negative
+calibration,citter,test,synthetic-a,,synthetic ambiguity
+calibration,Blue,release,blue-us,,synthetic ambiguity
+calibration,Ｐｌａｔｉｎｕｍ,game,platinum,,synthetic negative
+challenge,SQUiRTle,species,squirtle,squirtle,synthetic case
+challenge,sqiurtle,species,squirtle,squirtle,synthetic typo
+challenge,sqirtle,species,squirtle,squirtle,synthetic typo
+challenge,wartorrtle,species,wartortle,wartortle,synthetic typo
+challenge,nidoran,species,nidoran-f,,synthetic negative
+challenge,Nidoran♂,species,nidoran-f,,synthetic wrong scope
+challenge,Nidoran female,species,nidoran-f,nidoran-f,synthetic alias
+challenge,Raichu,form,raichu-alola,,synthetic wrong granularity
+challenge,Alolan Raichu,form,raichu-alola,raichu-alola,synthetic exact
+challenge,Paldean Raichu,form,raichu-alola,,synthetic wrong scope
+challenge,porygon3,species,porygon2,,synthetic wrong qualifier
+challenge,porygon 2,species,porygon2,porygon2,synthetic alias
+challenge,Black 2,game,black,,synthetic wrong scope
+challenge,Black 3,game,black2,,synthetic wrong qualifier
+challenge,Black,game,black,black,synthetic alias
+challenge,Black Version,game,black,,synthetic incomplete title
+challenge,Dawn,character,anime-dawn,,synthetic ambiguity
+challenge,Dawn (game),character,anime-dawn,,synthetic wrong continuity
+challenge,Dawn (anime),character,anime-dawn,anime-dawn,synthetic exact
+challenge,Blue,release,blue-jp,,synthetic ambiguity
+challenge,Pokémon   Platinum Version,game,platinum,platinum,synthetic normalisation
+challenge,Farfetch'd,species,farfetchd,farfetchd,synthetic alias
+challenge,Farfetchd,species,farfetchd,farfetchd,synthetic typo
+challenge,Platinum,character,anime-dawn,,synthetic wrong category
+challenge,Onxi,species,onix,onix,synthetic typo
+challenge,Blastoixe,species,blastoise,blastoise,synthetic alias tie
+challenge,Pomegg Berry,item,pomeg,pomeg,synthetic typo
+challenge,oran berries,item,oran,,synthetic negative
+challenge,pomég,item,pomeg,,synthetic negative

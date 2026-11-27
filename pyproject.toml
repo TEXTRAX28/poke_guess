@@ -1,0 +1,14 @@
+[tool.ruff]
+extend-exclude = ["var", ".qa", "dist", "verification"]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+per-file-ignores = {"engine.py" = ["E701"], "matcher.py" = ["E701"], "tests/test_engine.py" = ["E701","E702"], "tests/test_http.py" = ["E701","E702"], "tests/test_matcher.py" = ["E701","E702"], "catalogue/import_bank.py" = ["E701","E702"], "evaluation/*.py" = ["E701","E702"], "catalogue_tests/*.py" = ["E701","E702"], "content_admin.py" = ["E701","E702"]}
+
+[tool.mypy]
+files = ["battle", "scripts/fetch_battle_assets.py", "scripts/build_battle.py"]
+check_untyped_defs = true
+follow_imports = "silent"
+ignore_missing_imports = true
+cache_dir = "var/mypy"
