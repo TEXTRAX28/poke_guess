@@ -11,6 +11,7 @@
     "dev:set-xp": "python -m devtools.progress set-xp",
     "build": "python -m scripts.build_battle",
     "test:browser": "node scripts/browser-smoke.cjs",
+    "test:audio": "node scripts/audio-smoke.cjs",
     "test:courtyard": "node scripts/browser-smoke.cjs --courtyard-evidence --all-partners"
   },
   "devDependencies": {

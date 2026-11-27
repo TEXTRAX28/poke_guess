@@ -1,5 +1,7 @@
 import { pose, paintEffect } from "./move-fx.js";
 import { trainerHouse, houseIdle } from "./trainer-house.js";
+import { terminalFrame, timing } from "./effect-timing.js";
+import { sound } from "./audio.js";
 // All positions are integer pixels in a small world. Clouds and grasses tile
 // past the camera edges. The static land is painted only when the view changes.
 const css = getComputedStyle(document.documentElement);
@@ -285,15 +287,18 @@ function platform(c, x, y, r, p) {
   rect(c, x - r * 0.45, y + 1, r * 0.6, 1, p[10]);
 }
 export class Field {
-  constructor(canvas, motion) {
+  constructor(canvas) {
     this.canvas = canvas;
-    this.motion = motion;
     this.mode = "home";
     this.partnerView = "back";
     this.partner = 0;
     this.opponent = 0;
     this.phase = "home";
     this.effect = null;
+    this.ending = null;
+    this.finished = null;
+    this.effectTimer = 0;
+    this.isDanger = false;
     this.tick = 0;
     this.frame = 0;
     this.last = 0;
@@ -350,7 +355,7 @@ export class Field {
   build() {
     const { w, h } = this,
       p = themes[this.mode] || themes.home;
-    const fighting = ["intro", "battle", "result"].includes(this.phase);
+    const fighting = ["intro", "battle", "terminal", "result"].includes(this.phase);
     this.horizon = Math.round(
       fighting
         ? Math.max(
@@ -381,11 +386,7 @@ export class Field {
   refreshMotion() {
     cancelAnimationFrame(this.frame);
     this.frame = 0;
-    if (!this.motion() || document.hidden) {
-      this.effect = null;
-      this.draw();
-      return;
-    }
+    if (document.hidden) return;
     const loop = (stamp) => {
       if (stamp - this.last >= 1000 / 12 - 1) {
         this.last = stamp;
@@ -403,31 +404,46 @@ export class Field {
     this.last = 0;
     this.frame = requestAnimationFrame(loop);
   }
-  play(hit, points, ko, hadTarget, escaped, move, finishStill) {
-    const reduced = !this.motion();
+  play(hit, points, ko, hadTarget, escaped, move, finished) {
+    clearTimeout(this.effectTimer);
+    this.ending = null;
+    this.finished = finished;
     this.effect = {
       hit,
       points,
-      ko,
       hadTarget,
-      escaped,
       move: move || "gesture",
       start: performance.now(),
-      reduced,
     };
     this.draw();
-    if (reduced) {
-      const active = this.effect;
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          if (this.effect === active) finishStill();
-        }),
-      );
-    }
+    this.effectTimer = window.setTimeout(() => this.settle(), timing.attack.duration);
+  }
+  danger(active) {
+    this.isDanger = Boolean(active);
+    this.draw();
+  }
+  terminal(kind, finished) {
+    clearTimeout(this.effectTimer);
+    this.effect = null;
+    this.isDanger = false;
+    this.ending = { kind, start: performance.now(), fanfare: false };
+    this.finished = finished;
+    this.canvas.dataset.terminal = kind;
+    sound.scene("silent"); sound.play(kind);
+    this.draw();
+    this.effectTimer = window.setTimeout(() => this.settle(), timing[kind].duration);
   }
   settle() {
+    clearTimeout(this.effectTimer);
+    const done = this.finished;
+    this.finished = null;
+    if (this.ending?.kind === "ko" && !this.ending.fanfare) sound.play("victory");
     this.effect = null;
+    this.ending = null;
+    delete this.canvas.dataset.terminal;
+    delete this.canvas.dataset.terminalPhase;
     this.draw();
+    done?.();
   }
   draw() {
     if (!this.sky) return;
@@ -435,7 +451,7 @@ export class Field {
       p = themes[this.mode] || themes.home;
     const c = this.canvas.getContext("2d");
     c.imageSmoothingEnabled = false;
-    const t = this.motion() ? this.tick : 0;
+    const t = this.tick;
     c.drawImage(this.sky, 0, 0);
     for (let layer = 0; layer < 2; layer++) {
       const spacing = layer ? 138 : 96,
@@ -492,7 +508,7 @@ export class Field {
       delete this.canvas.dataset.move;
       delete this.canvas.dataset.beat;
     }
-    const battle = ["intro", "battle", "result"].includes(this.phase);
+    const battle = ["intro", "battle", "terminal", "result"].includes(this.phase);
     if (!battle) return;
     const draw = (
       id,
@@ -503,6 +519,8 @@ export class Field {
       shift = 0,
       drop = 0,
       variant = "image",
+      portion = 1,
+      turned = false,
     ) => {
       const s = getSprite(id, pose, () => this.draw());
       if (!s || !alpha) return;
@@ -510,7 +528,12 @@ export class Field {
         Math.max(0, Math.min(w - s.w, px - s.w / 2)) + shift,
       );
       const top = Math.round(py - s.h + drop - (t % 18 >= 9 ? 1 : 0));
-      c.drawImage(s[variant], s.x0, s.y0, s.w, s.h, x, top, s.w, s.h);
+      const rows = Math.ceil(s.h * portion);
+      if (!rows) return;
+      c.save();
+      if (turned) { c.translate(x * 2 + s.w, 0); c.scale(-1, 1); }
+      c.drawImage(s[variant], s.x0, s.y0, s.w, rows, x, top, s.w, rows);
+      c.restore();
     };
     const ground = Math.min(
       h - 8,
@@ -524,19 +547,22 @@ export class Field {
     const playerY = ground - 3,
       fx = w * 0.74,
       px = w * 0.25;
-    platform(c, fx, enemyY + 1, Math.min(32, w * 0.2), p);
+    if (this.opponent) platform(c, fx, enemyY + 1, Math.min(32, w * 0.2), p);
     platform(c, px, playerY + 1, Math.min(40, w * 0.25), p);
-    const targetVisible =
-      this.opponent && (!(e?.ko || e?.escaped) || beat < 11);
-    const reduced = e?.reduced;
-    const hitFlash = reduced ? e.hadTarget : movePose.flash;
+    const elapsed = this.ending ? performance.now() - this.ending.start : 0;
+    const end = this.ending && terminalFrame(this.ending.kind, elapsed);
+    if (end) this.canvas.dataset.terminalPhase = end.phase;
+    if (this.ending?.kind === "ko" && !this.ending.fanfare && end.phase === "celebrate") {
+      this.ending.fanfare = true; sound.play("victory");
+    }
     c.save();
-    if (e?.hit && e.hadTarget && e.points >= 75 && !reduced && beat === 8)
+    const [shakeOn, shakeOff] = timing.attack.shakes;
+    if (e?.hit && e.hadTarget && e.points >= 75 && age >= shakeOn[0] && age < shakeOff[0])
       c.translate(e.points === 100 ? 2 : 1, 0);
     const partner = this.phase === "result" ? null : this.partner;
     const player = getSprite(partner, this.partnerView, () => this.draw());
     const actorY = playerY - (player?.h || 30) / 2;
-    if (e && !reduced && movePose.trails)
+    if (e && movePose.trails)
       for (let i = 1; i <= Math.min(3, movePose.trails); i++) {
         draw(
           partner,
@@ -554,10 +580,12 @@ export class Field {
       "front",
       fx,
       enemyY,
-      targetVisible,
-      reduced ? 0 : movePose.recoil,
-      reduced ? 0 : movePose.lift + (e?.ko && beat === 10 ? 4 : 0),
-      hitFlash ? "white" : "image",
+      Boolean(this.opponent),
+      end ? Math.round(end.travel * (w - fx + (foe?.w || 36))) : movePose.recoil,
+      end ? end.drop : movePose.lift,
+      (end?.flash || movePose.flash) ? "white" : "image",
+      end ? end.remaining : 1,
+      end ? end.turn : false,
     );
     draw(
       partner,
@@ -565,11 +593,11 @@ export class Field {
       px,
       playerY,
       true,
-      reduced ? 0 : movePose.dx,
-      reduced ? 0 : movePose.dy,
+      movePose.dx,
+      (end?.hop || 0) + movePose.dy,
       movePose.counter && beat === 9 ? "white" : "image",
     );
-    if (e && !reduced) {
+    if (e) {
       paintEffect(
         c,
         movePose,
@@ -608,6 +636,29 @@ export class Field {
           );
         }
     }
+    if (end?.phase === "celebrate") {
+      const progress = (elapsed - 1200) / 1000;
+      for (let j = 0; j < 12; j++) {
+        const angle = j * Math.PI / 6, radius = 5 + Math.floor(progress * 30);
+        rect(c, fx + radius * Math.cos(angle), enemyY - 12 + radius * Math.sin(angle), 2, 1, j % 2 ? gold : cream);
+      }
+      for (let j = 0; j < 18; j++)
+        rect(c, px - 27 + (j * 13) % 54, playerY - 48 + ((progress * 23 + j * 7) % 42),
+          2, 2, [cream, reed, fxPalette.cyan, p[9], gold][j % 5]);
+    }
+    if (end?.phase === "run" || end?.phase === "dust") {
+      for (let i = 0; i < 10; i++)
+        rect(c, fx - 12 + ((elapsed / 32 + i * 7) % 46), enemyY - 2 - ((elapsed / 120 + i) % 4),
+          2 + i % 3, 2, i % 2 ? p[15] : p[9]);
+    }
     c.restore();
+    if (this.isDanger && this.phase === "battle") {
+      for (let row = 0; row < h; row += 4) {
+        const width = Math.floor(3 + 6 * Math.abs(row / h - 0.5));
+        for (let x = row % 8 ? 2 : 0; x < width; x += 3) {
+          rect(c, x, row, 2, 2, ink); rect(c, w - 2 - x, row, 2, 2, ink);
+        }
+      }
+    }
   }
 }

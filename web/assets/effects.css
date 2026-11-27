@@ -1,0 +1,67 @@
+.evo-panel.sheet {
+  pointer-events: auto;
+  display: grid;
+  gap: calc(3 * var(--ui-px));
+  justify-items: stretch;
+  align-content: start;
+  align-self: center;
+  justify-self: center;
+  width: min(92vw, 680px);
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+}
+.evo-panel :is(h1, p, figure) { margin: 0; }
+.evo-panel h1 { text-align: center; }
+.evo-panel .key { justify-self: center; min-width: 120px; }
+.evo-choice-form, .evo-option { display: grid; gap: calc(2 * var(--ui-px)); }
+.evo-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)); gap: calc(2 * var(--ui-px)); }
+.evo-option {
+  position: relative;
+  align-content: start;
+  justify-items: center;
+  border: var(--ui-px) solid var(--slate);
+  background: var(--paper);
+  color: var(--ink);
+  padding: var(--ui-px);
+  cursor: pointer;
+  text-align: center;
+}
+.evo-option:has(:checked) { border-color: var(--forest); background: var(--pale); }
+.evo-option:has(:focus-visible) { outline: var(--ui-px) solid var(--brick); outline-offset: 1px; }
+.evo-option .evo-radio {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.evo-portrait { display: block; width: 96px; height: 96px; max-width: none; object-fit: contain; image-rendering: pixelated; }
+.evo-types { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-px); }
+.evo-type, .evo-discovery { background: var(--forest); color: var(--cream); padding: 0 calc(2 * var(--ui-px)); }
+.evo-discovery, .evo-level { justify-self: center; }
+.evo-error:empty { display: none; }
+.evo-stage {
+  min-width: 0;
+  width: 100%;
+  height: clamp(145px, 34dvh, 310px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ink);
+  border: var(--ui-px) solid var(--slate);
+}
+.evo-stage canvas { image-rendering: pixelated; display: block; }
+.evo-pair { display: flex; align-items: end; justify-content: space-evenly; gap: calc(2 * var(--ui-px)); }
+.evo-pair figure { display: grid; justify-items: center; text-align: center; min-width: 0; }
+.evo-pair figcaption { overflow-wrap: anywhere; }
+.hp:has(i.alive:only-of-type) i.alive, .hp:has(i.alive:first-child):not(:has(i.alive:nth-child(2))) i.alive {
+  animation: hp-danger 1s steps(1, end) infinite;
+}
+.time-bar.urgent i.full { animation: hp-danger 0.5s steps(1, end) infinite; }
+@keyframes hp-danger { 50% { opacity: 0.56; } }
+@media (max-width: 420px) {
+  .evo-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

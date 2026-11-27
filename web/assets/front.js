@@ -1,11 +1,10 @@
-import { motion } from "./battle-client.js";
 export const frontUrl = (id, animated = false) =>
   "/assets/sprites/" +
   (animated ? "animated/" : "front/") +
   Number(id) +
   (animated ? ".gif" : ".png");
 export function frontImage(id, animated = false, options = {}) {
-  const moving = Boolean(animated && motion() && !options.silhouette);
+  const moving = Boolean(animated && !options.silhouette);
   return (
     '<img class="front-sprite' +
     (options.silhouette ? " silhouette" : "") +
@@ -25,7 +24,7 @@ export function refreshFronts(root = document) {
     if (!(img instanceof HTMLImageElement)) return;
     const url = frontUrl(
       img.dataset.front,
-      img.dataset.animated === "true" && motion(),
+      img.dataset.animated === "true",
     );
     if (img.getAttribute("src") !== url) img.src = url;
   });
