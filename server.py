@@ -220,6 +220,10 @@ def create_app(db_path=None, bank_path=None):
     def index():
         return FileResponse(ROOT / "web" / "index.html")
 
+    @app.get("/sw.js")
+    def offline_shell():
+        return FileResponse(ROOT / "web" / "sw.js", media_type="text/javascript")
+
     app.mount("/assets", StaticFiles(directory=ROOT / "web" / "assets"), name="assets")
     return app
 
