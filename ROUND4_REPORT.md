@@ -126,7 +126,7 @@ The release contains 352 active Easy, 833 active Medium and 862 active Hard ques
 | Production packaging | The clean and workspace builds produced the same 25,601,209-byte ZIP containing 2,263 files. It passed the real Chrome font gate and archive scan. Both upstream font notices retain their original bytes. |
 | Audio and animation | 34 offline renders, 36 switch checks, distinct KO and escape frames, five evolution silhouette changes at 2 Hz, bounded shakes and skippable partner reactions passed. |
 
-The SHA-256 of the [release ZIP](dist/pokeguess.zip) is `96bb16a715bd60b3249331496b87950e2aade8504d33557352539915c35df2fe`. The first clean build exposed 38 first-party text files with different line endings on checkout. The packager now writes consistent source line endings, timestamps and file metadata. All 2,075 original sprites and 115 generated courtyard poses match byte for byte between checkouts.
+The SHA-256 of the [archived round-four ZIP](dist/pokeguess-round4.zip) is `96bb16a715bd60b3249331496b87950e2aade8504d33557352539915c35df2fe`. The first clean build exposed 38 first-party text files with different line endings on checkout. The packager now writes consistent source line endings, timestamps and file metadata. All 2,075 original sprites and 115 generated courtyard poses match byte for byte between checkouts.
 
 The clean ZIP also booted via its own `run.py` with a fresh SQLite database. At 360 × 640, a new trainer chose a partner, retained two tries after repeating an incorrect guess and then won a four-round Daily. The result contained four played rounds. Reloading confirmed one victory and 350 XP. Chrome reported zero uncaught page errors.
 

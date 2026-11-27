@@ -1836,10 +1836,13 @@ dialog.partner-modal {
   }
   .home-footer .compact-credit {
     display: inline-flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: center;
   }
   .home-footer {
-    gap: 15px;
-    padding-block: 0;
+    gap: calc(2 * var(--u));
+    padding: 0 calc(2 * var(--u));
   }
   .home-console {
     gap: 6px;

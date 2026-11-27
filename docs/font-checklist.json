@@ -176,19 +176,19 @@
     "sizes": {
       "16": {
         "indistinguishable": [],
-        "minimum_different_pixels": 3
+        "minimum_different_pixels": 8
       },
       "18": {
         "indistinguishable": [],
-        "minimum_different_pixels": 4
+        "minimum_different_pixels": 11
       },
       "20": {
         "indistinguishable": [],
-        "minimum_different_pixels": 5
+        "minimum_different_pixels": 21
       },
       "24": {
         "indistinguishable": [],
-        "minimum_different_pixels": 8
+        "minimum_different_pixels": 18
       }
     }
   }

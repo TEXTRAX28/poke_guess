@@ -123,6 +123,9 @@ async function geometry(p, screen, w, h) {
       canvas,
       art: box("#companion"),
       title: box(".home-stats"),
+      footerControls: Array.from(document.querySelectorAll(".home-footer a, .home-footer button"))
+        .filter(el => el.checkVisibility())
+        .map(el => el.getBoundingClientRect().toJSON()),
       how: box("#how"),
       pick: box("#change-partner"),
       box: box(".battle-box"),
@@ -160,6 +163,8 @@ async function geometry(p, screen, w, h) {
   }
   if (screen === "home") {
     assert(data.art.width >= 44 && data.art.height >= 44);
+    assert(data.footerControls.every(rect => rect.left >= 0 && rect.right <= w),
+      "Home footer controls clipped at " + w);
     assert(
       data.title.bottom <= data.art.top + 2,
       "Home title touches partner at " + w + " " + JSON.stringify(data),

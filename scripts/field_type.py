@@ -4,6 +4,7 @@ import base64
 import hashlib
 import io
 import json
+import re
 import shutil
 from html import escape
 
@@ -14,6 +15,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 from battle.config import ROOT
 from scripts.fetch_battle_assets import FONTS_REV, fetch
+from scripts.field_letters import alphabet
 from scripts.numeral_sheet import glyph_differences
 
 FONTS = ROOT / "web/assets/fonts"
@@ -29,6 +31,11 @@ SAMPLES = (
     "Nidoran♀ Farfetch'd Mr. Mime Pokémon",
     "LV 16 · 1,240 / 1,500 XP",
 )
+ALPHABET_PROOF = (
+    ("ABCDEFGHI", "JKLMNOPQR", "STUVWXYZ"),
+    ("abcdefghi", "jklmnopqr", "stuvwxyz"),
+    ("1234567890", "?!.,:;()’", "/%-+=<>@#"),
+)
 # Each digest identifies the original, unmodified Google Fonts binary at FONTS_REV.
 SOURCES = {
     "dotgothic16": ("DotGothic16", "DotGothic16-Regular.ttf", "3ad9af88726d42b40f7f365f0dcac785af73cf20ea6f1d5b44e57cc21150b8f1"),
@@ -43,18 +50,6 @@ LICENCES = {
     "jersey10": "436d5836064cec796c7ddde6fb4faeabdb6f2f17443a24a30d0c38b75d13f922",
     "tiny5": "690fda321d0ebce403249c8d61dadddcee09dc8813424cc5a8f982efcff9a9a3",
     "pressstart2p": "705960c3281a5765ecc0b59bd4ed7ca59eed165748076bc2fc3e8fdbfeb944b0",
-}
-# Native 16-dot em. Stems, counters, cap height and advance match the source face.
-PIXELS = {
-    "I": ["#####"] * 2 + ["..#.."] * 9 + ["#####"] * 2,
-    "l": [".##..", "..#.."] + ["..#.."] * 7 + ["..#..", "..#..", "...##"],
-    "i": ["..##.", "..##.", ".....", ".....", ".###."] + ["..##."] * 6 + [".####"],
-    "C": [".#####.", "##...##", "#.....#", "#......"] + ["#......"] * 5 + ["#......", "#.....#", "##...##", ".#####."],
-    "0": [".####.", "##..##", "#....#", "#...##", "#...##", "#..#.#", "#..#.#", "#.#..#",
-          "#.#..#", "##...#", "#....#", "##..##", ".####."],
-    "1": ["...#..", "..##..", ".#.#.."] + ["...#.."] * 8 + [".#####", ".#####"],
-    "7": ["######", "######", ".....#", "....#.", "....#.", "...#..", "...#..",
-          "..#...", "..#...", ".#....", ".#....", "#.....", "#....."],
 }
 
 
@@ -100,28 +95,41 @@ def reading_face(source):
     points = {p for p in cmap if p < 0x0500 or 0x1e00 <= p < 0x2800}
     trim(face, points)
     cmap = face.getBestCmap()
-    for letter, rows in PIXELS.items():
+    cell = face["head"].unitsPerEm // 8
+    glyph_order = face.getGlyphOrder().copy()
+    for letter, (rows, bottom) in alphabet().items():
         pen = TTGlyphPen(None)
-        pad = (8 - len(rows[0])) // 2
         for y, row in enumerate(rows):
-            for x, cell in enumerate(row):
-                if cell != "#":
-                    continue
-                left = round((pad + x) * 62.5)
-                right = round((pad + x + 1) * 62.5)
-                top = round((len(rows) - y) * 62.5) - 28
-                bottom = round((len(rows) - y - 1) * 62.5) - 28
+            top = (len(rows) - y + bottom) * cell
+            for stroke in re.finditer(r"#+", row):
+                left, right = stroke.start() * cell, stroke.end() * cell
                 pen.moveTo((left, top))
                 pen.lineTo((right, top))
-                pen.lineTo((right, bottom))
-                pen.lineTo((left, bottom))
+                pen.lineTo((right, top - cell))
+                pen.lineTo((left, top - cell))
                 pen.closePath()
-        name = cmap[ord(letter)]
+        point = ord(letter)
+        name = cmap.get(point)
+        if name is None:
+            name = f"uni{point:04X}"
+            glyph_order.append(name)
+            for table in face["cmap"].tables:
+                if table.isUnicode():
+                    table.cmap[point] = name
         glyph = pen.glyph()
         face["glyf"][name] = glyph
         glyph.recalcBounds(face["glyf"])
-        face["hmtx"][name] = (500, glyph.xMin)
+        face["hmtx"][name] = ((len(rows[0]) + 1) * cell, glyph.xMin)
+        face["vmtx"][name] = (face["head"].unitsPerEm, face["vhea"].ascent - glyph.yMax)
+    face.setGlyphOrder(glyph_order)
+    for space in (" ", "\u00a0"):
+        face["hmtx"][cmap[ord(space)]] = (3 * cell, 0)
+    face["OS/2"].sCapHeight = 7 * cell
+    face["OS/2"].sxHeight = 5 * cell
     rename(face, READING_FACE)
+    face["head"].fontRevision = 2
+    face["name"].setName("PokeGuessField-Grid-v2", 3, 3, 1, 0x409)
+    face["name"].setName("Version 2.000", 5, 3, 1, 0x409)
     target = FONTS / "field-text.woff"
     target.write_bytes(font_bytes(face))
     return target
@@ -158,7 +166,10 @@ def build():
         missing = "".join(c for c in REQUIRED if ord(c) not in available)
         checks.append({"family": family, "missing": missing, "licence": "OFL-1.1",
                        "source": f"https://github.com/google/fonts/tree/{FONTS_REV}/ofl/{slug}"})
-        trim(face, set(map(ord, "".join(SAMPLES) + REQUIRED)))
+        proof_text = "".join(SAMPLES) + REQUIRED
+        if source == target:
+            proof_text += "".join(line for group in ALPHABET_PROOF for line in group)
+        trim(face, set(map(ord, proof_text)))
         # Subsets use new internal names, including derivatives of reserved-name fonts.
         rename(face, f"Field Specimen {index}")
         binary = font_bytes(face)
@@ -182,11 +193,16 @@ def build():
       h1,h2,h3,p{margin:0}main>p{margin:4px 0 16px}header{background:#203b3a;color:#fff0ce;padding:8px 12px}
       h3{color:#34594a;font-size:16px}.size{display:grid;grid-template-columns:48px 1fr;gap:6px;border-bottom:1px solid #c9bf9d;padding:8px 0}
       .missing{display:inline-block;width:.6em;height:.8em;border:1px dashed #994f4e}.size:last-child{border:0}
+      .alphabet{margin:18px 0;padding:18px 24px;background:#203b3a;color:#fff0ce}.alphabet h2{font-size:16px;color:#e9af55}
+      .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;font:32px/1.5 F6;letter-spacing:4px}
       @media(max-width:1000px){.cards{grid-template-columns:1fr}}"""
+    alphabet_card = "".join("<div>" + "".join("<p>" + escape(line) + "</p>" for line in group) + "</div>"
+                            for group in ALPHABET_PROOF)
     page = ("<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             "<title>PokeGuess type specimen</title><style>" + "".join(faces) + css +
             "</style><main><h1>PokeGuess type specimen</h1><p>Six candidates and the shipped field face. "
-            "Dashed boxes identify missing characters.</p><div class=cards>" + "".join(sections) + "</div></main></html>")
+            "Dashed boxes identify missing characters.</p><section class=alphabet><h2>PokeGuess Field</h2>"
+            "<div class=letters>" + alphabet_card + "</div></section><div class=cards>" + "".join(sections) + "</div></main></html>")
     (DOCS / "font-specimen.html").write_text(page + "\n", encoding="utf8")
     (DOCS / "font-checklist.json").write_text(json.dumps(checks, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     print("Built the licensed reading face and specimen for " + ", ".join(f[0] for f in samples))
