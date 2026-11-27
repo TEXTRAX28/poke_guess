@@ -331,34 +331,41 @@ def compile_library(entities):
         add("medium", "Evolution", 2, "Name a Pokémon " + desc + ".", "Species", tag)
     for number, region in DEX.items():
         d = "dex:" + str(number)
-        add("easy", "Regional dex", 1, "Name a Pokémon in the " + region + ".", "Species", d)
-        for tag, clause in (
-            ("evolves", "that can evolve"),
-            ("evolved", "that evolves from another species"),
-            ("dual", "with two types"),
-            ("single", "with exactly one type"),
+        roster, _, game_title = region.partition(" in ")
+        if number in (20, 25):
+            roster = "Poni Island Pokédex"
+        if number == 13:
+            game_title = "X and Y"
+        hint = f"Use the {roster} from {game_title}." if game_title else f"Think of the species listed in the {roster}."
+        usual_form = hint + " Count each Pokémon’s usual form."
+        add("easy", "Regional dex", 1, f"Name a Pokémon listed in the {roster}.", "Species", d, era=hint)
+        for tag, question in (
+            ("evolves", f"Name a Pokémon that can evolve and appears in the {roster}."),
+            ("evolved", f"Name an evolved Pokémon in the {roster}."),
+            ("dual", f"Name a dual-type Pokémon in the {roster}."),
+            ("single", f"Name a single-type Pokémon in the {roster}."),
         ):
             cat = "Evolution" if tag.startswith("evol") else "Types"
             add(
                 "easy",
                 cat,
                 3,
-                f"Name a Pokémon {clause} in the {region}.",
+                question,
                 "Species",
                 d,
                 tag,
-                era="Use the named regional roster and current default-form data.",
+                era=hint + " Middle stages count too." if tag == "evolved" else usual_form,
             )
         for typ in index.values("type"):
             add(
                 "medium",
                 "Regional dex",
                 3,
-                f"Name a {typ}-type species in the {region}.",
+                f"Name a {typ}-type Pokémon listed in the {roster}.",
                 "Species",
                 d,
                 "type:" + typ,
-                era="Regional roster from the named game. Use current default-form typing.",
+                era=usual_form,
             )
         for gen in range(1, len(ROMAN)):
             add(
@@ -523,6 +530,11 @@ def compile_library(entities):
             "Species",
             f"palpark:{area}",
         )
+    # Preserve the definitions for previously issued decks. Only their Hard counterparts enter new games.
+    for q in list(questions.values()):
+        if q["difficulty"] in ("easy", "medium") and set(q["query"]["all"]) & {"dex:13", "dex:20", "dex:25"}:
+            q["retired"] = True
+            add("hard", q["category"], 3, q["text"], q["query"]["kind"], *q["query"]["all"], era=q["era"])
     return questions, drops
 
 
@@ -530,7 +542,8 @@ def choose_set(pool, rng, balance=None):
     """Draw seven distinct prompts without replacement; order gently by rank."""
     by_cat = defaultdict(list)
     for q in pool:
-        by_cat[q["category"]].append(q)
+        if not q.get("retired"):
+            by_cat[q["category"]].append(q)
     for _ in range(200):
         chosen: list[dict] = []
         counts: Counter[str] = Counter()
@@ -556,7 +569,7 @@ def choose_set(pool, rng, balance=None):
 def calendar(questions):
     result = {}
     for tier in DIFFICULTIES:
-        candidates = {k: q for k, q in questions.items() if q["difficulty"] == tier}
+        candidates = {k: q for k, q in questions.items() if q["difficulty"] == tier and not q.get("retired")}
         for attempt in range(25):
             pool = candidates.copy()
             rng = random.Random(f"{VERSION}/{tier}/{attempt}")
@@ -601,7 +614,7 @@ def validate(data, facts):
         assert answers == index.select(q["query"]), f"Predicate membership differs for {k}"
         assert all(facts[a]["source"].startswith("https://") for a in answers), k
     for tier in DIFFICULTIES:
-        assert sum(q["difficulty"] == tier for q in qs.values()) >= RULES["MIN_LIBRARY"]
+        assert sum(q["difficulty"] == tier and not q.get("retired") for q in qs.values()) >= RULES["MIN_LIBRARY"]
         schedule = data["calendar"][tier]
         assert (
             len(schedule) >= 31
@@ -610,7 +623,7 @@ def validate(data, facts):
         for day in schedule:
             group = [qs[k] for k in day]
             cats = [q["category"] for q in group]
-            assert len(group) == RULES["ROUNDS"] and all(q["difficulty"] == tier for q in group)
+            assert len(group) == RULES["ROUNDS"] and all(q["difficulty"] == tier and not q.get("retired") for q in group)
             assert (
                 all(a != b for a, b in zip(cats, cats[1:]))
                 and max(Counter(cats).values()) <= RULES["CATEGORY_CAP"]
