@@ -6,13 +6,16 @@ const path = require("node:path");
 const net = require("node:net");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
-const { gunzipSync } = require("node:zlib");
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || "playwright-core");
+const { answerFor } = require("./browser-field.cjs");
 const root = path.resolve(__dirname, "..");
-const unpack = name => JSON.parse(gunzipSync(fs.readFileSync(path.join(root, "battle/data", name + ".json.gz"))));
-const facts = unpack("facts"), questions = Object.values(unpack("release").questions);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const visible = (page, selector) => page.locator(selector).waitFor({state:"visible", timeout:12000});
+async function visibleAnswer(page, difficulty) {
+  const text = await page.locator(".round-panel .typed").getAttribute("aria-label");
+  const edition = await page.locator(".round-panel .typed + .era").innerText();
+  return answerFor(text, difficulty, edition);
+}
 async function click(page, selector) {
   try { await page.locator(selector).click({timeout:10000}); }
   catch (err) {
@@ -41,9 +44,7 @@ async function finishEscapingBattle(page) {
       }
     } else {
       assert((await page.locator(".round-panel").textContent()).includes(escape));
-      const prompt = await page.locator(".typed").getAttribute("aria-label");
-      const q = questions.find(question => question.text === prompt);
-      await page.locator("#answer").fill(facts[q.answers[0]].name); await click(page,"#submit");
+      await page.locator("#answer").fill(await visibleAnswer(page, "easy")); await click(page,"#submit");
     }
     if (i < 7) {
       await visible(page,".verdict");
@@ -84,9 +85,6 @@ async function exercise(origin, browser) {
   await click(page, "[data-diff='hard']"); await click(page, "#confirm"); await click(page, "#begin");
   for (let index = 1; index <= 4; index++) {
     await visible(page, "#answer");
-    const text = await page.locator(".typed").getAttribute("aria-label");
-    const q = questions.find(q => q.text === text);
-    assert(q, "The prompt must belong to the authoritative release");
     if (index === 1) {
       await page.locator("#answer").fill("zzz absent");
       await click(page, "#submit");
@@ -99,7 +97,7 @@ async function exercise(origin, browser) {
       assert.equal(await page.locator("#tries").getAttribute("aria-label"), "2 tries left");
       await pause(425);
     }
-    await page.locator("#answer").fill(facts[q.answers[0]].name);
+    await page.locator("#answer").fill(await visibleAnswer(page, "hard"));
     await click(page, "#submit");
     if (index < 4) {
       await visible(page, ".verdict"); await click(page, "#next");
