@@ -1,27 +1,18 @@
-"""Compare the actual shipped WOFF cuts before and after the numeral redraw."""
+"""Render the previous and shipped game digits at every live text size from the WOFF files."""
 
 import io
-import tempfile
+import itertools
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
-from PIL import Image, ImageDraw, ImageFont
-
-if __package__:
-    from .pixel_fonts import make
-else:
-    from pixel_fonts import make
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "web/assets/fonts"
+SIZES = (16, 18, 20, 24, 32)
+CUTS = [("Round-three Pixelify Sans", "field-regular.woff"), ("PokeGuess Field", "field-text.woff")]
+GROUPS = ("aoecs", "CO0", "ilI1", "178", "58S", "8B", "7T")
 SAMPLE = "0 1 2 3 4 5 6 7 8 9    S O I T / #"
-CUTS = [
-    ("Pixelify Sans · caption", "field-caption.woff"),
-    ("Pixelify Sans · regular", "field-regular.woff"),
-    ("Pixelify Sans · bold", "field-bold.woff"),
-    ("Silkscreen", "field-tiny.woff"),
-]
-SIZES = (12, 16, 32)
 
 
 def face(raw, size):
@@ -32,50 +23,49 @@ def face(raw, size):
     return ImageFont.truetype(io.BytesIO(data.getvalue()), size)
 
 
+def glyph_differences(raw, size):
+    font = face(raw, size)
+    masks = {}
+    for char in set("".join(GROUPS)):
+        cell = Image.new("L", (size * 2, size * 2))
+        ImageDraw.Draw(cell).text((2, size), char, font=font, fill=255, anchor="ls")
+        masks[char] = cell.point(lambda v: 255 if v >= 96 else 0)
+    return {
+        a + "/" + b: ImageChops.difference(masks[a], masks[b]).histogram()[255]
+        for group in GROUPS for a, b in itertools.combinations(group, 2)
+    }
+
+
 def draw():
-    width, row = 1792, 53
-    paper, dark, muted, accent = "#fff8e6", "#172d35", "#4b625a", "#e9af55"
-    im = Image.new("RGB", (width, 99 + len(CUTS) * len(SIZES) * row + 57), paper)
+    width, height = 1600, 780
+    paper, ink, forest, gold = "#fff0ce", "#172d35", "#34594a", "#e9af55"
+    shipped = (FONTS / "field-text.woff").read_bytes()
+    im = Image.new("RGB", (width, height), paper)
     pen = ImageDraw.Draw(im)
-    label = ImageFont.truetype(str(FONTS / "pixelifysans.ttf"), 19)
-    heading = ImageFont.truetype(str(FONTS / "pixelifysans.ttf"), 30)
-    pen.rectangle((0, 0, width, 53), fill=dark)
-    pen.text((22, 10), "PokeGuess   /   Numeral proofs", font=heading, fill=paper)
-    pen.text((22, 66), "Face and size", font=label, fill=muted)
-    for x, title in [(300, "Previous cut"), (1040, "Shipped cut")]:
-        pen.text((x, 66), title, font=label, fill=muted)
-    y = 99
-    original_cuts = [("pixelifysans.ttf", 12, 350), ("pixelifysans.ttf", 16, 400),
-                     ("pixelifysans.ttf", 16, 700), ("silkscreen.ttf", 8, 400)]
-    for (family, file), (source, grid, weight) in zip(CUTS, original_cuts, strict=True):
-        with tempfile.TemporaryDirectory() as temporary:
-            prior = Path(temporary) / file
-            make(source, prior, grid, weight, custom_digits=False)
-            old = prior.read_bytes()
-        new = (FONTS / file).read_bytes()
+    heading, label = face(shipped, 32), face(shipped, 20)
+    pen.rectangle((0, 0, width, 67), fill=ink)
+    pen.text((28, 10), "PokeGuess numeral contact sheet", font=heading, fill=paper)
+    pen.text((28, 83), "Face and size", font=label, fill=forest)
+    pen.text((390, 83), "Digits, letters and symbols", font=label, fill=forest)
+    pen.text((1100, 83), "In the game", font=label, fill=forest)
+    y = 128
+    for name, filename in CUTS:
+        raw = (FONTS / filename).read_bytes()
         for size in SIZES:
-            pen.line((22, y, width - 22, y), fill="#c7ccad")
-            pen.text((22, y + 17), f"{family}   {size}px", font=label, fill=dark)
-            for x, raw in [(300, old), (1040, new)]:
-                font = face(raw, size)
-                assert font.getlength(SAMPLE) < 730
-                pen.text((x, y + 34), SAMPLE, font=font, fill=dark, anchor="ls")
-            shipped = face(new, size)
-            for group in ["71T", "58S", "0O", "1I"]:
-                images = [tuple(shipped.getmask(char)) for char in group]
-                assert len(set(images)) == len(group), (file, size, group)
-            y += row
-    pen.rectangle((0, y, width, im.height), fill=dark)
-    pen.text((22, y + 13), "In play", font=label, fill=accent)
-    pen.text(
-        (150, y + 13),
-        "7 questions   25 seconds   DAILY #1   3/7   #025   125 pts",
-        font=face((FONTS / "field-regular.woff").read_bytes(), 32),
-        fill=paper,
-    )
-    target = ROOT / "docs/numerals-contact-sheet.png"
-    target.parent.mkdir(exist_ok=True)
-    im.save(target, optimize=True)
+            font = face(raw, size)
+            pen.line((28, y, width - 28, y), fill="#c0baa4")
+            pen.text((28, y + 12), f"{name}   {size}px", font=label, fill=ink)
+            pen.text((390, y + 36), SAMPLE, font=font, fill=ink, anchor="ls")
+            pen.text((1100, y + 36), "18s  3/7  #025  LV 16  +850", font=font, fill=ink, anchor="ls")
+            y += 53
+    pen.rectangle((0, y + 8, width, height), fill=ink)
+    pen.text((28, y + 20), "PokeGuess Field   ·   24px", font=label, fill=gold)
+    pen.text((28, y + 64), "7 questions  ·  25 seconds  ·  Daily #1  ·  1,240 / 1,500 XP", font=face(shipped, 24), fill=paper)
+    im.save(ROOT / "docs/numerals-contact-sheet.png", optimize=True)
+    for size in SIZES:
+        differences = glyph_differences(shipped, size)
+        assert min(differences.values()) > 0, differences
+        print(f"{size}px: {len(differences)} confusable pairs differ; smallest difference {min(differences.values())} ink pixels.")
 
 
 if __name__ == "__main__":

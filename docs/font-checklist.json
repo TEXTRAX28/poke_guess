@@ -1,0 +1,195 @@
+[
+  {
+    "family": "Round-three Pixelify Sans",
+    "missing": "",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts/tree/0eb7e7be6f65e356cfffd0de8caf3e74e4e9437c/ofl/pixelifysans",
+    "sizes": {
+      "16": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 3
+      },
+      "18": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 3
+      },
+      "20": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 3
+      },
+      "24": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 4
+      }
+    }
+  },
+  {
+    "family": "DotGothic16",
+    "missing": "",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts/tree/0eb7e7be6f65e356cfffd0de8caf3e74e4e9437c/ofl/dotgothic16",
+    "sizes": {
+      "16": {
+        "indistinguishable": [
+          "O/0"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "18": {
+        "indistinguishable": [
+          "O/0",
+          "i/l"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "20": {
+        "indistinguishable": [
+          "O/0"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "24": {
+        "indistinguishable": [
+          "O/0"
+        ],
+        "minimum_different_pixels": 0
+      }
+    }
+  },
+  {
+    "family": "VT323",
+    "missing": "♀♂",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts/tree/0eb7e7be6f65e356cfffd0de8caf3e74e4e9437c/ofl/vt323",
+    "sizes": {
+      "16": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 2
+      },
+      "18": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 3
+      },
+      "20": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 2
+      },
+      "24": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 4
+      }
+    }
+  },
+  {
+    "family": "Jersey 10",
+    "missing": "♀♂",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts/tree/0eb7e7be6f65e356cfffd0de8caf3e74e4e9437c/ofl/jersey10",
+    "sizes": {
+      "16": {
+        "indistinguishable": [
+          "l/I"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "18": {
+        "indistinguishable": [
+          "l/I"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "20": {
+        "indistinguishable": [
+          "l/I"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "24": {
+        "indistinguishable": [
+          "l/I"
+        ],
+        "minimum_different_pixels": 0
+      }
+    }
+  },
+  {
+    "family": "Tiny5",
+    "missing": "",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts/tree/0eb7e7be6f65e356cfffd0de8caf3e74e4e9437c/ofl/tiny5",
+    "sizes": {
+      "16": {
+        "indistinguishable": [
+          "l/I"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "18": {
+        "indistinguishable": [
+          "l/I"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "20": {
+        "indistinguishable": [
+          "l/I"
+        ],
+        "minimum_different_pixels": 0
+      },
+      "24": {
+        "indistinguishable": [
+          "l/I"
+        ],
+        "minimum_different_pixels": 0
+      }
+    }
+  },
+  {
+    "family": "Press Start 2P",
+    "missing": "♀♂",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts/tree/0eb7e7be6f65e356cfffd0de8caf3e74e4e9437c/ofl/pressstart2p",
+    "sizes": {
+      "16": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 8
+      },
+      "18": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 8
+      },
+      "20": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 8
+      },
+      "24": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 18
+      }
+    }
+  },
+  {
+    "family": "Shipped field face",
+    "missing": "",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts/tree/0eb7e7be6f65e356cfffd0de8caf3e74e4e9437c/ofl/dotgothic16",
+    "sizes": {
+      "16": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 3
+      },
+      "18": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 4
+      },
+      "20": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 5
+      },
+      "24": {
+        "indistinguishable": [],
+        "minimum_different_pixels": 8
+      }
+    }
+  }
+]
