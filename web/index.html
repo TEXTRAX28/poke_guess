@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#203b3a" />
+    <meta
+      name="description"
+      content="Seven questions. One wild Pokémon. Play today's PokeGuess battle."
+    />
+    <title>PokeGuess · The Daily Battle</title>
+    <link rel="icon" href="/assets/battle-mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/field-regular.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/battle.css" />
+    <script type="module" src="/assets/battle-ui.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to game</a>
+    <div id="world">
+      <canvas id="landscape" aria-hidden="true"></canvas>
+      <div class="utilities">
+        <div class="left-tools"><button
+          id="menu"
+          class="square"
+          aria-label="Open menu"
+          aria-haspopup="dialog"
+        ></button>
+        <button id="home-key" class="key" hidden aria-label="Home"></button></div>
+        <div class="right-tools">
+          <button
+            id="sound"
+            class="square"
+            aria-label="Sound off"
+            aria-pressed="false"
+          ></button>
+          <button
+            id="settings"
+            class="square"
+            aria-label="Settings"
+            aria-haspopup="dialog"
+          ></button>
+        </div>
+      </div>
+      <main id="main" tabindex="-1">
+        <div class="loading" role="status"><img class="brand-mark" src="/assets/pokeguess.png" alt="PokeGuess">Loading the field…</div>
+      </main>
+      <div id="wipe" aria-hidden="true" hidden></div>
+      <div id="alert" role="alert" hidden></div>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div id="dialog-body"></div>
+    </dialog>
+    <div
+      id="announce"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+    ></div>
+  </body>
+</html>
