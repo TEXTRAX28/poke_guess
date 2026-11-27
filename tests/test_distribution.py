@@ -3,13 +3,27 @@ import zipfile
 
 import pytest
 
-from scripts.build_battle import build, check_distribution
+from scripts.build_battle import build, check_distribution, release_bytes
+
+
+def test_release_ignores_source_checkout_line_endings_and_preserves_asset_bytes(tmp_path):
+    for name in ("server.py", "README.md", "result-actions.js", "requirements.txt", ".env.example"):
+        path = tmp_path / name
+        path.write_bytes(b"one\r\ntwo\r\n")
+        windows = release_bytes(path)
+        path.write_bytes(b"one\ntwo\n")
+        assert windows == release_bytes(path) == b"one\ntwo\n"
+    for name in ("font-OFL.txt", "pose.png", "field.woff", "facts.json.gz"):
+        path = tmp_path / name
+        path.write_bytes(b"a\r\nb")
+        assert release_bytes(path) == b"a\r\nb"
 
 
 def test_offline_release_contains_runtime_and_no_development_controls(tmp_path):
     path = build(tmp_path / "pokeguess.zip")
     with zipfile.ZipFile(path) as archive:
         names = set(archive.namelist())
+        assert all(i.create_system == 3 and i.external_attr >> 16 == 0o100644 for i in archive.infolist())
         assert {
             "README.md",
             "battle/migrations/002.up.sql",

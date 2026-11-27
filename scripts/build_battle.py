@@ -16,6 +16,16 @@ from scripts.build_partners import validate as validate_partners
 from scripts.front_bounds import measure_fronts
 
 
+def release_bytes(path):
+    """Normalize source line endings while preserving original artwork, fonts and licences."""
+    data = path.read_bytes()
+    if path.suffix in {".py", ".sql", ".js", ".css", ".html", ".svg", ".json", ".md"} or path.name in {
+        "requirements.txt", ".env.example",
+    }:
+        return data.replace(b"\r\n", b"\n")
+    return data
+
+
 def client_files(assets):
     """Collect browser modules (including literal dynamic imports) and local CSS assets."""
     included = set()
@@ -80,7 +90,7 @@ def build(destination=None):
     assert all(f"sprites/front/{n}.png" in locks for n in range(lo, hi + 1))
     assert all(f"sprites/back/{n}.png" in locks for n in reachable())
     client = client_files(assets)
-    js_bytes = sum(len(gzip.compress(path.read_bytes())) for path in client if path.suffix == ".js")
+    js_bytes = sum(len(gzip.compress(release_bytes(path))) for path in client if path.suffix == ".js")
     art_bytes = sum(
         (assets / f).stat().st_size for f in ("scene.js", "trainer-house.js", "move-fx.js")
     ) + sum(
@@ -91,7 +101,7 @@ def build(destination=None):
     dest = destination or ROOT / "dist/pokeguess.zip"
     dest.parent.mkdir(exist_ok=True)
     table = availability_table()
-    (dest.parent / "partner-moves.md").write_text(table + "\n", encoding="utf8")
+    (dest.parent / "partner-moves.md").write_text(table + "\n", encoding="utf8", newline="\n")
     parts = [
         ROOT / n
         for n in (
@@ -121,7 +131,9 @@ def build(destination=None):
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, path in sorted(entries.items()):
             item = zipfile.ZipInfo(name, (2026, 11, 26, 0, 0, 0))
-            archive.writestr(item, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+            item.create_system = 3
+            item.external_attr = 0o100644 << 16
+            archive.writestr(item, release_bytes(path), compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(dest) as archive:
         check_distribution(archive)
     print(f"Offline build: {dest.name}, {dest.stat().st_size:,} bytes; {len(locks)} verified assets.")
