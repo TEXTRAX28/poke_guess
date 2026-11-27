@@ -1,5 +1,6 @@
-"""Server-authoritative battle state. Reuse the existing SQLite transaction boundary."""
+"""Server-authoritative battle turns, rarity awards and transactional run completion."""
 
+import hashlib
 import json
 import random
 import secrets
@@ -11,8 +12,9 @@ from engine import GameError
 from .config import DIFFICULTIES, ROOT, RULES, TIERS
 from .content import choose_set, release
 from .import_data import read_archive
-from . import moves, pokedex
-from .matching import BattleMatcher
+from . import families, moves, pokedex
+from .accounts import Accounts
+from .matching import BattleMatcher, normalise
 
 
 @lru_cache(maxsize=1)
@@ -30,23 +32,45 @@ def award(fame, count, total):
     return next(t for t in TIERS if share >= t["min_share"]), "observed"
 
 
-def bonuses(difficulty, hits):
-    return (
-        DIFFICULTIES[difficulty]["ko"] if hits >= RULES["HITS_TO_KO"] else 0,
-        RULES["FLAWLESS_BONUS"] if hits == RULES["ROUNDS"] else 0,
+def score(difficulty, turns):
+    hits = sum(row["status"] == "hit" for row in turns)
+    won = hits >= RULES["HITS_TO_KO"]
+    saved = RULES["ROUNDS"] - len(turns) if won else 0
+    ko = DIFFICULTIES[difficulty]["ko"] if won else 0
+    speed = saved * RULES["SPEED_BONUS_PER_UNUSED_ROUND"]
+    clean = won and len(turns) == RULES["HITS_TO_KO"] and all(row["triesUsed"] == 1 for row in turns)
+    perfect = RULES["PERFECT_KO_BONUS"] if clean else 0
+    points = sum(row["points"] for row in turns)
+    return dict(
+        hits=hits,
+        ko=ko,
+        answerPoints=points,
+        roundsSaved=saved,
+        speedBonus=speed,
+        perfectBonus=perfect,
+        total=points + ko + speed + perfect,
     )
+
+
+def share_text(run, history, total):
+    name = f"Daily #{run['daily_number']}" if run["mode"] == "daily" else "Unlimited game"
+    win = sum(turn["status"] == "hit" for turn in history) >= RULES["HITS_TO_KO"]
+    outcome = "Victory in" if win else "Escape in"
+    squares = {t["points"]: t["square"] for t in TIERS}
+    strip = "".join(squares.get(turn["points"], "⬛") for turn in history)
+    title = DIFFICULTIES[run["difficulty"]]["label"]
+    return f"PokeGuess {name} · {title} · {outcome} {len(history)}/{RULES['ROUNDS']} · {total} pts\n{strip}"
 
 
 class Battles:
     def __init__(self, engine):
         self.engine = engine
+        self.accounts = Accounts(engine)
         self.facts, self.matcher, self.release = resources()
         self.dex = pokedex.index()["species"]
         self.animated = set(json.loads((ROOT / "battle/dex-art.json").read_text())["animated"])
         self.questions = self.release["questions"]
         self.portraits = json.loads((ROOT / "battle/assets.lock.json").read_text())["portraits"]
-        with engine._connection() as db:
-            db.executescript((ROOT / "battle/schema.sql").read_text(encoding="utf-8"))
         self.tz = ZoneInfo(RULES["DAILY_RESET_TZ"])
         self.launch = date.fromisoformat(RULES["LAUNCH_DATE"])
         self.cleanup_after = 0
@@ -64,12 +88,16 @@ class Battles:
                 (guest, day),
             )
             dailies = {r["difficulty"]: {"id": r["id"], "done": r["completed_at"] is not None} for r in rows}
+            for row in db.execute(
+                "SELECT difficulty FROM daily_completions WHERE player_id=? AND day=?", (guest, day)
+            ):
+                dailies.setdefault(row["difficulty"], {"id": None, "done": True})
         return dict(
             day=day,
             number=number,
             reset=reset,
             daily=dailies,
-            rules=RULES,
+            rules={**RULES, "PARTNER_POOL": list(families.roots())},
             discoverable=len(self.dex),
             now=int(self.engine.clock() * 1000),
         )
@@ -78,21 +106,36 @@ class Battles:
         fact = self.facts["pokemon-species-" + str(number)]
         return dict(id=number, name=fact["name"], types=fact["types"], animated=number in self.animated)
 
-    def partners(self):
-        lo, hi = RULES["PARTNER_POOL"]
-        return [
-            {**self.actor(i), "moves": moves.available(i), "bounds": self.portraits["back"][str(i)]}
-            for i in range(lo, hi + 1)
-        ]
+    def partners(self, guest):
+        with self.engine._connection() as db:
+            stored = dict(
+                db.execute(
+                    "SELECT root_species_id,current_species_id FROM partners WHERE player_id=?", (guest,)
+                )
+            )
+        roster = []
+        for root in families.roots():
+            current = stored.get(root, root)
+            roster.append(
+                {
+                    **self.actor(current),
+                    "rootSpeciesId": root,
+                    "rootName": self.actor(root)["name"],
+                    "depth": families.family(root)["depth"],
+                    "moves": moves.available(current),
+                    "bounds": self.portraits["back"][str(current)],
+                }
+            )
+        return roster
 
-    def create(self, guest, mode, difficulty, partner):
+    def create(self, guest, mode, difficulty, partner=None):
         if mode not in ("daily", "unlimited") or difficulty not in DIFFICULTIES:
             raise GameError(400, "Choose a battle mode and difficulty.")
-        lo, hi = RULES["PARTNER_POOL"]
-        if type(partner) is not int or not lo <= partner <= hi:
-            raise GameError(400, "Choose a partner from the roster.")
+        if partner is not None and (type(partner) is not int or partner not in families.roots()):
+            raise GameError(400, "Choose a first-stage partner from the roster.")
         day, number, _ = self.calendar()
         with self.engine._transaction() as db:
+            self.accounts.lock_player(db, guest)
             if mode == "daily":
                 saved = db.execute(
                     "SELECT * FROM battles WHERE guest=? AND day=? AND difficulty=? AND mode='daily'",
@@ -100,11 +143,20 @@ class Battles:
                 ).fetchone()
                 if saved:
                     return self._view(db, saved)
+                if self.accounts.daily_completed(db, guest, day, difficulty):
+                    raise GameError(409, "This Daily battle is already finished.")
+            root, current = self.accounts.run_partner(db, guest, partner)
             sid = secrets.token_urlsafe(24)
             rng = random.Random(f"{day}/{difficulty}" if mode == "daily" else sid)
+            version = self.release["version"]
             if mode == "daily":
-                rotation = self.release["calendar"][difficulty]
-                deck = rotation[(number - 1) % len(rotation)]
+                issued = db.execute("SELECT deck,version FROM battles WHERE mode='daily' AND day=? "
+                                    "AND difficulty=? ORDER BY id LIMIT 1", (day, difficulty)).fetchone()
+                if issued:
+                    deck, version = json.loads(issued["deck"]), issued["version"]
+                else:
+                    rotation = self.release["calendar"][difficulty]
+                    deck = rotation[(number - 1) % len(rotation)]
             else:
                 deck = choose_set([q for q in self.questions.values() if q["difficulty"] == difficulty], rng)
             low, high = RULES["OPPONENT_POOL"]
@@ -119,9 +171,11 @@ class Battles:
                     and "mythical" not in self.facts[f"pokemon-species-{i}"]["tags"]
                 ]
             rng.shuffle(opponents)
-            opponent = next(i for i in opponents if i != partner)
+            opponent = next(i for i in opponents if families.family_root(i) != root)
             db.execute(
-                "INSERT INTO battles VALUES(?,?,?,?,?,?,?,?,?,?,NULL)",
+                """INSERT INTO battles(id,guest,mode,difficulty,day,daily_number,version,deck,partner,
+                     opponent,player_id,partner_root_species_id,partner_species_id_at_start,rules_version)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,2)""",
                 (
                     sid,
                     guest,
@@ -129,10 +183,13 @@ class Battles:
                     difficulty,
                     day,
                     number,
-                    self.release["version"],
+                    version,
                     json.dumps(deck),
-                    partner,
+                    current,
                     opponent,
+                    guest,
+                    root,
+                    current,
                 ),
             )
             return self._view(db, self._run(db, guest, sid))
@@ -148,6 +205,7 @@ class Battles:
 
     def abandon(self, guest, sid):
         with self.engine._transaction() as db:
+            self.accounts.lock_player(db, guest)
             row = db.execute(
                 "SELECT mode,completed_at FROM battles WHERE id=? AND guest=?", (sid, guest)
             ).fetchone()
@@ -156,7 +214,10 @@ class Battles:
             if row["mode"] != "unlimited":
                 raise GameError(409, "Daily battles stay saved.")
             if row["completed_at"] is None:
-                db.execute("INSERT OR IGNORE INTO battle_abandoned VALUES(?,?)", (sid, self.engine.clock()))
+                db.execute(
+                    "INSERT INTO battle_abandoned VALUES(?,?) ON CONFLICT DO NOTHING",
+                    (sid, self.engine.clock()),
+                )
             return {"left": True}
 
     def entry(self, key):
@@ -171,17 +232,15 @@ class Battles:
             bounds=self.portraits["front"].get(str(e.get("dex"))),
         )
 
-    def _finish(self, db, run, turn, text, timeout):
+    def _finish(self, db, run, turn, text, status, key=None, form=None):
         question = self.questions[turn["prompt"]]
         # A round opened by an older client may predate the choices table.
         options = moves.available(run["partner"])
         if options:
             db.execute(
-                "INSERT OR IGNORE INTO battle_move_choices VALUES(?,?,?)",
+                "INSERT INTO battle_move_choices VALUES(?,?,?) ON CONFLICT DO NOTHING",
                 (run["id"], turn["position"], options[0]["key"]),
             )
-        form = None if timeout else pokedex.resolve_form(text, question)
-        key = form[0] if form else None if timeout else self.matcher.resolve(text, question["answers"])
         if form:
             db.execute("INSERT INTO battle_forms VALUES(?,?,?)", (run["id"], turn["position"], form[1]))
         points, tier_name, basis = 0, None, None
@@ -194,20 +253,22 @@ class Battles:
             ).fetchone()
             tier, basis = award(self.facts[key].get("fame"), count, total)
             points, tier_name = tier["points"], tier["label"]
-            if run["mode"] == "daily":
+            if run["mode"] == "daily" and self.accounts.credit_daily_pick(db, run, turn["position"]):
                 db.execute(
                     """INSERT INTO battle_picks VALUES(?,?,?,1)
-                          ON CONFLICT(version,prompt,answer) DO UPDATE SET count=count+1""",
+                          ON CONFLICT(version,prompt,answer) DO UPDATE SET count=battle_picks.count+1""",
                     (run["version"], question["id"], key),
                 )
-        status = "hit" if key else "timeout" if timeout else "miss"
+            entry = self.facts[key]
+            if entry["kind"] == "Species" and entry.get("dex") and run["player_id"]:
+                self.accounts.discover(db, run["player_id"], entry["dex"], "answer", run["id"])
         now = self.engine.clock()
         db.execute(
             """UPDATE battle_turns SET resolved=?,submitted=?,answer=?,status=?,tier=?,points=?,basis=?
                       WHERE battle=? AND position=?""",
             (
                 now,
-                text if not timeout else None,
+                text if status != "timeout" else None,
                 key,
                 status,
                 tier_name,
@@ -217,32 +278,83 @@ class Battles:
                 turn["position"],
             ),
         )
-        if turn["position"] == RULES["ROUNDS"]:
-            db.execute("UPDATE battles SET completed_at=? WHERE id=?", (now, run["id"]))
+        self._complete_if_finished(db, run)
+
+    def _complete_if_finished(self, db, run):
+        if run["completed_at"] is not None:
+            return
+        turns = list(
+            db.execute(
+                'SELECT status,points,try_count AS "triesUsed" FROM battle_turns '
+                "WHERE battle=? AND resolved IS NOT NULL ORDER BY position",
+                (run["id"],),
+            )
+        )
+        tally = score(run["difficulty"], turns)
+        won = tally["hits"] >= RULES["HITS_TO_KO"]
+        if not won and len(turns) < RULES["ROUNDS"]:
+            return
+        if run["rules_version"] == 1:
+            # Already-open battles predate family ownership and XP. Preserve their earned points.
+            legacy_bonus = 100 if tally["hits"] == 7 else 0
+            total = tally["answerPoints"] + tally["ko"] + legacy_bonus
+            tally.update(
+                roundsSaved=0,
+                speedBonus=0,
+                perfectBonus=0,
+                score=total,
+                total=total,
+                legacyBonus=legacy_bonus,
+                archived=True,
+                xpAwarded=0,
+                xpBefore=0,
+                xpAfter=0,
+                levelBefore=1,
+                levelAfter=1,
+            )
+            now = self.engine.clock()
+            db.execute(
+                "UPDATE battles SET completed_at=?,finalized_at=?,xp_awarded=0,result_json=? WHERE id=?",
+                (now, now, json.dumps(tally), run["id"]),
+            )
+            if run["player_id"] and run["mode"] == "daily":
+                db.execute(
+                    "INSERT INTO daily_completions VALUES(?,?,?) ON CONFLICT DO NOTHING",
+                    (run["player_id"], run["day"], run["difficulty"]),
+                )
+            return
+        self.accounts.finalize(db, run, tally["total"], won, breakdown=tally)
 
     def _active(self, db, run):
         now = self.engine.clock()
         if now >= self.cleanup_after:
             db.execute(
-                "UPDATE battle_turns SET submitted=NULL WHERE submitted IS NOT NULL AND resolved<?",
+                "UPDATE battle_turns SET submitted=NULL,tried='[]' WHERE "
+                "(submitted IS NOT NULL OR tried<>'[]') AND resolved<?",
                 (now - 7 * 86400,),
             )
             self.cleanup_after = now + 3600
+        if run["completed_at"] is not None:
+            return db.execute(
+                "SELECT * FROM battle_turns WHERE battle=? AND resolved IS NOT NULL "
+                "ORDER BY position DESC LIMIT 1",
+                (run["id"],),
+            ).fetchone()
         turn = db.execute(
             "SELECT * FROM battle_turns WHERE battle=? ORDER BY position DESC LIMIT 1", (run["id"],)
         ).fetchone()
-        if (
-            turn
-            and turn["resolved"] is None
-            and self.engine.clock() > turn["started"] + RULES["ROUND_SECONDS"] + RULES["GRACE_SECONDS"]
-        ):
-            self._finish(db, run, turn, "", True)
+        if turn and turn["resolved"] is None and now >= turn["started"] + RULES["ROUND_SECONDS"]:
+            self._finish(db, run, turn, "", "timeout")
             return db.execute(
                 "SELECT * FROM battle_turns WHERE battle=? AND position=?", (run["id"], turn["position"])
             ).fetchone()
         return turn
 
     def _view(self, db, run):
+        # A battle left open in a previous release can already have its fourth hit.
+        if run["rules_version"] == 1 and run["completed_at"] is None:
+            self._complete_if_finished(db, run)
+            run = self._run(db, run["guest"], run["id"])
         current = self._active(db, run)
         selections = dict(
             db.execute("SELECT position,move FROM battle_move_choices WHERE battle=?", (run["id"],))
@@ -284,21 +396,28 @@ class Battles:
                     status=r["status"],
                     tier=r["tier"],
                     points=r["points"],
+                    triesUsed=r["try_count"],
                     basis=r["basis"],
                     sources=q["sources"],
                     top=top,
                 )
             )
-        hits = sum(r["status"] == "hit" for r in history)
-        ko, flawless = bonuses(run["difficulty"], hits)
-        complete = len(history) == RULES["ROUNDS"]
+        run = self._run(db, run["guest"], run["id"])
+        tally = score(run["difficulty"], history)
+        hits = tally["hits"]
+        complete = run["completed_at"] is not None
+        result = self.accounts.result(db, run["id"]) if complete else None
+        if result:
+            for field in ("ko", "answerPoints", "roundsSaved", "speedBonus", "perfectBonus"):
+                tally[field] = result.get(field, tally[field])
+            tally["total"] = result["score"]
         phase = (
             "intro"
-            if not current
-            else "active"
-            if current["resolved"] is None
+            if not current and not complete
             else "complete"
             if complete
+            else "active"
+            if current["resolved"] is None
             else "feedback"
         )
         state = dict(
@@ -307,20 +426,24 @@ class Battles:
             difficulty=run["difficulty"],
             day=run["day"],
             number=run["daily_number"],
-            partner={**self.actor(run["partner"]), "moves": options},
+            partner={
+                **self.actor(run["partner"]),
+                "rootSpeciesId": run["partner_root_species_id"],
+                "moves": options,
+            },
             opponent=self.actor(run["opponent"]),
-            index=current["position"] if current else 0,
+            index=len(history) if complete else current["position"] if current else 0,
             phase=phase,
             history=history,
-            hits=hits,
             hp=max(0, RULES["HITS_TO_KO"] - hits),
-            ko=ko,
-            flawless=flawless,
             complete=complete,
             escaping=hits + RULES["ROUNDS"] - len(history) < RULES["HITS_TO_KO"],
             now=int(self.engine.clock() * 1000),
-            total=sum(r["points"] for r in history) + ko + flawless,
+            **tally,
         )
+        if complete:
+            state["result"] = result
+            state["share"] = share_text(run, history, tally["total"])
         if phase == "active":
             q = self.questions[current["prompt"]]
             state["round"] = dict(
@@ -329,18 +452,29 @@ class Battles:
                 text=q["text"],
                 category=q["category"],
                 era=q["era"],
+                triesLeft=RULES["ATTEMPTS_PER_ROUND"] - current["try_count"],
                 deadline=int((current["started"] + RULES["ROUND_SECONDS"]) * 1000),
             )
         return state
 
     def get(self, guest, sid):
         with self.engine._transaction() as db:
+            self.accounts.lock_player(db, guest)
             return self._view(db, self._run(db, guest, sid))
 
     def start(self, guest, sid, position):
         with self.engine._transaction() as db:
+            self.accounts.lock_player(db, guest)
             run = self._run(db, guest, sid)
+            if run["rules_version"] == 1 and run["completed_at"] is None:
+                self._complete_if_finished(db, run)
+                if self._run(db, guest, sid)["completed_at"] is not None:
+                    return self._view(db, run)
+            if run["completed_at"] is not None:
+                raise GameError(409, "This battle is finished.")
             current = self._active(db, run)
+            if self._run(db, guest, sid)["completed_at"] is not None:
+                return self._view(db, run)
             last = current["position"] if current else 0
             if position == last and current:
                 return self._view(db, run)
@@ -380,7 +514,10 @@ class Battles:
 
     def choose_move(self, guest, sid, index, token, pick):
         with self.engine._transaction() as db:
+            self.accounts.lock_player(db, guest)
             run = self._run(db, guest, sid)
+            if run["completed_at"] is not None:
+                raise GameError(409, "This battle is finished.")
             active = self._active(db, run)
             if (
                 not active
@@ -393,18 +530,57 @@ class Battles:
             return {"move": pick}
 
     def answer(self, guest, sid, index, token, text, move=None):
+        if not isinstance(text, str) or len(text) > 120:
+            raise GameError(400, "Use an answer of up to 120 characters.")
         with self.engine._transaction() as db:
+            self.accounts.lock_player(db, guest)
             run = self._run(db, guest, sid)
             row = db.execute(
                 "SELECT * FROM battle_turns WHERE battle=? AND position=?", (sid, index)
             ).fetchone()
             if not row or not secrets.compare_digest(token, row["token"]):
                 raise GameError(409, "This answer belongs to a different round.")
-            if row["resolved"] is None:
-                expired = (
-                    self.engine.clock() > row["started"] + RULES["ROUND_SECONDS"] + RULES["GRACE_SECONDS"]
-                )
-                if not expired and move is not None:
-                    self._choose(db, run, index, move)
-                self._finish(db, run, row, text, expired)
+            tried = json.loads(row["tried"])
+            fingerprint = hashlib.sha256((token + "\0" + normalise(text)).encode()).hexdigest()
+            if row["resolved"] is not None:
+                if tried and secrets.compare_digest(tried[-1], fingerprint):
+                    return self._view(db, run)
+                if row["status"] == "timeout" and not text.strip():
+                    return self._view(db, run)
+                raise GameError(409, "This round is finished.")
+            if run["completed_at"] is not None:
+                raise GameError(409, "This battle is finished.")
+            if run["rules_version"] == 1:
+                self._complete_if_finished(db, run)
+                if self._run(db, guest, sid)["completed_at"] is not None:
+                    return self._view(db, run)
+            now = self.engine.clock()
+            if now >= row["started"] + RULES["ROUND_SECONDS"]:
+                self._finish(db, run, row, "", "timeout")
+                return self._view(db, run)
+            remaining = RULES["ATTEMPTS_PER_ROUND"] - row["try_count"]
+            if not text.strip():
+                return {"status": "empty", "triesLeft": remaining}
+            if fingerprint in tried:
+                return {"status": "repeat", "triesLeft": remaining}
+            last_try = row["last_try_at"]
+            if (
+                last_try is not None
+                and round(now * 1000) - round(last_try * 1000) < RULES["ATTEMPT_INTERVAL_MS"]
+            ):
+                return {"status": "throttled", "triesLeft": remaining}
+            if move is not None:
+                self._choose(db, run, index, move)
+            tried.append(fingerprint)
+            db.execute(
+                "UPDATE battle_turns SET try_count=try_count+1,last_try_at=?,tried=? "
+                "WHERE battle=? AND position=?",
+                (now, json.dumps(tried), sid, index),
+            )
+            question = self.questions[row["prompt"]]
+            form = pokedex.resolve_form(text, question)
+            key = form[0] if form else self.matcher.resolve(text, question["answers"])
+            if not key and remaining > 1:
+                return {"status": "wrong", "triesLeft": remaining - 1}
+            self._finish(db, run, row, text, "hit" if key else "miss", key, form)
             return self._view(db, run)

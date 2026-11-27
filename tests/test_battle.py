@@ -5,9 +5,10 @@ from datetime import datetime, timezone
 
 import pytest
 
+from battle import families
 from battle.config import DIFFICULTIES, RULES
 from battle.content import validate
-from battle.game import Battles, award, resources
+from battle.game import Battles, award, resources, score
 from battle.matching import BattleMatcher, distance, normalise
 from engine import Engine, GameError
 
@@ -19,11 +20,12 @@ def game(tmp_path):
 
 
 def guess(game, state, fame=None):
-    q = next(
-        q
-        for q in game.questions.values()
-        if q["text"] == state["round"]["text"] and q["difficulty"] == state["difficulty"]
-    )
+    with game.engine._connection() as db:
+        prompt = db.execute(
+            "SELECT prompt FROM battle_turns WHERE battle=? AND token=?",
+            (state["id"], state["round"]["token"]),
+        ).fetchone()[0]
+    q = game.questions[prompt]
     return next(
         game.facts[a]["name"]
         for a in q["answers"]
@@ -32,11 +34,10 @@ def guess(game, state, fame=None):
     )
 
 
-@pytest.mark.parametrize("tier,maximum", list(zip(("easy", "medium", "hard"), (900, 950, 1000))))
-def test_perfect_seven_and_immediate_ko(game, tier, maximum):
+@pytest.mark.parametrize("tier,maximum", [("easy", 750), ("medium", 800), ("hard", 850)])
+def test_four_legendary_hits_end_run_and_freeze_maximum(game, tier, maximum):
     service, _ = game
-    state = service.create("guest", "daily", tier, 25)
-    # Use seven real reviewed prompts with at least one Legendary answer.
+    state = service.create("guest", "daily", tier, 172)
     deck = [
         q["id"]
         for q in service.questions.values()
@@ -44,28 +45,75 @@ def test_perfect_seven_and_immediate_ko(game, tier, maximum):
     ][:7]
     with service.engine._transaction() as db:
         db.execute("UPDATE battles SET deck=? WHERE id=?", (json.dumps(deck), state["id"]))
-    for i in range(1, 8):
+    for i in range(1, 5):
         s = service.start("guest", state["id"], i)
-        state = service.answer("guest", s["id"], i, s["round"]["token"], guess(service, s, 1))
-        assert state["hits"] == i and state["hp"] == max(0, 4 - i)
-        assert state["ko"] == (DIFFICULTIES[tier]["ko"] if i >= 4 else 0)
-        assert state["complete"] == (i == 7)
-    assert state["total"] == maximum and state["flawless"] == 100
+        name = guess(service, s, 1)
+        token = s["round"]["token"]
+        state = service.answer("guest", s["id"], i, token, name)
+        assert state["hits"] == i and state["hp"] == 4 - i
+        assert state["complete"] == (i == 4)
+    assert state["total"] == state["result"]["score"] == state["result"]["xpAwarded"] == maximum
+    assert (state["answerPoints"], state["roundsSaved"], state["speedBonus"], state["perfectBonus"]) == (
+        400,
+        3,
+        150,
+        100,
+    )
+    assert (
+        state["share"] == f"PokeGuess Daily #1 · {tier.title()} · Victory in 4/7 · {maximum} pts\n" + "🟨" * 4
+    )
+    assert service.answer("guest", s["id"], 4, token, name)["result"] == state["result"]
+    for request in (
+        lambda: service.start("guest", s["id"], 5),
+        lambda: service.answer("guest", s["id"], 4, token, "different"),
+    ):
+        with pytest.raises(GameError) as rejected:
+            request()
+        assert rejected.value.status == 409
+    with service.engine._connection() as db:
+        assert db.execute("SELECT COUNT(*) FROM xp_ledger WHERE run_id=?", (s["id"],)).fetchone()[0] == 1
+        assert db.execute("SELECT COUNT(*) FROM battle_turns WHERE battle=?", (s["id"],)).fetchone()[0] == 4
+    assert service.create("guest", "daily", tier)["result"] == state["result"]
+
+
+def test_score_order_and_retry_only_affects_perfect_bonus():
+    for tier in DIFFICULTIES:
+        legendary = [{"status": "hit", "points": 100, "triesUsed": 1}] * 4
+        common = [{"status": "hit", "points": 10, "triesUsed": 1}] * 4
+        miss = {"status": "miss", "points": 0, "triesUsed": 3}
+        best = score(tier, legendary)
+        assert best["total"] > score(tier, [miss, *legendary])["total"]
+        assert score(tier, [miss] * 3 + legendary)["total"] > score(tier, common)["total"]
+        retried = score(tier, [{**legendary[0], "triesUsed": 2}, *legendary[1:]])
+        assert retried["answerPoints"] == best["answerPoints"] and retried["speedBonus"] == best["speedBonus"]
+        assert retried["perfectBonus"] == 0
 
 
 @pytest.mark.parametrize(
-    "answers,last_ko,escape",
-    [("0001111", 7, False), ("1010110", 6, False), ("1110000", None, True), ("0000000", None, True)],
+    "answers,won",
+    [("0001111", True), ("101011", True), ("0000111", False), ("1110000", False), ("0000000", False)],
 )
-def test_late_ko_loss_and_escaping(game, answers, last_ko, escape):
-    svc, _ = game
-    state = svc.create("guest", "unlimited", "medium", 25)
+def test_late_ko_and_playable_escape_rounds(game, answers, won):
+    svc, clock = game
+    state = svc.create("guest", "unlimited", "medium", 172)
     for i, hit in enumerate(answers, 1):
         s = svc.start("guest", state["id"], i)
-        state = svc.answer("guest", s["id"], i, s["round"]["token"], guess(svc, s) if hit == "1" else "")
+        if hit == "1":
+            state = svc.answer("guest", s["id"], i, s["round"]["token"], guess(svc, s))
+        else:
+            for j in range(3):
+                state = svc.answer("guest", s["id"], i, s["round"]["token"], f"intentionally unknown {j}")
+                clock[0] += 0.41
+                if j < 2:
+                    assert state == {"status": "wrong", "triesLeft": 2 - j}
+            assert state["history"][-1]["status"] == "miss" and state["history"][-1]["triesUsed"] == 3
         assert state["escaping"] == (state["hits"] + 7 - i < 4)
-        assert bool(state["ko"]) == bool(last_ko and i >= last_ko)
-    assert state["escaping"] == escape and len(state["history"]) == 7
+        assert state["complete"] == (i == len(answers))
+    assert (state["hp"] == 0) == won and bool(state["ko"]) == won
+    assert len(state["history"]) == len(answers)
+    assert state["share"].splitlines()[0].startswith("PokeGuess Unlimited game · Medium")
+    assert len(state["share"].splitlines()[1]) == len(answers)
+    assert state["result"]["xpAwarded"] == state["total"] // 2
     with svc.engine._connection() as db:
         assert db.execute("SELECT COUNT(*) FROM battle_picks").fetchone()[0] == 0
 
@@ -73,18 +121,20 @@ def test_late_ko_loss_and_escaping(game, answers, last_ko, escape):
 def test_assignment_reopen_and_privacy(game):
     svc, clock = game
     for tier in DIFFICULTIES:
-        a = svc.create("a", "daily", tier, 25)
-        b = svc.create("b", "daily", tier, 25)
-        assert a["opponent"] == b["opponent"] and a["opponent"]["id"] != 25
-        c = svc.create(
-            "c", "daily", tier, a["opponent"]["id"] if a["opponent"]["id"] <= RULES["PARTNER_POOL"][1] else 25
-        )
-        assert c["opponent"] != c["partner"]
+        a = svc.create("a", "daily", tier, 172)
+        b = svc.create("b", "daily", tier)
+        assert a["opponent"] == b["opponent"] and families.family_root(a["opponent"]["id"]) != 172
+        root = families.family_root(a["opponent"]["id"])
+        if root:
+            c = svc.create("new-" + tier, "daily", tier, root)
+            assert families.family_root(c["opponent"]["id"]) != root
         assert svc.create("a", "daily", tier, 4)["id"] == a["id"]
         assert svc.start("a", a["id"], 1)["round"]["text"] == svc.start("b", b["id"], 1)["round"]["text"]
         assert "answers" not in json.dumps(a) and "deck" not in a
     with pytest.raises(GameError):
         svc.get("foreign", a["id"])
+    with pytest.raises(GameError):
+        svc.create("new", "unlimited", "easy", 25)
     h = svc.home("a")
     assert h["number"] == 1 and set(h["daily"]) == set(DIFFICULTIES)
     clock[0] = h["reset"] / 1000
@@ -104,7 +154,7 @@ def test_clock_and_atomic_submission(game):
     with pytest.raises(GameError):
         svc.answer("a", s["id"], 1, "fake", "Mew")
     text = guess(svc, r)
-    clock[0] += 25.8
+    clock[0] += 24.9
 
     def submit(_):
         return svc.answer("a", s["id"], 1, token, text)
@@ -114,9 +164,75 @@ def test_clock_and_atomic_submission(game):
     with svc.engine._connection() as db:
         assert db.execute("SELECT SUM(count) FROM battle_picks").fetchone()[0] == 1
     r = start(2)
-    clock[0] += 26.01
+    clock[0] += RULES["ROUND_SECONDS"]
     assert svc.get("a", s["id"])["history"][-1]["status"] == "timeout"
-    assert svc.answer("a", s["id"], 2, r["round"]["token"], text)["hits"] == 1
+    assert svc.answer("a", s["id"], 2, r["round"]["token"], "")["hits"] == 1
+    with pytest.raises(GameError):
+        svc.answer("a", s["id"], 2, r["round"]["token"], text)
+
+
+@pytest.mark.parametrize("mode", ["daily", "unlimited"])
+def test_tries_keep_deadline_across_reload_and_do_not_leak_answers(game, mode):
+    svc, clock = game
+    sid = svc.create("a", mode, "easy")["id"]
+    r = svc.start("a", sid, 1)
+    token, deadline = r["round"]["token"], r["round"]["deadline"]
+
+    def submit(text):
+        return svc.answer("a", sid, 1, token, text)
+
+    assert submit("  ") == {"status": "empty", "triesLeft": 3}
+    assert submit("Never Heard Of") == {"status": "wrong", "triesLeft": 2}
+    assert submit("never-heard of!") == {"status": "repeat", "triesLeft": 2}
+    clock[0] += 0.39
+    assert submit("nobody knows") == {"status": "throttled", "triesLeft": 2}
+    clock[0] += 0.011
+    assert submit("nobody knows") == {"status": "wrong", "triesLeft": 1}
+    resume = svc.start("a", sid, 1)["round"]
+    assert (resume["deadline"], resume["token"], resume["triesLeft"]) == (deadline, token, 1)
+    clock[0] += 0.41
+    assert submit("Nobody KNOWS") == {"status": "repeat", "triesLeft": 1}
+    accepted = submit(guess(svc, r))["history"][0]
+    assert accepted["status"] == "hit" and accepted["triesUsed"] == 3
+    assert accepted["points"] == award(svc.facts[accepted["entry"]["id"]]["fame"], 0, 0)[0]["points"]
+    r = svc.start("a", sid, 2)
+    clock[0] += 25
+    late = svc.answer("a", sid, 2, r["round"]["token"], guess(svc, r))["history"][-1]
+    assert (late["status"], late["triesUsed"], late["points"]) == ("timeout", 0, 0)
+
+
+def test_ambiguous_typo_consumes_one_try_without_suggestions(game, monkeypatch):
+    svc, _ = game
+    state = svc.create("a", "unlimited", "easy")
+    turn = svc.start("a", state["id"], 1)["round"]
+    with svc.engine._connection() as db:
+        key = db.execute("SELECT prompt FROM battle_turns WHERE battle=?", (state["id"],)).fetchone()[0]
+    pair = ["Abcdefghi", "Abcdefghj"]
+    matcher = BattleMatcher({name: dict(name=name, aliases=[], tags=[]) for name in pair})
+    monkeypatch.setattr(svc, "matcher", matcher)
+    monkeypatch.setattr(svc, "questions", {**svc.questions, key: {**svc.questions[key], "answers": pair}})
+    response = svc.answer("a", state["id"], 1, turn["token"], "Abcdefghk")
+    assert response == {"status": "wrong", "triesLeft": 2}
+
+
+def test_old_in_progress_result_is_archived_without_family_or_xp(game):
+    svc, _ = game
+    sid = svc.create("a", "daily", "easy")["id"]
+    with svc.engine._transaction() as db:
+        db.execute(
+            "UPDATE battles SET rules_version=1,partner_root_species_id=NULL,"
+            "partner_species_id_at_start=NULL WHERE id=?",
+            (sid,),
+        )
+    for position in range(1, 5):
+        s = svc.start("a", sid, position)
+        state = svc.answer("a", sid, position, s["round"]["token"], guess(svc, s))
+    result = state["result"]
+    assert result["archived"] and result["score"] == result["answerPoints"] + 100
+    assert result["roundsSaved"] == result["speedBonus"] == result["perfectBonus"] == result["xpAwarded"] == 0
+    with svc.engine._connection() as db:
+        assert svc.accounts.daily_completed(db, "a", state["day"], "easy")
+        assert db.execute("SELECT COUNT(*) FROM xp_ledger WHERE run_id=?", (sid,)).fetchone()[0] == 0
 
 
 def test_rarity_switch_top_five_and_tier_lock(game):

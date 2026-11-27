@@ -12,7 +12,7 @@ class Input(BaseModel):
 class Setup(Input):
     mode: Literal["daily", "unlimited"]
     difficulty: Literal["easy", "medium", "hard"]
-    partner: int
+    partner: int | None = Field(default=None, ge=1, le=649)
 
 
 class Start(Input):
@@ -42,7 +42,7 @@ def battle_home(request: Request):
 
 @router.get("/partners")
 def partner_roster(request: Request):
-    return request.app.state.battles.partners()
+    return request.app.state.battles.partners(request.state.guest)
 
 
 @router.get("/pokedex")

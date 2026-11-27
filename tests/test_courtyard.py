@@ -5,6 +5,7 @@ from collections import Counter
 from PIL import Image, ImageSequence
 
 from battle.config import ROOT
+from battle.families import reachable
 from scripts.numeral_sheet import CUTS, FONTS, SIZES, face
 from scripts.front_bounds import COMPACT
 
@@ -15,7 +16,7 @@ def test_courtyard_sprite_manifest_matches_source_pixels():
     for pose, extension in [("front", "png"), ("animated", "gif"), ("grounded", "webp"), ("compact", "png")]:
         assert set(data[pose]) == {p.stem for p in (assets / pose).glob("*." + extension)}
         for species, measure in data[pose].items():
-            if int(species) > 151:
+            if int(species) not in reachable():
                 continue
             with Image.open(assets / pose / f"{species}.{extension}") as sprite:
                 silhouette = Image.new("L", sprite.size)
