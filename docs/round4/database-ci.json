@@ -1,0 +1,14 @@
+{
+  "workflow": ".github/workflows/database.yml",
+  "commit": "d9d6606c23640dfee65d4379622c09d0cd7c7051",
+  "execution": "Local GitHub Actions workflow execution",
+  "githubHosted": false,
+  "runner": "nektos/act 0.2.98, native host mode",
+  "system": "Ubuntu 24.04.1 LTS on WSL",
+  "python": "CPython 3.13.18",
+  "postgresql": "18.4",
+  "service": "A disposable local PostgreSQL service was provisioned separately for native host mode.",
+  "migrations": [2, 0, 2],
+  "tests": {"passed": 28, "subtestsPassed": 2, "warnings": 1, "seconds": 21.83},
+  "outcome": "success"
+}
