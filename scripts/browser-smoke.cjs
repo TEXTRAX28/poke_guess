@@ -209,7 +209,14 @@ async function tallActors(browser) {
       await page.goto(base+"/#battle/"+run);
       await page.locator("#begin").click();
       await page.locator("#answer").waitFor();
-      await shot(page,"battle-partner-"+names[species]);
+      const screen="battle-partner-"+names[species];
+      await shot(page,screen);
+      const captures=metrics.battleActors.filter(row=>row.screen.startsWith(screen+" "));
+      assert.equal(captures.length,sizes.length);
+      for(const row of captures) {
+        assert.equal(row.actors.find(a=>a.pose==="back").species,Number(species));
+        assert.equal(row.actors.find(a=>a.pose==="front").species,131);
+      }
     } finally {await ctx.close();}
   }
 }

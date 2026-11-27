@@ -180,7 +180,8 @@ async function evolution(args) {
     const ctx=await context(browser,test.branch?"touch":"mouse");
     try {
       const owner=await enroll(ctx,base,test.root);seedXp(owner.id,test.root,test.xp);
-      let page=await ctx.newPage();await recording(page);await page.goto(base);await beginDaily(page,"easy");
+      let page=await ctx.newPage();await recording(page);await watchActors(page);
+      await page.goto(base);await beginDaily(page,"easy");
       let sid;
       for(let i=1;i<=4;i++) {
         await visible(page,"#answer");
@@ -239,10 +240,11 @@ async function evolution(args) {
         await firstPointer(page,page.locator('#main [data-action="unlimited"]'),device);
         await keyPress(page,"[data-diff=easy]");await keyPress(page,"#confirm");await keyPress(page,"#begin");
         await visible(page,"#answer");assert.match(await page.locator(".round-panel").textContent(),/Water Gun/);
+        await page.waitForFunction(id=>window.fieldActors?.back?.species===id,test.to);
       }
       metrics.progression.push({family:test.root,form:test.to,xpBefore:test.xp,xpAfter:profile.activePartner.xpTotal,
         levels:profile.activePartner.level,newMove:test.move||null,branch:!!test.branch,reopened:!!test.reopen,
-        resultAction:true,discovery:true,audioCues:cues});
+        nextBattleBack:test.move?test.to:null,resultAction:true,discovery:true,audioCues:cues});
     } finally {await ctx.close();}
   }
 }
