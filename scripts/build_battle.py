@@ -114,7 +114,7 @@ def build(destination=None):
     )
     parts.extend(client)
     parts.extend((ROOT / "web").glob("*.js"))
-    parts.extend(assets / n for n in locks)
+    parts.extend(assets / n for n in locks if n.startswith("sprites/"))
     parts.extend(home_art)
     entries = {p.relative_to(ROOT).as_posix(): p for p in parts}
     entries["README.md"] = ROOT / "docs/run-release.md"

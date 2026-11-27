@@ -20,6 +20,11 @@ def test_offline_release_contains_runtime_and_no_development_controls(tmp_path):
             "web/assets/sprites/front/208.png",
         } <= names
         assert "package.json" not in names
+        assert {n for n in names if n.startswith("web/assets/fonts/")} == {
+            "web/assets/fonts/unicode.css", "web/assets/fonts/field-text.woff", "web/assets/fonts/field-last.woff",
+            "web/assets/fonts/unifont-pixel.woff", "web/assets/fonts/unifont_upper-pixel.woff",
+            "web/assets/fonts/dotgothic16-OFL.txt", "web/assets/fonts/unifont-OFL.txt",
+        }
         check_distribution(archive)
 
 
