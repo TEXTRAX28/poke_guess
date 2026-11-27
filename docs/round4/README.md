@@ -84,4 +84,3 @@ On the same checkpoint, the Trainer name text touched the input border and the f
 - The courtyard suite checks each reachable form at five sizes, including 2560 × 1080. It measures the occupied artwork, hit region, native scale, scenery landmarks and controls. Its JSON includes the extra screenshots for six representative partners.
 
 Run `npm run build`, then `npm run test:browser -- --evidence`. Set `POKEGUESS_CHROME` to the Chrome executable when needed. The test runner supplies a fresh local database and origin. The evidence contains synthetic trainer names and aggregate outcomes. Recovery codes and account credentials stay in memory during the test.
-
