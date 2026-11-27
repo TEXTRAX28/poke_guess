@@ -1,222 +1,67 @@
-/* Exercise the shipped app with a real renderer, server clock and disposable guest database. */
-const { auditPixels } = require("./pixel-audit.cjs");
-const fieldQA = require("./field-qa.cjs");
+/* Exercise the real browser, server and a private SQLite database; keep credentials out of evidence. */
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { spawn, spawnSync } = require("node:child_process");
-const { once } = require("node:events");
-const { gunzipSync } = require("node:zlib");
-const { chromium } = require(process.env.PLAYWRIGHT_CORE || "playwright-core");
-
-const root = path.resolve(__dirname, "..");
+const {createHash} = require("node:crypto");
+const {spawn,spawnSync} = require("node:child_process");
+const {once} = require("node:events");
+const {chromium} = require("playwright-core");
+const {root, sizes, resize, delay} = require("./browser-field.cjs");
+const {auditPixels} = require("./pixel-audit.cjs");
+const {auditOverlap} = require("./ui-audit.cjs");
+const field = require("./field-qa.cjs");
+const {resultButtons,clipboard} = require("./result-buttons-qa.cjs");
+const journeys = require("./round4-journeys.cjs");
 const evidence = process.argv.includes("--evidence");
-const output = path.join(root, evidence ? "verification/field" : ".qa/field");
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "pokeguess-battle-"));
-const python = process.env.PYTHON || "python";
-const base = "http://127.0.0.1:" + (process.env.POKEGUESS_QA_PORT || "8839");
-const sizes = [
-  [360, 640],
-  [390, 844],
-  [768, 1024],
-  [1440, 900],
-];
-const facts = JSON.parse(
-  gunzipSync(fs.readFileSync(path.join(root, "battle/data/facts.json.gz"))),
-);
-const release = JSON.parse(
-  gunzipSync(fs.readFileSync(path.join(root, "battle/data/release.json.gz"))),
-);
-const metrics = {
-  screens: [],
-  keyboard: [],
-  requests: [],
-  contrast: {},
-  performance: {},
-  checks: [],
-};
-const requests = new Set(),
-  errors = [];
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const visible = (p, selector) =>
-  p.locator(selector).first().waitFor({ state: "visible", timeout: 10000 });
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(),"pokeguess-field-"));
+const publish = evidence && !process.env.POKEGUESS_QA_OUTPUT;
+const out = process.env.POKEGUESS_QA_OUTPUT || (publish ? path.join(scratch,"verified") : path.join(root,".qa/round4/evidence"));
+const screens = path.join(out,"screens");
+const database = path.join(scratch,"browser.sqlite3");
+const testEnv = {...process.env, POKEGUESS_DB:database, DATABASE_URL:"", POKEGUESS_ORIGIN:"", POKEGUESS_ENV:"test"};
+const python = process.env.PYTHON || (process.platform==="win32" && fs.existsSync(path.join(root,"var/devtools/Scripts/python.exe"))
+  ? path.join(root,"var/devtools/Scripts/python.exe") : "python");
+const base = "http://127.0.0.1:" + (process.env.POKEGUESS_QA_PORT || "8891");
+const metrics = {screens:[], overlaps:[], keyboard:[], progression:[], primaryActions:[], checks:[]};
 
-async function tabTo(page, selector) {
-  for (let i = 0; i < 230; i++) {
-    if (
-      await page.evaluate((s) => document.activeElement?.matches(s), selector)
-    )
-      return;
-    await page.keyboard.press("Tab");
+async function shot(page, name, options={}) {
+  const original = page.viewportSize();
+  const visualWidths = options.sizes || sizes;
+  if (await page.locator(".typed").isVisible()) {
+    await page.waitForFunction(()=>document.querySelector("#typed")?.textContent===document.querySelector(".typed")?.getAttribute("aria-label"));
   }
-  throw Error("Keyboard could not reach " + selector + " at " + page.url());
-}
-async function use(page, selector) {
-  await visible(page, selector);
-  await tabTo(page, selector);
-  await page.keyboard.press("Enter");
-}
-async function dimensions(page, w, h) {
-  await page.setViewportSize({ width: w, height: h });
-  await page.evaluate(
-    () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
-  );
-}
-async function shots(page, screen, wide = false) {
-  const initial = page.viewportSize();
-  if (screen === "menu")
-    await page
-      .locator("dialog[open]")
-      .evaluate((el) =>
-        Promise.all(el.getAnimations().map((animation) => animation.finished)),
-      );
-  if (screen === "ko" || screen === "loss") {
-    await wait(1300);
-    const poses = await page.evaluate(async () => {
-      const draws = new Set(),
-        original = CanvasRenderingContext2D.prototype.drawImage;
-      CanvasRenderingContext2D.prototype.drawImage = function (...args) {
-        if (
-          this.canvas.id === "landscape" &&
-          args[0] instanceof HTMLImageElement
-        )
-          draws.add(args[0].src.split("/").at(-2));
-        return original.apply(this, args);
-      };
-      try {
-        await new Promise((resolve) => setTimeout(resolve, 420));
-      } finally {
-        CanvasRenderingContext2D.prototype.drawImage = original;
-      }
-      return [...draws];
+  for (const [w,h] of visualWidths) {
+    if (options.frozen) {
+      await page.setViewportSize({width:w,height:h});
+      await page.clock.runFor(32);
+      await page.evaluate(() => document.fonts.ready);
+    } else await resize(page,w,h);
+    if (name==="first-partner") await field.checkPickerFrame(page);
+    if (options.skipScroll!==true) await page.evaluate(() => {
+      for (const pane of document.querySelectorAll(".scroll-pane,.round-panel,dialog[open]")) pane.scrollTop=0;
     });
-    assert.deepEqual(
-      poses,
-      ["back"],
-      "Only the partner should remain after a faint or escape",
-    );
-  }
-  for (const [w, h] of wide ? [...sizes, [2560, 1080], [2560, 1440]] : sizes) {
-    await dimensions(page, w, h);
-    await page.evaluate(() => document.fonts.ready);
-    await auditPixels(page, screen + " " + w);
-    if (screen === "partner") await fieldQA.grid(page);
-    await fieldQA.geometry(page, screen, w, h);
-    const raster = await page.locator("#landscape").evaluate((c) => ({
-      scale: parseFloat(c.style.width) / c.width,
-      height: c.height,
-    }));
-    assert(
-      Number.isInteger(raster.scale) &&
-        raster.scale >= 2 &&
-        raster.height >= 160 &&
-        raster.height <= 270,
-      `Unexpected scene raster at ${w}x${h} on ${screen}: ${JSON.stringify(raster)}`,
-    );
-    if (screen === "partner") {
-      await page
-        .locator(".roster-entry img")
-        .first()
-        .evaluate((img) => img.decode());
-      await page
-        .locator(".partner-preview img")
-        .evaluate((img) => img.decode());
+    if (["wrong-try","last-try"].includes(name)) await page.locator("#try-status").evaluate(el=>el.scrollIntoView({block:"nearest"}));
+    const note = name+" "+w+"x"+h;
+    await auditPixels(page,note);
+    await auditOverlap(page,note);
+    if (name==="first-partner" || name==="partner") await field.grid(page);
+    if (["home","battle","pokedex-entries"].includes(name)) await field.geometry(page,name,w,h);
+    if (["encounter","battle","wrong-try","last-try","miss","accepted","low-hp","escape-warning","timeout"].includes(name) || name.startsWith("battle-partner-")) {
+      (metrics.battleActors ||= []).push({screen:note,actors:await field.actors(page,note)});
     }
-    assert(
-      await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth === innerWidth &&
-          document.documentElement.scrollHeight === innerHeight,
-      ),
-      "Viewport overflow on " + screen + " " + w,
-    );
-    if (screen === "home") {
-      const layout = await page.evaluate(() => {
-        const box = (s) =>
-          document.querySelector(s).getBoundingClientRect().toJSON();
-        const selectors = [
-          "#menu",
-          "#sound",
-          "#settings",
-          ".wordmark",
-          ".subtitle",
-          ".home-stats",
-          "#how",
-          "#launch",
-          ".home-row",
-          "footer",
-        ];
-        return Object.fromEntries(selectors.map((s) => [s, box(s)]));
-      });
-      for (const [selector, b] of Object.entries(layout))
-        assert(
-          b.x >= -1 && b.y >= -1 && b.right <= w + 1 && b.bottom <= h + 1,
-          `Home cropping ${selector} at ${w}: ${JSON.stringify(b)}`,
-        );
-      for (const [above, below] of [
-        [".wordmark", ".subtitle"],
-        [".subtitle", ".home-stats"],
-        ["#how", "#launch"],
-        ["#launch", ".home-row"],
-        [".home-row", "footer"],
-      ])
-        assert(
-          layout[above].bottom <= layout[below].top + 1,
-          above + " overlaps " + below + " at " + w,
-        );
+    if (["xp-tally","result","loss-result"].includes(name)) {
+      (metrics.xpVisibility ||= []).push({screen:note,...await field.checkXp(page,name==="xp-tally")});
     }
-    if (screen === "menu")
-      assert(
-        await page.locator("dialog[open]").evaluate((el) => {
-          const b = el.getBoundingClientRect();
-          return b.x >= 0 && b.right <= innerWidth && b.bottom <= innerHeight;
-        }),
-        "Open drawer is clipped at " + w,
-      );
-    if (screen === "battle")
-      assert(
-        await page
-          .locator("#answer")
-          .evaluate(
-            (el) => el.getBoundingClientRect().bottom <= visualViewport.height,
-          ),
-        "Keyboard input outside viewport",
-      );
-    const name = screen + "-" + w + "x" + h + ".png";
-    await page.screenshot({
-      path: path.join(output, name),
-      animations: "allow",
-    });
-    metrics.screens.push(name);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth===innerWidth &&
+      document.documentElement.scrollHeight===innerHeight),note+" page overflow");
+    metrics.overlaps.push(note);
+    const filename=name+"-"+w+"x"+h+".png";
+    await page.screenshot({path:path.join(screens,filename),animations:"allow"});
+    if (!metrics.screens.includes(filename)) metrics.screens.push(filename);
   }
-  if (screen === "home") {
-    await dimensions(page, 802, 810);
-    await page.evaluate(() => document.fonts.ready);
-    await auditPixels(page, "Footer caption at preview width");
-    const filename = "footer-802x810.png";
-    await page
-      .locator("footer")
-      .screenshot({ path: path.join(output, filename) });
-    metrics.screens.push(filename);
-  }
-  await dimensions(page, initial.width, initial.height);
-}
-function observe(page) {
-  page.on("request", (req) => {
-    requests.add(req.url());
-    assert(
-      !((req.postData() || "") + req.url()).includes("Lois"),
-      "Private trainer name sent to server",
-    );
-  });
-  page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => {
-    if (m.type() === "error") errors.push(m.text());
-  });
+  if (options.frozen) { await page.setViewportSize(original); await page.clock.runFor(16); }
+  else await resize(page,original.width,original.height);
 }
 async function perf(context, page) {
   const cdp = await context.newCDPSession(page);
@@ -332,414 +177,124 @@ async function contrast(page) {
   for (const n of Object.values(pairs)) assert(n >= 4.5);
   metrics.contrast = pairs;
 }
-async function keyboardRun(page, tier, details) {
-  if (details) {
-    await use(page, "#launch");
-    await visible(page, "#wipe");
-    await page.keyboard.press("Shift");
-  } else {
-    await use(page, "#menu");
-    await use(page, 'dialog [data-action="daily"]');
-  }
-  await visible(page, ".difficulty-card");
-  await page.locator("#wipe").waitFor({ state: "hidden" });
-  if (details) await shots(page, "difficulty");
-  await use(page, '[data-diff="' + tier + '"]');
-  await visible(page, "#confirm");
-  if (details) {
-    await shots(page, "partner");
-    await tabTo(page, "#partner-search");
-    await page.keyboard.type("Onix");
-    await use(page, ".roster-entry");
-    await dimensions(page, 360, 640);
-    assert(
-      await page.evaluate(() => {
-        const box = (s) => document.querySelector(s).getBoundingClientRect();
-        const p = box("#pick img"),
-          sheet = box(".partner-sheet"),
-          grid = box("#roster");
-        return (
-          p.x >= sheet.x &&
-          p.right <= sheet.right &&
-          p.bottom <= grid.top + 1 &&
-          grid.height > 44
-        );
-      }),
-      "Large partner portrait must fit above its scrollable roster",
-    );
-    await dimensions(page, 390, 844);
-    await tabTo(page, "#partner-search");
-    await page.keyboard.press("Control+a");
-    await page.keyboard.type("charmander");
-    assert.equal(await page.locator(".roster-entry").count(), 1);
-    await use(page, ".roster-entry");
-    assert.match(await page.locator("#pick").innerText(), /Fire/);
-  }
-  await use(page, "#confirm");
-  await visible(page, "#begin");
-  if (details) await shots(page, "intro");
-  await use(page, "#begin");
-  let total,
-    hits = 0;
-  for (let i = 1; i <= 7; i++) {
-    await visible(page, "#answer");
-    assert.equal(
-      await page.evaluate(() => document.activeElement.id),
-      "answer",
-    );
-    const prompt = await page.locator(".typed").getAttribute("aria-label");
-    const q = Object.values(release.questions).find(
-      (q) => q.text === prompt && q.difficulty === tier,
-    );
-    assert(q, "Unidentified question " + prompt);
-    const hit = tier !== "hard" || [1, 3, 5].includes(i);
-    assert(parseInt(await page.locator("#seconds").innerText()) <= 25);
-    if (details && i === 1) {
-      await page.keyboard.press("Shift");
-      await shots(page, "battle");
-      await dimensions(page, 390, 390);
-      assert(
-        await page
-          .locator("#submit")
-          .evaluate(
-            (e) => e.getBoundingClientRect().bottom <= visualViewport.height,
-          ),
-      );
-      await dimensions(page, 390, 844);
-    }
-    if (details && i <= 3) {
-      await tabTo(page, "[role=radio][aria-checked=true]");
-      await page.keyboard.press("ArrowRight");
-      await tabTo(page, "#answer");
-      await page.keyboard.insertText("kept");
-      await page.keyboard.press("Alt+Digit" + i);
-      assert.equal(await page.locator("#answer").inputValue(), "kept");
-      assert.equal(
-        await page
-          .locator("[role=radio][aria-checked=true]")
-          .getAttribute("data-move"),
-        ["tackle", "scratch", "slash"][i - 1],
-      );
-      await page.keyboard.press("Control+a");
-      await page.keyboard.press("Backspace");
-    }
-    if (hit) {
-      const valid = q.answers
-        .slice()
-        .sort(
-          (a, b) =>
-            facts[a].fame - facts[b].fame ||
-            facts[a].name.length - facts[b].name.length,
-        );
-      const k = valid.find(
-        (k) =>
-          /^[A-Za-z][A-Za-z -]+$/.test(facts[k].name) &&
-          valid.filter((x) => facts[x].name === facts[k].name).length === 1,
-      );
-      const name = facts[k || valid[0]].name;
-      await page.keyboard.insertText(name);
-      hits++;
-    } else if (i % 2 === 0) {
-      await page.keyboard.type("unlisted answer");
-    }
-    await page.keyboard.press("Enter");
-    await visible(page, "#next");
-    const sid = new URL(page.url()).hash.split("/").at(-1);
-    const s = await (
-      await page.request.get(base + "/api/battle/runs/" + sid)
-    ).json();
-    assert.equal(s.hits, hits);
-    assert.equal(s.hp, Math.max(0, 4 - hits));
-    total = s.total;
-    if (details && i === 1) await shots(page, "hit");
-    if (details && i === 4) {
-      await visible(page, ".round-panel:not(.playing-move) .feedback-caption");
-      assert.match(
-        await page.locator(".feedback-caption").innerText(),
-        /fainted/,
-      );
-      await shots(page, "ko");
-    }
-    if (details && i === 5) {
-      await visible(page, ".round-panel:not(.playing-move) #attack-stage");
-      assert.match(
-        await page.locator("#attack-stage").innerText(),
-        /Bonus answer scored/,
-      );
-    }
-    if (tier === "hard" && i === 7) {
-      assert(s.escaping);
-      await shots(page, "loss");
-    }
-    await use(page, "#next");
-  }
-  await visible(page, "#share");
-  if (details) await shots(page, "result");
-  if (tier === "hard") await shots(page, "escaped-result");
-  await use(page, "#share");
-  const caption = await page.evaluate(() => navigator.clipboard.readText());
-  assert(caption.startsWith("PokeGuess Daily #"));
-  assert(caption.includes(total + " pts"));
-  assert(!caption.includes("Lois"), "Trainer name leaked in share");
-  assert.equal(Array.from(caption.split("\n")[1]).length, 7);
-  metrics.keyboard.push({
-    tier,
-    hits,
-    score: total,
-    result: hits >= 4 ? "victory" : "escape",
-  });
-  await use(page, '#main [data-action="pokedex"]');
-  await visible(page, "#dex-search");
-  await auditPixels(page, "Pokédex after a battle");
-  await use(page, "#home-key");
-  await visible(page, "#launch");
-  assert.equal(
-    await page.locator("#launch span").innerText(),
-    "SEE TODAY'S RESULT",
-  );
+
+function seedXp(player, partner, xp) {
+  const made = spawnSync(python, ["-m","devtools.progress","set-xp","--player",player,"--root",String(partner),"--xp",String(xp)],
+    {cwd:root, env:{...testEnv,POKEGUESS_ENV:"development"},encoding:"utf8",windowsHide:true});
+  assert.equal(made.status,0,made.stderr);
 }
-async function additional(page, browser) {
-  await use(page, "#how");
-  await auditPixels(page, "Expanded home help");
-  assert(await page.locator("#inline-help").isVisible());
-  await page.keyboard.press("Escape");
-  await use(page, "#settings");
-  await tabTo(page, "#reduce");
-  await page.keyboard.press("Space");
-  await page.keyboard.press("Escape");
-  assert(
-    await page.evaluate(
-      () => !document.documentElement.classList.contains("motion"),
-    ),
-  );
-  const stableScene = () =>
-    page.evaluate(async () => {
-      const c = document.querySelector("#landscape"),
-        first = c.toDataURL();
-      await new Promise((resolve) => setTimeout(resolve, 450));
-      return c.toDataURL() === first;
-    });
-  assert(await stableScene(), "Manual motion override must freeze the field");
-  assert.equal(
-    await page.evaluate(() => document.activeElement.id),
-    "settings",
-  );
-  await page.reload();
-  await visible(page, "#launch");
-  assert(
-    await page.evaluate(
-      () => !document.documentElement.classList.contains("motion"),
-    ),
-  );
-  await use(page, "#settings");
-  await tabTo(page, "#reduce");
-  await page.keyboard.press("Space");
-  await page.keyboard.press("Escape");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  // Observe this with a wall clock: the condition itself turns animation frames off.
-  try {
-    await page.waitForFunction(
-      () =>
-        matchMedia("(prefers-reduced-motion: reduce)").matches &&
-        !document.documentElement.classList.contains("motion"),
-      undefined,
-      { polling: 100, timeout: 5000 },
-    );
-  } catch (error) {
-    const state = await page.evaluate(() => ({
-      media: matchMedia("(prefers-reduced-motion: reduce)").matches,
-      classes: document.documentElement.className,
-      visibility: document.visibilityState,
-    }));
-    throw new Error("Reduced-motion emulation: " + JSON.stringify(state), {
-      cause: error,
-    });
+function readProfiles(all) {
+  const ids=all?[]:[10,25,95,130,149,208].map(String);
+  const result=spawnSync(python,["-m","scripts.browser_fixtures",database,...ids],
+    {cwd:root,env:testEnv,encoding:"utf8",windowsHide:true});
+  assert.equal(result.status,0,result.stderr);
+  return JSON.parse(result.stdout);
+}
+function resultFixtures(count) {
+  const result=spawnSync(python,["-m","scripts.browser_fixtures",database,"--results",String(count)],
+    {cwd:root,env:testEnv,encoding:"utf8",windowsHide:true});
+  assert.equal(result.status,0,result.stderr);
+  return JSON.parse(result.stdout);
+}
+async function tallActors(browser) {
+  const fixtures=spawnSync(python,["-m","scripts.browser_fixtures",database,"4","130","149","208","--actors"],
+    {cwd:root,env:testEnv,encoding:"utf8",windowsHide:true});
+  assert.equal(fixtures.status,0,fixtures.stderr);
+  const names={4:"charmander",130:"gyarados",149:"dragonite",208:"steelix"};
+  for(const [species,{cookie,run}] of Object.entries(JSON.parse(fixtures.stdout))) {
+    const ctx=await browser.newContext({viewport:{width:360,height:640}});
+    try {
+      await ctx.addCookies([{name:"pokeguess_session",value:cookie,url:base}]);
+      const page=await ctx.newPage(); await field.watchActors(page);
+      await page.goto(base+"/#battle/"+run);
+      await page.locator("#begin").click();
+      await page.locator("#answer").waitFor();
+      await shot(page,"battle-partner-"+names[species]);
+    } finally {await ctx.close();}
   }
-  assert(await stableScene(), "System reduced motion must freeze the field");
-  await use(page, "#settings");
-  assert(await page.locator("#reduce").isDisabled());
-  await page.keyboard.press("Escape");
-  await use(page, '#main [data-action="unlimited"]');
-  await use(page, '[data-diff="easy"]');
-  await use(page, "#confirm");
-  await use(page, "#begin");
-  await visible(page, "#answer");
-  assert.equal(
-    await page.locator("#typed").innerText(),
-    await page.locator(".typed").getAttribute("aria-label"),
-  );
-  const sid = page.url().split("/").at(-1);
-  await page.keyboard.insertText("saved draft");
-  await page.reload();
-  await visible(page, "#answer");
-  assert.equal(await page.locator("#answer").inputValue(), "saved draft");
-  await page.locator("#next").waitFor({ timeout: 30000 });
-  assert.match(await page.locator("#attack-stage").innerText(), /Time ran out/);
-  const s = await (
-    await page.request.get(base + "/api/battle/runs/" + sid)
-  ).json();
-  assert.equal(s.history[0].status, "timeout");
-  const locked = await browser.newContext();
-  await locked.addInitScript(() =>
-    Object.defineProperty(window, "localStorage", {
-      get() {
-        throw new Error("Storage disabled");
-      },
-    }),
-  );
-  const other = await locked.newPage();
-  observe(other);
-  await other.goto(base);
-  await visible(other, "#name-skip");
-  await use(other, "#name-skip");
-  await visible(other, "#launch");
-  await use(other, "#sound");
-  assert.equal(
-    await other.locator("#sound").getAttribute("aria-pressed"),
-    "true",
-  );
-  await locked.close();
-  metrics.checks.push(
-    "Both reduced-motion preferences, inline help, dialog focus return, storage blocked, persisted partner, restored draft, real 25-second timeout, all three independent dailies, Unlimited and Pokédex lookup.",
-  );
+}
+function saveReport() {
+  fs.mkdirSync(out,{recursive:true});
+  fs.writeFileSync(path.join(out,"checks.json"),JSON.stringify(metrics,null,2)+"\n");
 }
 async function main() {
-  fs.mkdirSync(output, { recursive: true });
-  const zip = path.join(root, "dist/pokeguess.zip");
-  assert(
-    fs.existsSync(zip),
-    "Run the production build before browser verification.",
-  );
-  const compiled = process.argv.includes("--workspace")
-    ? root
-    : path.join(scratch, "release");
-  if (compiled !== root) {
-    const extracted = spawnSync(
-      python,
-      ["-m", "zipfile", "-e", zip, compiled],
-      {
-        windowsHide: true,
-        encoding: "utf8",
-      },
-    );
-    assert.equal(extracted.status, 0, extracted.stderr);
+  fs.mkdirSync(screens,{recursive:true});
+  let source=root;
+  if (!process.argv.includes("--workspace")) {
+    const zip=path.join(root,"dist/pokeguess.zip");
+    assert(fs.existsSync(zip),"Build the release first or choose --workspace.");
+    metrics.release={artifact:"pokeguess.zip",bytes:fs.statSync(zip).size,
+      sha256:createHash("sha256").update(fs.readFileSync(zip)).digest("hex")};
+    source=path.join(scratch,"release");
+    const unpack=spawnSync(python,["-m","zipfile","-e",zip,source],{encoding:"utf8",windowsHide:true});
+    assert.equal(unpack.status,0,unpack.stderr);
   }
-  const server = spawn(python, ["run.py", "--port", new URL(base).port], {
-    cwd: compiled,
-    env: { ...process.env, POKEGUESS_DB: path.join(scratch, "guest.db") },
-    windowsHide: true,
-    stdio: ["ignore", "ignore", "pipe"],
-  });
-  let serverLog = "",
-    browser;
-  server.stderr.on("data", (c) => (serverLog += c));
+  const service=spawn(python,["run.py","--port",new URL(base).port],{cwd:source,windowsHide:true,
+    env:testEnv,
+    stdio:["ignore","ignore","pipe"]});
+  let log="", browser;
+  service.stderr.on("data",chunk=>{log=(log+chunk).slice(-3500);});
   try {
-    let ready = false;
-    for (let i = 0; i < 60 && !ready; i++) {
-      if (server.exitCode !== null) throw Error(serverLog);
-      try {
-        ready = (await fetch(base + "/api/battle/home")).ok;
-      } catch {}
-      if (!ready) await wait(200);
+    let ready=false;
+    for(let attempt=0;attempt<70&&!ready;attempt++) {
+      if(service.exitCode!==null) throw Error(log);
+      try {ready=(await fetch(base+"/api/v1/me")).ok;} catch {}
+      if(!ready) await delay(150);
     }
-    assert(ready, serverLog);
-    browser = await chromium.launch({
-      headless: true,
-      executablePath:
-        process.env.POKEGUESS_CHROME ||
-        process.env.ATLAS_CHROME ||
-        (process.platform === "win32"
-          ? "C:/Program Files/Google/Chrome/Application/chrome.exe"
-          : undefined),
+    assert(ready,"The disposable game did not start");
+    browser=await chromium.launch({headless:true,executablePath:process.env.POKEGUESS_CHROME ||
+      (process.platform==="win32"?"C:/Program Files/Google/Chrome/Application/chrome.exe":undefined)});
+    const section=process.env.POKEGUESS_E2E_SECTION || (process.argv.includes("--courtyard-evidence")?"courtyard":
+      process.argv.includes("--moves-evidence")?"moves":"all");
+    const run=async (name,task) => {
+      if(section!=="all" && section!==name)return;
+      console.log("Checking "+name);
+      await task(); saveReport();
+    };
+    const args={browser,base,shot,metrics,seedXp};
+    await run("layout",()=>journeys.layout(args));
+    await run("battle-actors",()=>tallActors(browser));
+    await run("controls",()=>journeys.controls(args));
+    await run("keyboard",()=>journeys.keyboard(args));
+    await run("evolution",()=>journeys.evolution(args));
+    let results;
+    await run("result-buttons",()=>resultButtons(browser,base,metrics,results=resultFixtures(36)));
+    await run("clipboard",()=>clipboard(browser,base,metrics,results||resultFixtures(4)));
+    await run("navigation",()=>field.guardChecks(browser,base,auditPixels,shot));
+    await run("courtyard",async()=>{
+      const profiles=readProfiles(section==="all" || process.argv.includes("--all-partners"));
+      await require("./courtyard-qa.cjs").courtyard(browser,base,path.join(out,"courtyard"),profiles);
+      metrics.courtyard={forms:Object.keys(profiles).length,sizes:5};
     });
-    if (process.env.POKEGUESS_E2E_SECTION === "navigation") {
-      await fieldQA.guardChecks(browser, base, auditPixels);
-      console.log("Navigation, miss, and legacy routes passed");
-      return;
-    }
-    if (process.argv.includes("--courtyard-evidence")) {
-      await require("./courtyard-qa.cjs").courtyard(browser, base, path.join(root, "docs", "courtyard"));
-      return;
-    }
-    if (process.env.POKEGUESS_E2E_SECTION === "moves") {
-      await fieldQA.motionShots(
-        browser,
-        base,
-        sizes,
-        output,
-        metrics,
-        release,
-        facts,
-      );
-      console.log("Captured", metrics.screens.length, "move frames");
-      return;
-    }
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      permissions: ["clipboard-read", "clipboard-write"],
+    await run("moves",async()=>{
+      await field.motionShots(browser,base,sizes,screens,metrics);
     });
-    await fieldQA.seed(context);
-    const page = await context.newPage();
-    observe(page);
-    await page.goto(base);
-    await fieldQA.welcome(page, shots);
-    await visible(page, "#launch");
-    await shots(page, "home", true);
-    await contrast(page);
-    await perf(context, page);
-    await fieldQA.homeChecks(page, shots);
-    await use(page, "#menu");
-    await shots(page, "menu");
-    await page.keyboard.press("Escape");
-    assert.equal(await page.evaluate(() => document.activeElement.id), "menu");
-    for (const tier of ["easy", "medium", "hard"]) {
-      await keyboardRun(page, tier, tier === "easy");
-      console.log("Keyboard run passed:", tier);
+    await run("display",async()=>{
+      const ctx=await browser.newContext({viewport:{width:390,height:844}});
+      try {await require("./browser-field.cjs").enroll(ctx,base);const page=await ctx.newPage();await page.goto(base);
+        await page.locator("#companion").waitFor();await contrast(page);await perf(ctx,page);
+      } finally {await ctx.close();}
+    });
+    if (publish) {
+      const destination=path.join(root,"docs/round4");
+      fs.mkdirSync(destination,{recursive:true});
+      for (const folder of ["screens","courtyard"]) {
+        const from=path.join(out,folder);
+        if (fs.existsSync(from)) fs.cpSync(from,path.join(destination,folder),{recursive:true});
+      }
+      // Update the certification for a complete release only after every check and image succeeded.
+      if (section==="all") fs.copyFileSync(path.join(out,"checks.json"),path.join(destination,"checks.json"));
     }
-    await additional(page, browser);
-    await fieldQA.guardChecks(browser, base, auditPixels);
-    await fieldQA.motionShots(
-      browser,
-      base,
-      sizes,
-      output,
-      metrics,
-      release,
-      facts,
-    );
-    metrics.checks.push(
-      "All 151 partner cells fit their front image at every requested viewport.",
-      "Name validation and private local storage, species-only discovery and migration, lookup, filters, all home reactions and the accessible partner modal.",
-      "Browser Back and Home confirmation, real elapsed Daily expiry, Unlimited abandonment, actual canvas sidestep and counterattack, reduced motion, previous collection and legacy battle routes.",
-      "Four distinct move contact frames captured at all four viewports using the real server and the browser clock.",
-    );
-    metrics.requests = [
-      ...new Set([...requests].map((u) => new URL(u).origin)),
-    ];
-    assert.deepEqual(metrics.requests, [base]);
-    assert.deepEqual(errors, []);
-    fs.writeFileSync(
-      path.join(output, "checks.json"),
-      JSON.stringify(metrics, null, 2) + "\n",
-    );
-    console.log(
-      JSON.stringify({
-        screens: metrics.screens.length,
-        keyboard: metrics.keyboard,
-        performance: metrics.performance,
-        origins: metrics.requests,
-        errors,
-      }),
-    );
+    console.log("Passed "+section+"; "+metrics.screens.length+" screens.");
   } finally {
-    if (browser) await browser.close();
-    const exited = server.exitCode === null ? once(server, "exit") : null;
-    server.kill();
-    if (exited) await exited;
-    fs.rmSync(scratch, { recursive: true, force: true });
+    saveReport();
+    if(browser)await browser.close();
+    const exit=service.exitCode===null?once(service,"exit"):Promise.resolve();
+    service.kill(); await exit;
+    const target=fs.realpathSync(scratch), parent=fs.realpathSync(os.tmpdir());
+    assert.equal(path.dirname(target),parent);
+    assert(path.basename(target).startsWith("pokeguess-field-"));
+    fs.rmSync(target,{recursive:true,force:true,maxRetries:3,retryDelay:150});
   }
 }
-main().catch((e) => {
-  console.error(e);
-  process.exitCode = 1;
-});
+main().catch(error=>{ console.error(error); process.exitCode=1; });
