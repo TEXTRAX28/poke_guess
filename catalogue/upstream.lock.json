@@ -1,0 +1,207 @@
+{
+  "revision": "cd5f6c6232f23430aa6089896d96230f5f7ecef4",
+  "files": {
+    "languages": {
+      "sha256": "fbb60019a6a461783d5671a995d5f590db61792a273e90faa0ed630d102a19b8",
+      "columns": [
+        "id",
+        "iso639",
+        "iso3166",
+        "identifier",
+        "official",
+        "order"
+      ]
+    },
+    "pokemon_species": {
+      "sha256": "e66e2eeb25fd3836b0ebab6bf87bbf01960aa3c0555e2bac495fa8393c5e0c45",
+      "columns": [
+        "id",
+        "identifier",
+        "generation_id",
+        "evolves_from_species_id",
+        "evolution_chain_id",
+        "color_id",
+        "shape_id",
+        "habitat_id",
+        "gender_rate",
+        "capture_rate",
+        "base_happiness",
+        "is_baby",
+        "hatch_counter",
+        "has_gender_differences",
+        "growth_rate_id",
+        "forms_switchable",
+        "is_legendary",
+        "is_mythical",
+        "order",
+        "conquest_order"
+      ]
+    },
+    "pokemon_species_names": {
+      "sha256": "5a86cc021d01109949999e7fa1459414221ba8918469151251e33ffa19eeb88c",
+      "columns": [
+        "pokemon_species_id",
+        "local_language_id",
+        "name",
+        "genus"
+      ]
+    },
+    "pokemon": {
+      "sha256": "eb8a7f59134bf3763a0f3072a7794cb097413e6f6027c380a92dd8d63082ab80",
+      "columns": [
+        "id",
+        "identifier",
+        "species_id",
+        "height",
+        "weight",
+        "base_experience",
+        "order",
+        "is_default"
+      ]
+    },
+    "pokemon_types": {
+      "sha256": "f1fc4bfd657a034ea3bf6972423b10276424aa068577b304a78a08996425ba05",
+      "columns": [
+        "pokemon_id",
+        "type_id",
+        "slot"
+      ]
+    },
+    "pokemon_forms": {
+      "sha256": "99bf8f7ad4dc1f2e291357a090cef6a575623ec3cbf9030d0e33656e6e608ae2",
+      "columns": [
+        "id",
+        "identifier",
+        "form_identifier",
+        "pokemon_id",
+        "introduced_in_version_group_id",
+        "is_default",
+        "is_battle_only",
+        "is_mega",
+        "form_order",
+        "order"
+      ]
+    },
+    "pokemon_form_names": {
+      "sha256": "5457a891b86d476c94f625418878e3b09fe847dbf26ee1e13f199ac815e3789f",
+      "columns": [
+        "pokemon_form_id",
+        "local_language_id",
+        "form_name",
+        "pokemon_name"
+      ]
+    },
+    "items": {
+      "sha256": "f08cd6dc30b447cb91cbe9232c79052e8521f32f6105bb1489b5bfabf4ca3241",
+      "columns": [
+        "id",
+        "identifier",
+        "category_id",
+        "cost",
+        "fling_power",
+        "fling_effect_id"
+      ]
+    },
+    "item_names": {
+      "sha256": "26a46cb2e0a9e47e7a17115b9cce8b30d23f24d616f9c2aa44cbe7d8e0dea5c2",
+      "columns": [
+        "item_id",
+        "local_language_id",
+        "name"
+      ]
+    },
+    "berries": {
+      "sha256": "921167a249604e8fb3e70a01300205e497499614f3d2b0e0638e15b75572db2c",
+      "columns": [
+        "id",
+        "item_id",
+        "firmness_id",
+        "natural_gift_power",
+        "natural_gift_type_id",
+        "size",
+        "max_harvest",
+        "growth_time",
+        "soil_dryness",
+        "smoothness"
+      ]
+    },
+    "locations": {
+      "sha256": "2af5d6a1151d5ae402f9da1d5513bc1c7437795e69b140787c7aab3f6ed7eaa3",
+      "columns": [
+        "id",
+        "region_id",
+        "identifier"
+      ]
+    },
+    "location_names": {
+      "sha256": "4f901da13ab1fcd4cfeee99dd653652c2bd10afe21739f47a99ee906a99a004e",
+      "columns": [
+        "location_id",
+        "local_language_id",
+        "name",
+        "subtitle"
+      ]
+    },
+    "type_names": {
+      "sha256": "bb92d0439a08b7dae00909a8db6d1af27422959f13f6c5e9ae065b99730cf863",
+      "columns": [
+        "type_id",
+        "local_language_id",
+        "name"
+      ]
+    },
+    "type_efficacy": {
+      "sha256": "cdd7de4066680414d0a2433af805f139f425d6350cbf998ecab559a0fe8ff587",
+      "columns": [
+        "damage_type_id",
+        "target_type_id",
+        "damage_factor"
+      ]
+    },
+    "moves": {
+      "sha256": "bda125c910e66d1117e7c9547f981aa137d9fb70fe1cba417d8c85590618d7eb",
+      "columns": [
+        "id",
+        "identifier",
+        "generation_id",
+        "type_id",
+        "power",
+        "pp",
+        "accuracy",
+        "priority",
+        "target_id",
+        "damage_class_id",
+        "effect_id",
+        "effect_chance",
+        "contest_type_id",
+        "contest_effect_id",
+        "super_contest_effect_id"
+      ]
+    },
+    "move_names": {
+      "sha256": "4c7956f12f3fdbaa6897ac61f8235d2d9ecb78d8428247692b4d56eb486e6ad4",
+      "columns": [
+        "move_id",
+        "local_language_id",
+        "name"
+      ]
+    },
+    "pokemon_abilities": {
+      "sha256": "4a79ee53d386a8ad3a89657483ddfd31594e05a5d52400fe131e5e4dfd7ec04a",
+      "columns": [
+        "pokemon_id",
+        "ability_id",
+        "is_hidden",
+        "slot"
+      ]
+    },
+    "ability_names": {
+      "sha256": "ce749a480b4320847fcf5656adf7af3b49830ef13da84fd43de1df5adf19e6c5",
+      "columns": [
+        "ability_id",
+        "local_language_id",
+        "name"
+      ]
+    }
+  }
+}

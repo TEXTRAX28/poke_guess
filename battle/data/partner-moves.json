@@ -1,0 +1,537 @@
+{
+  "library": {
+    "scratch": {
+      "id": 10,
+      "key": "scratch",
+      "name": "Scratch",
+      "type": "Normal",
+      "damage_class": "physical",
+      "generation": 1
+    },
+    "vine-whip": {
+      "id": 22,
+      "key": "vine-whip",
+      "name": "Vine Whip",
+      "type": "Grass",
+      "damage_class": "physical",
+      "generation": 1
+    },
+    "tackle": {
+      "id": 33,
+      "key": "tackle",
+      "name": "Tackle",
+      "type": "Normal",
+      "damage_class": "physical",
+      "generation": 1
+    },
+    "ember": {
+      "id": 52,
+      "key": "ember",
+      "name": "Ember",
+      "type": "Fire",
+      "damage_class": "special",
+      "generation": 1
+    },
+    "water-gun": {
+      "id": 55,
+      "key": "water-gun",
+      "name": "Water Gun",
+      "type": "Water",
+      "damage_class": "special",
+      "generation": 1
+    },
+    "thunder-shock": {
+      "id": 84,
+      "key": "thunder-shock",
+      "name": "Thunder Shock",
+      "type": "Electric",
+      "damage_class": "special",
+      "generation": 1
+    },
+    "quick-attack": {
+      "id": 98,
+      "key": "quick-attack",
+      "name": "Quick Attack",
+      "type": "Normal",
+      "damage_class": "physical",
+      "generation": 1
+    },
+    "slash": {
+      "id": 163,
+      "key": "slash",
+      "name": "Slash",
+      "type": "Normal",
+      "damage_class": "physical",
+      "generation": 1
+    }
+  },
+  "partners": {
+    "1": [
+      "tackle",
+      "vine-whip"
+    ],
+    "2": [
+      "tackle",
+      "vine-whip"
+    ],
+    "3": [
+      "tackle",
+      "vine-whip"
+    ],
+    "4": [
+      "tackle",
+      "scratch",
+      "slash"
+    ],
+    "5": [
+      "tackle",
+      "scratch",
+      "slash"
+    ],
+    "6": [
+      "tackle",
+      "scratch",
+      "slash"
+    ],
+    "7": [
+      "tackle",
+      "water-gun"
+    ],
+    "8": [
+      "tackle",
+      "water-gun"
+    ],
+    "9": [
+      "tackle",
+      "water-gun"
+    ],
+    "10": [
+      "tackle"
+    ],
+    "11": [],
+    "12": [
+      "tackle"
+    ],
+    "13": [],
+    "14": [],
+    "15": [],
+    "16": [
+      "tackle",
+      "quick-attack"
+    ],
+    "17": [
+      "tackle",
+      "quick-attack"
+    ],
+    "18": [
+      "tackle",
+      "quick-attack"
+    ],
+    "19": [
+      "tackle",
+      "quick-attack"
+    ],
+    "20": [
+      "tackle",
+      "quick-attack"
+    ],
+    "21": [
+      "quick-attack"
+    ],
+    "22": [
+      "quick-attack"
+    ],
+    "23": [
+      "tackle"
+    ],
+    "24": [
+      "tackle"
+    ],
+    "25": [
+      "quick-attack",
+      "thunder-shock"
+    ],
+    "26": [
+      "quick-attack",
+      "thunder-shock"
+    ],
+    "27": [
+      "scratch",
+      "slash"
+    ],
+    "28": [
+      "scratch",
+      "slash"
+    ],
+    "29": [
+      "tackle",
+      "scratch"
+    ],
+    "30": [
+      "tackle",
+      "scratch"
+    ],
+    "31": [
+      "tackle",
+      "scratch"
+    ],
+    "32": [
+      "tackle"
+    ],
+    "33": [
+      "tackle"
+    ],
+    "34": [
+      "tackle"
+    ],
+    "35": [
+      "tackle"
+    ],
+    "36": [
+      "tackle"
+    ],
+    "37": [
+      "tackle",
+      "quick-attack"
+    ],
+    "38": [
+      "tackle",
+      "quick-attack"
+    ],
+    "39": [
+      "tackle"
+    ],
+    "40": [
+      "tackle"
+    ],
+    "41": [
+      "quick-attack"
+    ],
+    "42": [
+      "quick-attack"
+    ],
+    "43": [],
+    "44": [],
+    "45": [],
+    "46": [
+      "scratch",
+      "slash"
+    ],
+    "47": [
+      "scratch",
+      "slash"
+    ],
+    "48": [
+      "tackle"
+    ],
+    "49": [
+      "tackle"
+    ],
+    "50": [
+      "scratch",
+      "slash"
+    ],
+    "51": [
+      "scratch",
+      "slash"
+    ],
+    "52": [
+      "scratch",
+      "slash"
+    ],
+    "53": [
+      "scratch",
+      "slash"
+    ],
+    "54": [
+      "scratch",
+      "water-gun"
+    ],
+    "55": [
+      "scratch",
+      "water-gun"
+    ],
+    "56": [
+      "tackle",
+      "scratch"
+    ],
+    "57": [
+      "tackle",
+      "scratch"
+    ],
+    "58": [
+      "ember"
+    ],
+    "59": [
+      "ember"
+    ],
+    "60": [
+      "water-gun"
+    ],
+    "61": [
+      "water-gun"
+    ],
+    "62": [
+      "water-gun"
+    ],
+    "63": [],
+    "64": [],
+    "65": [],
+    "66": [
+      "tackle"
+    ],
+    "67": [
+      "tackle"
+    ],
+    "68": [
+      "tackle"
+    ],
+    "69": [
+      "vine-whip"
+    ],
+    "70": [
+      "vine-whip"
+    ],
+    "71": [
+      "vine-whip"
+    ],
+    "72": [
+      "water-gun"
+    ],
+    "73": [
+      "water-gun"
+    ],
+    "74": [
+      "tackle"
+    ],
+    "75": [
+      "tackle"
+    ],
+    "76": [
+      "tackle"
+    ],
+    "77": [
+      "tackle",
+      "quick-attack"
+    ],
+    "78": [
+      "tackle",
+      "quick-attack"
+    ],
+    "79": [
+      "tackle",
+      "water-gun"
+    ],
+    "80": [
+      "tackle",
+      "water-gun"
+    ],
+    "81": [
+      "tackle",
+      "thunder-shock"
+    ],
+    "82": [
+      "tackle",
+      "thunder-shock"
+    ],
+    "83": [
+      "slash",
+      "quick-attack"
+    ],
+    "84": [
+      "quick-attack"
+    ],
+    "85": [
+      "quick-attack"
+    ],
+    "86": [
+      "water-gun"
+    ],
+    "87": [
+      "water-gun"
+    ],
+    "88": [],
+    "89": [],
+    "90": [
+      "tackle",
+      "water-gun"
+    ],
+    "91": [
+      "tackle",
+      "water-gun"
+    ],
+    "92": [],
+    "93": [],
+    "94": [],
+    "95": [
+      "tackle"
+    ],
+    "96": [],
+    "97": [],
+    "98": [
+      "slash",
+      "water-gun"
+    ],
+    "99": [
+      "water-gun"
+    ],
+    "100": [
+      "tackle",
+      "thunder-shock"
+    ],
+    "101": [
+      "tackle",
+      "thunder-shock"
+    ],
+    "102": [],
+    "103": [],
+    "104": [
+      "tackle"
+    ],
+    "105": [
+      "tackle"
+    ],
+    "106": [
+      "tackle"
+    ],
+    "107": [
+      "tackle"
+    ],
+    "108": [
+      "tackle"
+    ],
+    "109": [
+      "tackle"
+    ],
+    "110": [
+      "tackle"
+    ],
+    "111": [
+      "tackle"
+    ],
+    "112": [
+      "tackle"
+    ],
+    "113": [
+      "tackle"
+    ],
+    "114": [
+      "vine-whip"
+    ],
+    "115": [
+      "tackle"
+    ],
+    "116": [
+      "water-gun"
+    ],
+    "117": [
+      "water-gun"
+    ],
+    "118": [
+      "quick-attack",
+      "water-gun"
+    ],
+    "119": [
+      "quick-attack",
+      "water-gun"
+    ],
+    "120": [
+      "tackle",
+      "water-gun"
+    ],
+    "121": [
+      "tackle",
+      "water-gun"
+    ],
+    "122": [
+      "tackle"
+    ],
+    "123": [
+      "slash",
+      "quick-attack"
+    ],
+    "124": [],
+    "125": [
+      "quick-attack",
+      "thunder-shock"
+    ],
+    "126": [
+      "tackle",
+      "ember"
+    ],
+    "127": [
+      "tackle",
+      "slash",
+      "quick-attack"
+    ],
+    "128": [
+      "tackle"
+    ],
+    "129": [
+      "tackle"
+    ],
+    "130": [
+      "tackle",
+      "water-gun"
+    ],
+    "131": [
+      "water-gun"
+    ],
+    "132": [],
+    "133": [
+      "tackle",
+      "quick-attack"
+    ],
+    "134": [
+      "tackle",
+      "quick-attack"
+    ],
+    "135": [
+      "tackle",
+      "quick-attack"
+    ],
+    "136": [
+      "tackle",
+      "quick-attack"
+    ],
+    "137": [
+      "tackle"
+    ],
+    "138": [
+      "water-gun"
+    ],
+    "139": [
+      "water-gun"
+    ],
+    "140": [
+      "scratch",
+      "slash"
+    ],
+    "141": [
+      "scratch",
+      "slash"
+    ],
+    "142": [],
+    "143": [
+      "tackle"
+    ],
+    "144": [],
+    "145": [
+      "thunder-shock"
+    ],
+    "146": [
+      "ember"
+    ],
+    "147": [
+      "tackle"
+    ],
+    "148": [
+      "tackle"
+    ],
+    "149": [
+      "tackle"
+    ],
+    "150": [],
+    "151": []
+  }
+}

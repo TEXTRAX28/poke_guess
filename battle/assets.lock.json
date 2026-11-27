@@ -1,0 +1,5616 @@
+{
+  "files": {
+    "fonts/pixelifysans-OFL.txt": "b66ba46f511a851ab09998b5a5a9fdbb102545a3864cb993095e1745996873a7",
+    "fonts/pixelifysans.ttf": "9ba86cd010a4de309d263ceff8e8044092c9db7efda869620cb9ff1c4389e8a5",
+    "fonts/silkscreen-OFL.txt": "86c5e9c9382cdcc5948704fdfe60f2aa164a719746931219a42736ecd9cefbd3",
+    "fonts/silkscreen.ttf": "c845473330b94c2079ce9af01c51ac8ba2d99c24f4d14c039843bbb8e642ebd8",
+    "sprites/back/1.png": "d7070e94a8857a86072d87137f985555dd810cf415f87493aa71f7006e19e345",
+    "sprites/back/10.png": "67d5eb67d801f5c226100b31d462136401c1f94193cc3bcc653689f92bf9af85",
+    "sprites/back/100.png": "89f3f02ab888304488f8a7033bec0afea0badf48648f494c63e0dac9c74a98ec",
+    "sprites/back/101.png": "b7898cb9bfa674d3af155ab0d1f84ef487e3fe78d07bebaf5ab7e8d6b64e05a3",
+    "sprites/back/102.png": "e05787a14d1f414cc0d4c7ab2ec036dfdb5778a4a265d8d959bd785a8087314a",
+    "sprites/back/103.png": "8f3b99f70557db19f2093ce81910788867861db8cbf155384423c98a39365989",
+    "sprites/back/104.png": "556a29b335cc1c2c33beaea7627e757cc38e0c3889bd7cac136a916e4be44459",
+    "sprites/back/105.png": "244778d2466a7d5f169688b3da393a24eac53fddd88980091a0ea24e27f7e6c3",
+    "sprites/back/106.png": "e453a645e1f03ccda64669533623caf6812b6cd31730651fd7a8b643f27e5821",
+    "sprites/back/107.png": "dc4e949bec6b674f630082fa730adcf4bbd05ff520cbbb917dba56e89c701790",
+    "sprites/back/108.png": "4dcac8b41ac9ca6e4c99ca9a4752a97ae49397efce1d25eca3a80c26ba6ac801",
+    "sprites/back/109.png": "d0448f191fae9b30c208540e9476a8fba2b472a8ce57daae17def5df1ff3f7d0",
+    "sprites/back/11.png": "6e1451d436e8e5756c0f5cb2c326938fb70fbe650a0ff2461249600873286b63",
+    "sprites/back/110.png": "23696fb460bf06333579951de46c6cb5356791ec2712f995ae6121d8695e72fd",
+    "sprites/back/111.png": "4aef966b6b45967c04bb1b8c5b040a15767b1a91be31b7641fbe5bfdf6b829ff",
+    "sprites/back/112.png": "34ae46910d439f56003ae6651366c9bbcd5e4c603b0d1ef7b6d1383118e53ceb",
+    "sprites/back/113.png": "0cba00c76a7b0bf179e53699ed98b2f9f4a1cbe87344ae95a0e5eb3bd3912ba6",
+    "sprites/back/114.png": "b926cea516c1940b051effbed4df8563ab5bcf1791e7ecca161acc8d09309cb0",
+    "sprites/back/115.png": "6cc7015e42329ea6407b4283dcb4944044f11c971bf132c35cadc5a2c8f7f168",
+    "sprites/back/116.png": "09a7cd791a04fedd2f3f288c5452bb790b5e9ee9560102b1c833de46795201f9",
+    "sprites/back/117.png": "6c4018769628b48cf92898c8585ec5b6f1b9bb6dbe31f481ccfad1913b430a7e",
+    "sprites/back/118.png": "71b9185df32301d928dbb3bb305cc7af0e27f28b8ff0fef4e1563fe8aed23b44",
+    "sprites/back/119.png": "f9848138ab204ddce607d9b3f7527ff2113175a0303ae3c200f9e2b6c5e90ece",
+    "sprites/back/12.png": "34fce2fbad444fd456496f1b464c655e49ba0c4bff2f9c8e351220ffbbe2dd93",
+    "sprites/back/120.png": "d644e679fc941016ccd7f3f7e41562c54b5b0f5300cdd7359a86652e9d59c611",
+    "sprites/back/121.png": "f4c51dd2b0a47e3c9c4e3ffb7e4537689379436270fa1e232b7040e45cbe6440",
+    "sprites/back/122.png": "9e8abe4a27b8bf1640ded6aeaf650486ff9f5ad641873c0f4424216ba3b5e09f",
+    "sprites/back/123.png": "a0ed39238355eb2a5f7800dbd3b3b1cf25e4678c202be951f382a445ce044e1a",
+    "sprites/back/124.png": "26c1bac50d2dc0f3d226b12551f80298746ee8b12b841622ed5b77dacec5316b",
+    "sprites/back/125.png": "6b82abf8c9dccdfbf69c4b26ee1d325933e71faf328afb63bea8136d0ba16b8f",
+    "sprites/back/126.png": "2a2159a88ce85e6bf4e85ec8b00c9d951dad479cda40f7af29438b67b85757f8",
+    "sprites/back/127.png": "c76bd40b5d9111eaacc45571c72d490748d58be1a7bde60b0ac66623753a38fb",
+    "sprites/back/128.png": "aa4b4945dc703174ff310c0f483f75e588fd8cea03d03be9137f71a7657cffd2",
+    "sprites/back/129.png": "ed0e0f01493e85f5688a954fb5510b9ca20e3adf4be27b321b64ec256ce61c42",
+    "sprites/back/13.png": "c4c126518e8a536a8a6d4241969a89c5049ea7686f5d4c48e638a5ee55d53c4a",
+    "sprites/back/130.png": "fa59f530bf58b3fddf38f131587ec2a84336887dc3e1f3d57303762a4cfc1d1d",
+    "sprites/back/131.png": "6d7c9d90c23ce735740b56c555d3b4a97b5221817ee44f54bd8b265e741e3acb",
+    "sprites/back/132.png": "c445e623508667696d83f321fce86e3fda508f62d571d718dc4d40aef5e238ce",
+    "sprites/back/133.png": "6c64be2695637380c713edf59c9b95f0029d6c89ba9fc83c316a6d19966fa90d",
+    "sprites/back/134.png": "06f8f2997071f59f744b7c140f63f6bb23e72287661ec8515dbde4e8b173d84b",
+    "sprites/back/135.png": "7e09449887066ffebf7e4f384ccb0ce9ab236ae811dbdb175c00c0c14f42e8fc",
+    "sprites/back/136.png": "36168e89e9f9162ff0bc552ce706562f46a47712b96742f4a76453e41298fe9d",
+    "sprites/back/137.png": "47270782bb3d47cb969a0c1a2e8379ff23c809fa83e9e327b50d651c14715d61",
+    "sprites/back/138.png": "241578c277fe74b143d1935ba4ad5edb54c32ca720406e09cf7cda23f8052a0b",
+    "sprites/back/139.png": "43620c0e72562fd0bb0bf28dd8c326f44176a0b09a15b73c4c16172e082ef409",
+    "sprites/back/14.png": "4f95452fd584d88b468eb9037692c1ace850f5a938152e3e11959f5f580424ec",
+    "sprites/back/140.png": "8e044674755f187f9f33a18a50de73bed734016de9e2b0be07e73f9c39688495",
+    "sprites/back/141.png": "d9b0a7025f62fd1f08d2387445837129bc1ab0ba4623d077ec2acd3642f12721",
+    "sprites/back/142.png": "844e3f2a47fe7182463771d315e91b6c77b26a6703ee6b65b6aa8b23b297b207",
+    "sprites/back/143.png": "58b20a43839e1e32c48965c5ad03e25d9bbc05c56d77a0f23e8fb75c5a7b42f5",
+    "sprites/back/144.png": "d3f4cbd78a680c3b31b1a8a59ef8ca0352b53efa775052768f3da00fd5c45a0a",
+    "sprites/back/145.png": "bf843a8cf3db5d16b1deee8de8e3d98219d6160cae0fae523b46e6e0a1264af9",
+    "sprites/back/146.png": "8cbe54b65d4c5f07164d7fd1fb44264e4a60277c89c8a7f3bf375a5a735c7439",
+    "sprites/back/147.png": "d3033ed91cd5b22bae6b9f7c1a157ecc78c8fbce97a0ff981bbf8a6f45b093ba",
+    "sprites/back/148.png": "074aaca91576b3b26a3daf6e57f334026ffd1be2ef5ef4a9338630ca440a3ae1",
+    "sprites/back/149.png": "33e3eedff32cbeec3ca3968624a617c15594fca61b48e95924d7772849c64a42",
+    "sprites/back/15.png": "c2a9cfa35f48e66ab8c092fcd9eda92d099e1e6f021c6200820a1690af79260d",
+    "sprites/back/150.png": "b4b962c5c64581fbb8f3f7a1a7fb7eb2460f05369a481825d286082520e3393c",
+    "sprites/back/151.png": "e3c7583da468bf1722bf63a1100a8304820bd288b16a1afd572d69c8349d9598",
+    "sprites/back/16.png": "9c8246c3ad4e0d47c672ff640766d61f65c7a45872b1671ba24e077a6d8fbc7b",
+    "sprites/back/17.png": "8f19fbffccf91f215ea12c379e1257f360130d3699bcb0e3083342810b8ba284",
+    "sprites/back/18.png": "e3d271ba54a525cfad88228c98df98090a77c70a39fe08f0bb1917f0f88310f0",
+    "sprites/back/19.png": "1543e1c9f609b6fe406be96efc515b942b3655db4f2b5de46ce2c326c86d5e88",
+    "sprites/back/2.png": "d5f3dd721ebae28ec052004cf4dd92a3b48d3b7ffb383c7804dbb43fd5b242cd",
+    "sprites/back/20.png": "b19292097ed71a5b9b5acc5ad3a02cc6cc63ee4252e504239d37980261842426",
+    "sprites/back/21.png": "5c54efd1d424a92363c513369294c59ceeac18e61a21d61a8d5b290d23d319f3",
+    "sprites/back/22.png": "2e11554e2df1877b04da87cddabd966b065cfed694ce81bd08c7825870270db1",
+    "sprites/back/23.png": "0806240fc4bab0f6f96c5c750b7016a146c989e8ae7616af5f9d17f5da35f519",
+    "sprites/back/24.png": "ef68c4fb1d487b4ed8d7e47976e5d045648a26c6af08b38e6b4a3ed26f984e97",
+    "sprites/back/25.png": "a3a1bfcbdbcbf7a37619be62dd369f88785f9b601fa92816325cda036fc1d958",
+    "sprites/back/26.png": "bfa43562ca8a156794181f57665ee536b9add488519813d153f16e2a0a3e1a8b",
+    "sprites/back/27.png": "cec7cd57ba83ef0b637c74fc0ceb3d6b9492902cb69a739fb59e88bb496826f3",
+    "sprites/back/28.png": "ca77455bb741d6239d4c540cb8f3407749dc74ee729bc1bf81122e082ee4890e",
+    "sprites/back/29.png": "d2f3ebe449f87e948b35c677b10a4bdea8fcc32afbba72a722715a363f628b57",
+    "sprites/back/3.png": "bab30bfbe63fe21a6ddfb9541242e98408c57c7659f9a6ce7221ebdd6eeaec16",
+    "sprites/back/30.png": "30a5dc02a2f6bab8c27fe86c7383726711df601652a3b8f07bb00317806f2b20",
+    "sprites/back/31.png": "f9f2e1b0a3a04bc23b1f8fc42dddce87cb416eede1e203b3032b4febc24ba16d",
+    "sprites/back/32.png": "5fef387ee39de0351202c07524bb2f80e16d32b9ae57c48d39082816bda39295",
+    "sprites/back/33.png": "13724dd65c4af12f643b67ef6e7cedab03e79e64df9a2d39ed9396b92d7f4980",
+    "sprites/back/34.png": "2900eb19406e88e4b4da715ff8df6ab2fb7b0b122e42b75c2871d757f960b64e",
+    "sprites/back/35.png": "1c597d7a4ab8c062e909aa3b9df07c010a51c21da921052e12731f8228cba6fc",
+    "sprites/back/36.png": "0458b8747c63f0b24d768f1b9103be4ac5d265ebb130706ec1686a413e5502d5",
+    "sprites/back/37.png": "864f69b5b909ecf240425af8a03ac3e3659704257399ec18a61db202ed8580ed",
+    "sprites/back/38.png": "a7e28649210e00b290691c9694b22fbbbe5415b0252f9f82ce2c8d734fbeb268",
+    "sprites/back/39.png": "4e0c03639276271007232e84d51b61f491c8568dfb25d37cc3e1b2dc86e48c66",
+    "sprites/back/4.png": "e0be9cacd9ef58bf496fb300b6ec1cf35027e34152b6d017739250836796abd7",
+    "sprites/back/40.png": "1dcc38845e9d496dd53ddee9b601c330e03f49285f39d1b4850d8bb89feb5837",
+    "sprites/back/41.png": "45c9fbf2882e908ac7fc1ea1bd6e64622c7b8ccd89a50cbab0b91f0231bd01ae",
+    "sprites/back/42.png": "b8c44a4a9c2489e65c81b8ed823dbba1c7c5d3c6955848771d8b6cc1470aefd5",
+    "sprites/back/43.png": "83a2873986b46e291acf49d0f36b255f0ae75020401c11545a268f785233108b",
+    "sprites/back/44.png": "900893b5905a948f0aace2547783841ede440f969f34d6e7d781b46c57165bc0",
+    "sprites/back/45.png": "65d8f5be31e360d9c7a44f315f5bbc570307ab76cb204937ec96ba34a95cfb74",
+    "sprites/back/46.png": "e84dc9da0b3161afa180a9b65f6a6c684ebf983ae800baca5ed9cd94641f6449",
+    "sprites/back/47.png": "0052c78acf90e469420419f528a562f5f67e7cc003c6fe27f668a1a49ad7c954",
+    "sprites/back/48.png": "182ecbb104a5cecb943b48a4439eb42d0dc757187351540be2c0cfc604e445a3",
+    "sprites/back/49.png": "cae3022de0825d0fc555ceaed152ed1516453fb105c4f225afc2d2dd59885d5a",
+    "sprites/back/5.png": "8fc9f7c47fa8bdabf9b6e4796a6e0ac6251333b2746bfb01a12140516e31b933",
+    "sprites/back/50.png": "06e9e92b67b7c109fa9d0c5a5c09720dba07bf2a4353a6d95929b7318e1654bb",
+    "sprites/back/51.png": "a551dd5523d2c8cb19a4429e2fe0dba4ba94c2d82c05b12c5ff5dc6c4a274eb7",
+    "sprites/back/52.png": "887d603fb8448c778b10963aafb751015ae7d2eb648f25b5e8795c5571d29d09",
+    "sprites/back/53.png": "9c6a0f410b7e1d2dbea8983c9beb4a1f6d1f56022927462e9069b61f37b47ae4",
+    "sprites/back/54.png": "47b940284ecfc7ed5ced9a1e572c6ac7e6e0a8c47b670880bd51d574db1de20f",
+    "sprites/back/55.png": "5131599f919fb21072854337f94532345c8c883403cbceccffeb25f9bd6b1fdb",
+    "sprites/back/56.png": "e98035e92a8e22d369f300a9654a519b0a602f42ffdc962badda572775758005",
+    "sprites/back/57.png": "6074fe0a9324693407f38035f39ab5a4003a939d6faae2cd85a48e8b2d1c14bc",
+    "sprites/back/58.png": "e4fdeca4ef7e04c43975ca05231950df55aae0ba13daca30d81eb755012f1b34",
+    "sprites/back/59.png": "719fc33316addf84605291535d27099695785e72e9b888d4cd650517b751a486",
+    "sprites/back/6.png": "4379d6d2702e49ef34c39c2ee9f962d60cebdd8c1d30c16dadf927a97d2523d9",
+    "sprites/back/60.png": "008d393d3da4b3124dad0cf90cc6c20e90c485b94b2d25dd1b7f64dc694be561",
+    "sprites/back/61.png": "71ad62f79551087cc00cd5aa4ec59701abe97874b0329cabfee8f47b4fed7b33",
+    "sprites/back/62.png": "e934015bb5ff3ed91e80110a54186fd40e5f91493caf3045e6186aef63045312",
+    "sprites/back/63.png": "44bccacdf9997b97cf55ea88205a0231c616be3dc5ea54ef994aa53bdf95af7e",
+    "sprites/back/64.png": "1dcd31a8c2be3f715ab974fd6ff723e1acbcd0a1253571d143d4f8793f462c79",
+    "sprites/back/65.png": "ac6da92044ac357eed0f42e7ac4e2311ba69ba052b353d446680570c6f1730f6",
+    "sprites/back/66.png": "ff71f4509de5ff4514f0ee0c05e9e0082c132b2337388cc0646ef5c8384fc265",
+    "sprites/back/67.png": "ede823bce47a2f0d47b73c1e948cfd9c6f1b1b384f16d156d8b5117d89de71bc",
+    "sprites/back/68.png": "5e7a884cf31b735e06d07b5979a30e27e22bc67755006eb9a33da6865969738f",
+    "sprites/back/69.png": "04d493f87089e793f066b8ae86079384fc1fe4fae431b9b4c82e50aaa8e2285b",
+    "sprites/back/7.png": "bc678a19df0e76968dbc97ecfb9b3864b55efdf0bc78cabe28eeaffa30933da3",
+    "sprites/back/70.png": "165d472f7d229bd46eb9a3a1859f1ff69005982b28990bf044e88ce14f031a0c",
+    "sprites/back/71.png": "25a39590fb59a1832bef17b3ca3289caf9ad7a3a71a06992fbf5f2db3a3ebc96",
+    "sprites/back/72.png": "93cb89c58fc2b3cecf4bdc5aa4643e545fc71ad52fe3133713afc5c956c22f87",
+    "sprites/back/73.png": "14c04223fe088ff75af23ee59569095a731d7a69a3f4058df339e9806e2a664b",
+    "sprites/back/74.png": "ca9fd45ca416b8168eef5949027ad3410fa918a4dff309abfe858924945b8448",
+    "sprites/back/75.png": "32794258fb3f37b113e264689dd5bb4849111407e81bddee103517441315560a",
+    "sprites/back/76.png": "945edcbdaa19f834cb74be16d9bf5716f0cb7333f6f14b1c5569d4f1ccf84a81",
+    "sprites/back/77.png": "cd1d0577351ffe8084ce2c5eed2b81231f4f170748f53f35966c90ea7f461ea2",
+    "sprites/back/78.png": "02179875d5620d82a1184dab586eab3fb179f17f7fda69875c51624fdceb2b48",
+    "sprites/back/79.png": "2ad1096c5e5e6974ee9959f30c44710a0d1c6ec058123ca7219b6a86b210e972",
+    "sprites/back/8.png": "73e2d648b6e469e2009dfd71bac7494c958912efd444d255fc1dbb4fba1edaa3",
+    "sprites/back/80.png": "a77aea505858103dfc0dac34100dd2e6e5804f946557fc29ef06013b0d339897",
+    "sprites/back/81.png": "76524898cd05755ce8e7566c95887d218dfc9ae815faeef67b841ae8f61db65f",
+    "sprites/back/82.png": "ba4512545b140fc3db8c67b4512a0452bd7fa46e9799b6bfd275eb8ca25f6212",
+    "sprites/back/83.png": "fa5acae6b487bffed5d63c8efc9a6059ddd1d8fd3b2d198cedc222fa5728b188",
+    "sprites/back/84.png": "2e12a09c9b1da4f63b8d9aac3d5b2724ed0de66b144ee123ee792257eec82f6b",
+    "sprites/back/85.png": "8ae100a9ea00af8a638e27f35f93bc6648154c2af69d00e944b299f5f6e16df8",
+    "sprites/back/86.png": "a9e83369ed370477ab34f3f1caf4139c8ffe2cf59bb3e10512acb876dd4a3933",
+    "sprites/back/87.png": "29cea1570e9700145b971eeb0f5025f586b20b403894071a74306356debbf2b9",
+    "sprites/back/88.png": "bbf424e1ac1b2163522736b93a6b162f9a50c5358abdcbd11529a9c3d7cf32f5",
+    "sprites/back/89.png": "cb34a113700c29b6d75f7d155aea95aafce15df6aa1b3e0038f4e3bce6c087e4",
+    "sprites/back/9.png": "65d7dbb10e578745000e1dcb57a5fec097a28318b3e6417eb669c0c9bf507aa5",
+    "sprites/back/90.png": "61f87d773092cca6887926fbe83679df0466040fcba2408d538b765e0841725b",
+    "sprites/back/91.png": "ea9eb2a087e478ef0cf55c265fea144dff76bfa0150b179e6c79af75c1ffb464",
+    "sprites/back/92.png": "2a559609880307c18542a39891ceec41ebc5fdc652fe6b8b37d2ac5cd1cd2403",
+    "sprites/back/93.png": "5fea7323781d330492b2cbc2b1467593d8947f88f85d9827d80df07c0005c9de",
+    "sprites/back/94.png": "2dd8674ca48628221a7c6da8c674a7fef2ebf3afa0ce690b53fc5876ac350ef2",
+    "sprites/back/95.png": "d0160fe85c9c5a397722b9bca9b30c26f2b1c442d8ba6a49a3f9108fa3611cbf",
+    "sprites/back/96.png": "1d522dfb9aa2e362b218b516c372785c1ba8c0ca45fa418860a0af63c47ef16d",
+    "sprites/back/97.png": "5c1b3a943111260800c2d044989e523b29c1b5ac122bad930e2c7186f62e516c",
+    "sprites/back/98.png": "42572d4a48ec6f83247704646ae81911e13ebdfd005deb4d1385316eb247bda0",
+    "sprites/back/99.png": "1f2c3339367b13afa0d9c51a7e7d818752ba98d718590ee219c2904b121cec7a",
+    "sprites/front/1.png": "7307265558511ea080add119ab7e86b9f87aaab4cedef76df2a13290ca5ad8c9",
+    "sprites/front/10.png": "a1289541d01ae034b4549742a999838967dbda70b2a194fa38271f5a24e7e132",
+    "sprites/front/100.png": "e925e538b787b20b1f4eccc9281085d1ecfe4cbd463e3d6a941b0c5b6774844c",
+    "sprites/front/101.png": "7c4cd3e1fe1ab7170069c3302ffe9680f5c4433ff7fb9093cbb4dff7e5bc8d5a",
+    "sprites/front/102.png": "06e195017035254815c7ef2dbf9795b03baab0a07ffc1ad048cbc28c18ab7c35",
+    "sprites/front/103.png": "eb44243b21b2b787ea5c13ddb31ada3997d173a8b3da381d71f9cc3e2d6f8647",
+    "sprites/front/104.png": "f46526010db2711ac9263145a192e13c305cecc45cf1d302f2b1231c070fa323",
+    "sprites/front/105.png": "0a1e6c0a65bba22cae277732710aad45a1a99492cb6ce4ca035d9668addf42e2",
+    "sprites/front/106.png": "9d9a23f757f8623f88bac6d29d32b07693daef6474d8902488b3541e2aa4ad16",
+    "sprites/front/107.png": "aa88d8d819e131fd1d62724596d981f6e255425a54a01c01adca245309c95b71",
+    "sprites/front/108.png": "690e15b2d872aac73f5efcecb44e3d5ba6e83ff4bb0c7e48a72e724bed5ce8b7",
+    "sprites/front/109.png": "c5cfba7b89b1c9bd722aa5d83d2c6cb243855f6cb6eea0857881642ad415cf54",
+    "sprites/front/11.png": "0f8865a2a3b4ccc48f158033d56d4f50f8a8a43fb02a4c41f3a74d0f41d7b558",
+    "sprites/front/110.png": "6bcb8ef2e774c4bb9a46435d387bc21328129925113fa8304389cce2fed4377c",
+    "sprites/front/111.png": "991f0edd76cb1c4eae2b0be83851078a0c3f60799f6db56a5f168f564decd857",
+    "sprites/front/112.png": "219f6f5e22e598def13a22180a49eba3e4dc166abb33ce92b2a5e44b7ec22c82",
+    "sprites/front/113.png": "095e3c94149ae531b040f5b4ac4b6f7dc22dee7bf8104828bffde6253ceacb28",
+    "sprites/front/114.png": "a449f3cbc4610d6112b5b9fdf66e651227030159e7e4a80b83104eb0f8b3f0c4",
+    "sprites/front/115.png": "8b03d5f245457e8b06179c59aefa148d68ba88eec8245681a5320b4485e55fa3",
+    "sprites/front/116.png": "06e09900f3df2c114a8b0740fcfcb0f03dde691ff7b1166dcba9954ecd31ccdc",
+    "sprites/front/117.png": "397a22d22e03eb0b0b1682d990952c052c4e6453d0d767164d087cb68d5b1ed7",
+    "sprites/front/118.png": "dd7a2f5318ca04e0f55d8202a597df48ed973d66531d38880ddf7daa0964db8d",
+    "sprites/front/119.png": "0085b9d70878c591608a5e4386cd9bdcefb75aaf143c3ff4b9f9993ec15a57ce",
+    "sprites/front/12.png": "468fd8600f9ac15c8a45668a3feaf68fd896d9a61480540c22315c2f5cc12869",
+    "sprites/front/120.png": "3e483af1cbba86361b0e3781eb76c02d1d33f211687b1c799e977f075f89130c",
+    "sprites/front/121.png": "78a7f2bb3cb19538d44ab6bf0d3d0ef4a685f50109ac8097f3c765e91907bffe",
+    "sprites/front/122.png": "72ec0590b6f3c997f001eb7febe129d11927cde7e0aa3eac81066ac8ddfe3c8d",
+    "sprites/front/123.png": "6e3b0710d037f586093f2c2a49e9c920c8c11e695f1e8a17b742fec8586ea577",
+    "sprites/front/124.png": "cf5317e96641166f875ded3a2b8f4818f82af04d33cdd40e752c6592eb9cc78c",
+    "sprites/front/125.png": "447fcb0271961492e6b2633b8de47e41a7902c326d4eb40bb514e36b080fa67c",
+    "sprites/front/126.png": "ff41b94d43bad61a0428b751bb8ca369d1ad8549328cd11d4b21e34fe89def4d",
+    "sprites/front/127.png": "ae9e6c8c5d5ed0534d63064c133f26bf6a43d3cbccfa39dd9808a7d443672aa2",
+    "sprites/front/128.png": "2d8ec658707a370288456a65f46c779c15002ed7bae29f3123ef7003870c49a3",
+    "sprites/front/129.png": "294a910a973703af55ab43211d70a5adb0cbca9cada4f3416dcda2c32c2ea7a8",
+    "sprites/front/13.png": "599f25195879e0b4cd4fafdc8bbb79ea4c5a761bc4aa185d9d87b5591e4781a3",
+    "sprites/front/130.png": "113668f60e8a1211c852af22903ebbec2072a91bdb8ddd957056498bd2b8e6f2",
+    "sprites/front/131.png": "6924fe1c7defc96dee50ad6263560534423410accdb71c038e89bd55e9ae8a04",
+    "sprites/front/132.png": "57567a3971b2262783eecf8b9d4b80a200b87069b36ab95868f664066876ea5b",
+    "sprites/front/133.png": "56ad4ec369aadb71218b080e6a67b85eea97b3cd63f9d3097d63d9b4b7483df9",
+    "sprites/front/134.png": "709755b8676dcabf09ccad8a98b2af918869f8a092b27ee2ac7d25cafdbfee89",
+    "sprites/front/135.png": "17a9215bd8276df8cdfc38709e956551b699188738bf628cab89a55bd384f85d",
+    "sprites/front/136.png": "80d64fb2e7ad492e68d4a7a3e48ef430275246c6e48da4b3678eebfd903b8c44",
+    "sprites/front/137.png": "eb7afddad23b85c181f4393e9c430c238ebd934d18c41b2708c0b896ac5db160",
+    "sprites/front/138.png": "ef59a56892a039a1049ef092e6a13b9638c2d13cba70766e2ca155980fe46e98",
+    "sprites/front/139.png": "03a723cf2a9f1043c19010710000e1568aa8692930fa363f66e4644ed619b204",
+    "sprites/front/14.png": "060dfe484c7520cfdaaae959f4ac40fea4bdc2040b1a34f81d072a248c77f95c",
+    "sprites/front/140.png": "3a2b452ec3aef2520c0b6c1b816a6050db2896d43fe678b2a08d2b7fad22342d",
+    "sprites/front/141.png": "79beddc95b13be204dc7f3b9159a73e4ef221ef066032a360097ca1ac7e5a691",
+    "sprites/front/142.png": "d983e2e373898aafcfcd92f0ef9d7a80570b3a68e9e2fb6b0d9e724c41ed6d38",
+    "sprites/front/143.png": "116f67650d9e2145e307fe153ba6a8fba3bdd02606ffb0364c05e71b5a0dba4b",
+    "sprites/front/144.png": "99bea2a5dc94e75358abf92b205e370f692cacaf0171a2af743b28f6c1ce614a",
+    "sprites/front/145.png": "001fee7d56c08a8e3f9b76142e1051c6e640e80e3b7efc39c152c9ff53091d45",
+    "sprites/front/146.png": "985ab0a99c18014f437bef4f2c04cf6c391f6e9d47af329604df814877c186ac",
+    "sprites/front/147.png": "7c5175e0b896be89c782c4ea0462041669f541cd8422c6204fbe140f8dc2e58b",
+    "sprites/front/148.png": "255717f7670719797a6a6db739641535a49c8b1f77e65fafed33be1642d10d39",
+    "sprites/front/149.png": "09216753ae96a01d1444a7568548bbfcfb22fe5de7605151e1e01baac7cdda38",
+    "sprites/front/15.png": "e664ed91c3789fe42de1373346f9796f167dfdf8ee39061a97287922f5394b78",
+    "sprites/front/150.png": "31c5aebb134a3711864a92091cb1b5c35158e4e90ca5c88afddf56f0cf4bc129",
+    "sprites/front/151.png": "dfbeeafd632403044da8f1a981425612d3fde80fb0bfcf6cc25de7d150b025ba",
+    "sprites/front/152.png": "db82c8a887b4d2828e3e852f689cffebe2b1a6cfc1732fa5722feebdbbea79c8",
+    "sprites/front/153.png": "1cc7c12660a3239c6b9145f18f597229e7238992c9a1bcce22910a3e6430cce1",
+    "sprites/front/154.png": "9e6d0d23167b212d7595c46554c7660a550540a84bc2d4b732a78f50e0d14ba7",
+    "sprites/front/155.png": "5ad985b1165ca236474bbe92a32c707fa139418a12c57bd397b2a7505e461ec4",
+    "sprites/front/156.png": "fdd8d04e03cbac6e66b3cf664ab676c6ad6cb17fd1224cd8a283d54340ade4e5",
+    "sprites/front/157.png": "7be01ad9ddd3cce31c242347af8d9d3bb683cab44ae5fc153a02421348257918",
+    "sprites/front/158.png": "861a578a019380dc82799d4c39d283daeecf46ed8f441b02adb17d617903e4cd",
+    "sprites/front/159.png": "ac69c44d86ee9c42a12bc6ced1754df380372bad70c0cd2a339d0ab280a3e063",
+    "sprites/front/16.png": "5c5a61d93b38fe834b926d34dc340ff92bc7ad33583d7ae47bcfb84291e809a8",
+    "sprites/front/160.png": "2849e4e930dd4235afb97c9582f12c95b6cfa638b641d1ad9cccf528a8d805d7",
+    "sprites/front/161.png": "9dd76edaddf233d9cb17720266a52d383c0fcb409e9cda5776d275124a8516df",
+    "sprites/front/162.png": "c5f5a71e1046897eee227736ef9929d866dd9115ccc209e8fa3fdf9902b0bbe1",
+    "sprites/front/163.png": "2f8f9b39faf220dfe0a703bfb9a4345e68d70d49fa525771e935689ff27c1bed",
+    "sprites/front/164.png": "ba5cb282888d1ee6a9c4cd971deef905c1a80478d9ce3eabaa0d8811134cf98c",
+    "sprites/front/165.png": "5253baa4bca13c4d839d5a4453bf4b39b42ebe0a34b605eddb40e9885030a3c3",
+    "sprites/front/166.png": "009740e7cb98fdfb72925cbc5726c6b4847fe7267715cd2b845d05336404365f",
+    "sprites/front/167.png": "658bca976a6a9edb0a064af1ea46e6f678d9bdb1044a6ab12059784cac3e5e64",
+    "sprites/front/168.png": "c88765fb65246405c2bf0b0eefaba4aadaec9fa5dfb6e64af5a54c4f8667c2b0",
+    "sprites/front/169.png": "1673ea011d86d22bb77a7515a8e7f615695a578fc8a50c61f6a8c0c81d155838",
+    "sprites/front/17.png": "08044a8e2f052c8e5debadc632c88727838b17cb0bef1b7a88ebd38d3df70eea",
+    "sprites/front/170.png": "60bb1a3bae2c5c11d18996e4978f69b23c651fbd0e9319df066924871b761354",
+    "sprites/front/171.png": "4a09f4e310a7d73b5b7ba27a1d5ea0251a1ed5a1942bd07f5318e2b3601c520f",
+    "sprites/front/172.png": "d83111be4894156e208a271d454ac4319daacf3baa5e7b0536e597295c81b888",
+    "sprites/front/173.png": "ebeedd3466465aaf874ef2385cca462c8ecc0ed68b154e2dfdd417789f36eac8",
+    "sprites/front/174.png": "a5a6d04ca30bfb8d5a10db9b9104036f984961b6a7181768359c4e03825b678f",
+    "sprites/front/175.png": "c6d6e296bc54d56fb30f5a1632a6b610e679ea468ef8cc9a94eb34ded904757e",
+    "sprites/front/176.png": "1d06a19844953db338069a41ab9d45c38fe0e7b80e78e79383bbb9d56d804144",
+    "sprites/front/177.png": "56c9f7bf6cb84b53b5db0cb07c96270fdf4e907e4187a5029a221ec58d1e7905",
+    "sprites/front/178.png": "ef001b7d9277dacbb9a9f149b1ccb6f45f8504bc0529369467b82c80b86faae4",
+    "sprites/front/179.png": "ba0305d83c6e697f62726272afa28b65129065bb798a14531c581f037d8ae463",
+    "sprites/front/18.png": "396bc1cc5bc7173b7c09e3ea379a8c4b716a7af8a2b9cfbbe55df4a937a24e80",
+    "sprites/front/180.png": "caa131bdc76e4df1626a850c3d68605492366b62fd9d89ce8ccf9b81cff38c32",
+    "sprites/front/181.png": "731acc5f1ad15a26a2dc851c8bfbbf5eb7c2d5ad53f3af1cf178e980f0723997",
+    "sprites/front/182.png": "f73f9a92220bf040f81ac7046124110072b5065f7799ea1050606e7099ef8ff0",
+    "sprites/front/183.png": "9e33771cca9e7ca75708718cdc4c88ccfdacc92c92f10cb320b3c653ec52ec8f",
+    "sprites/front/184.png": "d7d092901d81370ff6d9ec903c0c26145152dd03c2dc1c78ae5520b1918b1d0a",
+    "sprites/front/185.png": "ea66d544b7a18063b863811797fce6d47cfae0ce6ea44e0109b86bd7f2fcac92",
+    "sprites/front/186.png": "f4eb8a5b73031203f25dbe9ed92b22c9f0132a6510478bfb40cd249f323460d6",
+    "sprites/front/187.png": "d0d723c0f9f5db6c826bce0494ca7a0e47d3e215e10bb649bb5f409b740f2e8e",
+    "sprites/front/188.png": "2c2c6460c4dee2e65f9d17d0a893aa608f0fb974054f5adc7c69aaf466e58495",
+    "sprites/front/189.png": "cc08b2e906e536fcc3cf5c67cdb14d20f9081a1f70e3df4dbb306f26ca4dd650",
+    "sprites/front/19.png": "f5f7a28abef1a2f3d3e2b746fde5a97569c3eacd45474f88e8f40cc5b6a0c967",
+    "sprites/front/190.png": "c23d7d3d0ed81176e5c85a5e1561cc90197abd1370f5a2e00d58e601873cbbff",
+    "sprites/front/191.png": "e61dbad62ea694d98bd50fd8aec8fc537bbb612515e064ff693ed929e758bad0",
+    "sprites/front/192.png": "8d4fb2032a709ffc8000b0f914ed9b12f11ee1329ca4ff7bdc4340a4eb6c3317",
+    "sprites/front/193.png": "ad08e2d8cdc428f40abc2a0a8c53e8307cd029704516d6cf42ee40e712e6f3f9",
+    "sprites/front/194.png": "75fd4dbf556a5a7ccd97214d03fc7c554bc2b56270e62624883abca46d9fd562",
+    "sprites/front/195.png": "f9312525ce857cf90d18c21a223c8bfd0493751f7505a0c2ef7c2d476d26e383",
+    "sprites/front/196.png": "445986a03a7fd22b72d1d675317e3ec550ae2d4b24c1394c3ef3bbac4df31056",
+    "sprites/front/197.png": "72df4ab24222b470e2d145c0c747b704a4abca4042d739e645a0e37ef7eeaf5c",
+    "sprites/front/198.png": "cbd8eed863d84b2a73cb5095e8b89f55e49317dec4c26246511335d24fe12269",
+    "sprites/front/199.png": "ffb59038b5a3e825fb05061e5d40ede1ccb6e6607d6a8c454622cde977165c65",
+    "sprites/front/2.png": "0d73b98081fcaa3fe22524d47573da3391a24465dc31c92c4ce2f1c00d14908e",
+    "sprites/front/20.png": "d723d4ded10ee30de99787e03c0552f37f3061396fe31b811317d8babd2dc0d0",
+    "sprites/front/200.png": "79c0c494bc50bcd74780a366bcf0e425b4e48016b2545ecd3eb3f7ad96ad4030",
+    "sprites/front/201.png": "f75c23d3c7717c325083edc902470d4007d8e491647320b75f9fdfc8d1f446ad",
+    "sprites/front/202.png": "98d0c6efba8b2019f371f1a4a2469a2233868ee5705e89343dfae7ed826e5390",
+    "sprites/front/203.png": "d71ff6f9e77135c1487b40c5817229ad7a71a93850fba5573ca526548705f505",
+    "sprites/front/204.png": "40e0bdbaa232367c1f0ca76210918d1fa6663b7110ec13f0664b7e29da8af83d",
+    "sprites/front/205.png": "551d7961c6aa78b6a0b4ac8a1116ccadfc106a3934346f460d6a743509f6c66a",
+    "sprites/front/206.png": "04b95d3c7ba20e8bd944bebabd22e626747b77be8d18ecdf89ae751bf4ffe37b",
+    "sprites/front/207.png": "fa7852ef66d16858b6587ee797c444b85ef0d78f895cc3a872480239174df7d1",
+    "sprites/front/208.png": "61aa353c28ebfbffab36319e31d6825f36454dca7c715ec796b72f7d7102db51",
+    "sprites/front/209.png": "7d5334f20c065a8ea9ce79957224f8c68c3305389aace9b1d885565a06554a30",
+    "sprites/front/21.png": "1c4bfd9efffd5aad8691c0c8c1ccb6d74671c6caeac6935df45532d71ced4a09",
+    "sprites/front/210.png": "d15f698b0e9e780becc122757c93b9cd83f315d1b4ac6167900dccd6e963e988",
+    "sprites/front/211.png": "e12215e9998ee36a0098b147ce3d3795dca79d9483e619c223d2b17d98a4a13f",
+    "sprites/front/212.png": "50dd851a200ed14de0d37342b391c4ee6a9e2a9f10d5fec3dc051534aeb4e86e",
+    "sprites/front/213.png": "f98d67517bdd7304ee6a0768e7bc2c02d3415010a0c4a161ad00130a69735906",
+    "sprites/front/214.png": "61064e7a06b3f3bb6793d32f96673b3759074cf865ae245a4454269c2d4ce4b0",
+    "sprites/front/215.png": "df25baf9ea6f41a8125d1ea7099d581ba7bb9cf08816eb43111a108bd528fe20",
+    "sprites/front/216.png": "6c1cccd5d7a91a50b579545802e9e2f33ab235362f026415787a845f8be671fd",
+    "sprites/front/217.png": "9f2d4291a976258ae8d106ccef09f6f2225a48b17bc808154ba19484c350738e",
+    "sprites/front/218.png": "c5d34d76be4bfc97942602d835ef51859c61821519f4fb9a0b4b54ed1a00587c",
+    "sprites/front/219.png": "35db179bb94dd4fcba3d5a3140be2b033607189be36a75edc392ef16baeb64e5",
+    "sprites/front/22.png": "d6eee716cc6a41e9df068cf08f5deeb3e3359d6e5c38c1dc85645a25bfec4b89",
+    "sprites/front/220.png": "a9bac7b3643501e53c77935d5abb2e83ded7eba968095710c65c051883f8f0b9",
+    "sprites/front/221.png": "8772ab66d534564021bfc201699c30bd84b11fcc75ffc7fb7a1bb95a4e87ede8",
+    "sprites/front/222.png": "0a343a429e66e1e18766dd97760f808dbf2f21ccaa5dd4519d668abe8e92ca82",
+    "sprites/front/223.png": "d7e983a7990bc007a789e7361250b07ee711bc8abf3aad5b902ba039e570544c",
+    "sprites/front/224.png": "4259655bb803ee470981d8274ad6d73abad7399b450313d251373a7d59d8a15e",
+    "sprites/front/225.png": "8935e46983dcfceb165c64c666f53d8223c3ff718c36ccfb123225d6ec843312",
+    "sprites/front/226.png": "4e4030c38ba4ebe740d8cd8f084d3710587947aa941d477643f33bd2e47de43e",
+    "sprites/front/227.png": "6dd115778fcf5974b2d098c288be64bc91195a46149d00504bfc56032b6411c3",
+    "sprites/front/228.png": "22c0f4d63c9a906c3153e5b9a0329023ad47b9bcb57b347561cf4cbec36f4130",
+    "sprites/front/229.png": "bbbaa1e9b11a8ddd90198bcd4c27561f41e95659dbe2a50bd1fc3f6d6c0e5b59",
+    "sprites/front/23.png": "92d5eb6b30c9631932d19d36efbdd45c3dee89af38ecf8c18b9720a158c0f9cf",
+    "sprites/front/230.png": "f99605bd0b9617c2fcefeee6830c81ac5789f60129a7edd40dc2213b5fe2eff1",
+    "sprites/front/231.png": "f84aa5cedc9f857f0d418de3815161376b45b3575f47041aed3fe79cd83ca900",
+    "sprites/front/232.png": "8e0d50fdffd0559f9f07c17358266144fc027703945358f6cc59816c2ff02900",
+    "sprites/front/233.png": "59a42bcc1b421c14fc843555d6af4e8c5f6c06198b5bb821617f69e8760aa3b3",
+    "sprites/front/234.png": "a17abefc65f11fe9ed5f9f219ffd442335db0d7886e7fee3c93360c6203390d3",
+    "sprites/front/235.png": "a5bf656a5958c30575680992beabb31227df24ac4fec7bfeb4efa6d99cd74c55",
+    "sprites/front/236.png": "05a018017e6786f08dc8b4da40de4103544f3145d9be2dfed9cfe0a563c2617a",
+    "sprites/front/237.png": "3e358ac65c23dfcdeea00ac7a421d76a7edcd45222fe73f5954544a83a70b8d0",
+    "sprites/front/238.png": "b42c6e8530375877c865a0394e10ec7dae06c7deff5904253b4bbb47c859834e",
+    "sprites/front/239.png": "7ad2543207fa80e974a6462740cfa5a12d4fab467cdbe69286c3b56a63f2bc77",
+    "sprites/front/24.png": "bc7e2f3765edb5f4ff07c4e469e4ec1b457e79afc8cfb8a269ad16e0c5b00019",
+    "sprites/front/240.png": "ba020ddaa6ebe130ed96807ce8a3931e799639272b00348a75e6288514395c12",
+    "sprites/front/241.png": "090bba4e313d608b12eec8ee2def8a2821565312e79c18936fd755988081c258",
+    "sprites/front/242.png": "eebf2d67ebadab3d5e251fd41b500e3835829232af75ddde58dfd5fba79f8fbb",
+    "sprites/front/243.png": "f0c64d337e0a035964c69a1db302f3ad9efcb93c4eb5e0cedfd1de700e811ca6",
+    "sprites/front/244.png": "9c383d3d33ca389f45a7550e27e9d21a46af6dda64b0276750bee321665202d4",
+    "sprites/front/245.png": "44bc616b649a3c5a57711c441523d3abddcaa14361574d38fa5d9cad8d4247d9",
+    "sprites/front/246.png": "3db5dabe76ee64395dc52660e9ad9f3dd4e9ebc74b33757b13aa544e5a607f3c",
+    "sprites/front/247.png": "a59e6df931d83525f01fb11caba12f5a0079cff425d49eab9e6cf8171f19000d",
+    "sprites/front/248.png": "92f4a1aaf82fb405720db5c0826acbc626a450a171a2c5ef533b3c23a09981ea",
+    "sprites/front/249.png": "9e4cf8a68e70df5f4894fcbe1a462d98fbf79bc6a9d6c9f5d58716056bd444af",
+    "sprites/front/25.png": "80d30eb1b9f2a05eb4a216d53034e2a0bb16f2619ec43d281f36d601e5819c2c",
+    "sprites/front/250.png": "820f7733f223f6f93279c48ca93116213ae94a0433f0721e584349b975d14f1b",
+    "sprites/front/251.png": "004fce671894609bdbb92df123e9c3aa87b4a7f0e3e0eefddde264e1d7488202",
+    "sprites/front/252.png": "b11641205ce4de7c97fd3a003ffd93c59407b9f347d9d4abb0c41881bf225233",
+    "sprites/front/253.png": "9ff40ade01ee5b693b5ca9784231fd289f93bcbaa6640809518f048eeee361fb",
+    "sprites/front/254.png": "fb92a03e132e57463976cbb4c28429aad744c569b4fb4a74f7e6486988b60d36",
+    "sprites/front/255.png": "a51086a27e1dbf165311d7a275b1a95a9c5cde8bc6a935669f4d7b5bfc040ac4",
+    "sprites/front/256.png": "b183801cdaf4a0be3abfc20f64d07d97a3c5de4f7fd26ed9afa85652f13a24d5",
+    "sprites/front/257.png": "3b310181ab42b7f7cb13ca6d168d4e82d8f25bf455dc69e3d0414f2138105c6e",
+    "sprites/front/258.png": "27aa6f6a6d376d173109f4c29786ad66bcf2f17bf6a26a45725225652e0cef76",
+    "sprites/front/259.png": "bec1f7592960e701097a494199a00c170527a899e377c11704cb2efdc834a0b6",
+    "sprites/front/26.png": "95fadcfe8222d6b3218cfccd431d3da14cd65ad76be6d34a84f9457d5b237e44",
+    "sprites/front/260.png": "2ffd66c02c1af9a69df1d7db62a929e3dfa8e71a3df4afa4b6df4a1f434a9c4f",
+    "sprites/front/261.png": "982b942d9d6260462f38e284a078fdaf9d6b2cb83d18c63ea53375587b8828c5",
+    "sprites/front/262.png": "740df01d2e2b00ca4d884423015a3e832473261e776db55b91275d692c0fd886",
+    "sprites/front/263.png": "033d894165ed0bafc8998537c70fcee14bd3330258745f6f56175bf65599dfb3",
+    "sprites/front/264.png": "3ffa6b93d0de79c9d9b1139eb399177983fb293400828a499956568cb8d7de5a",
+    "sprites/front/265.png": "424609a5f9d0570c1562c1e8028c581d620080c3c1b976ab1d82539e506f014b",
+    "sprites/front/266.png": "5f9d5bb56f9295f8d46d6053d6a8981e6e1514893a90bb1f3ed1fa30ab8fbce8",
+    "sprites/front/267.png": "5ba58d0c9a8c24c49663c59cbcfc6574257667930734480ea4093545282919c2",
+    "sprites/front/268.png": "392734f8375c4ed7d0483165bd9295eba90afc359457a2215181d720f93f4422",
+    "sprites/front/269.png": "8b4b28f49d9e7de414bb19bf131935d074881546bb04f4eb5738954584b6c453",
+    "sprites/front/27.png": "05a2f476ec44cf1f74524a5580efab7dc7d3f3248c0a546821ffc80aaf141f8f",
+    "sprites/front/270.png": "0507efe246b54cd29c61171034f5948bfd2987b486801ef8f022a63c38ba12e1",
+    "sprites/front/271.png": "93002ba89440b27cda59c7c134d20027ac9629614d1a7e6fe2b19ab0cbbc6a8f",
+    "sprites/front/272.png": "82f07ae1a6bb9d208e90b4b836da1c4ca52f072484068d1b632b926bd74a2345",
+    "sprites/front/273.png": "1d90ee9fbefbfaa9d6b375609b6079bc5b6f8d14838261a48c4ed1293bfa618c",
+    "sprites/front/274.png": "bd8082f6e2e1df668777ecf24133070af74ed3ad031ab882b925de29a13ecb1c",
+    "sprites/front/275.png": "31bb06c81fadaa9d7a3dc60908c642ab34d00163842aa2f8bd8eaac8dc7b10f0",
+    "sprites/front/276.png": "b4581815185582e7d05ef8766f17bdb13c372da9179c2c13b3b6db9a94778f02",
+    "sprites/front/277.png": "a450d795c88215275772cf32e8613cf670916aa740b553d83c0c8b588c083087",
+    "sprites/front/278.png": "959c86d401cb09354710dfe2483089c53ae8d5cb9164591527900238e1b8a391",
+    "sprites/front/279.png": "12d64f19c2dd35dcf21ee65418cee9749139cabc4b3a1b070b3673269e62367d",
+    "sprites/front/28.png": "418c4b6ce14c748f756a168f2311ad38f3b2d1335fd4a11a01f4516d3f2da901",
+    "sprites/front/280.png": "b8a0cc4ff47f7af19b0c68fe139a0396ad50c2d06219897020334665fcf529e7",
+    "sprites/front/281.png": "c5a628df21e09e076dc3e3951e64508378f5461cd9c4826dc293608fc5d1c284",
+    "sprites/front/282.png": "702fbd5d9b7c2c87f4f2e4b276f3d4f8f58f21f924b767d8fac9da10b95e2cea",
+    "sprites/front/283.png": "3dbbdc85441e202fb29141a76dfbaa6c4c112c1dc3733cdf6c743d012d57e09b",
+    "sprites/front/284.png": "9753f1c4ff634641ae425911580daa26645ce0fac57ed2df4e9a1bacf426fc17",
+    "sprites/front/285.png": "ea7e167a97452e9611d09728c0108bc6d1ca2c42a6e5d99fb2c971cf1a1eb8b6",
+    "sprites/front/286.png": "d2721b50d1780d995d66aad031487cc85a8c2f0036defe3f894f77ff19b9f029",
+    "sprites/front/287.png": "f4f39b3074c4415a6dbcc6ebc6e36697e385d1ba2d4ed0f3a830f7680af819cc",
+    "sprites/front/288.png": "bd64b434beb1236343cc8f99eb7641ef61ea7eae5ab2a6da0e18325b1208a1ac",
+    "sprites/front/289.png": "eb2efc79fc51dd493e9b7b23b252b31a9946bb25bda873ce8291dd57e29dc414",
+    "sprites/front/29.png": "6fb8c8ce78edd5b148ad3fbc61cec9c6e6616127c9e7bb79a94e7f0a8b7b8518",
+    "sprites/front/290.png": "c06d4471a603fe4b8be5b0a2ca56a5cce3d353f49c77b13690b91c024b473d8e",
+    "sprites/front/291.png": "2ecb0149e0d88763f79ed219f50f6ba94be8edf6c409b1a901c0217eda02a00e",
+    "sprites/front/292.png": "fae31977a5f6a3733ec3ff07b78113496eb4305a68d8a2f2437bb4e919556e5e",
+    "sprites/front/293.png": "5f9e2ddb018d4aec24c78f1b55a5e7e482e930bafa6b8b9d15c02105d8936824",
+    "sprites/front/294.png": "fdadee09226d356d44daf73ed8f661da194fc40cbb9f31df13cd17c30cb041c4",
+    "sprites/front/295.png": "185a4398ecff97e1f088c6938b4a64bc2b5630044048dfb82e349b72c35d6839",
+    "sprites/front/296.png": "b6d9f8ab08ecde302abfea2a94151af3bf7eefa1e6613fe87a5ed0ce480b3dbe",
+    "sprites/front/297.png": "5922d2694a8707a357d7d768161b7feb89a255c1e00378f88a9734391e634682",
+    "sprites/front/298.png": "a868f1a27f6415a3e91e1cac40161008cc0b65dd48fef6ca4c40a818b21da6de",
+    "sprites/front/299.png": "b9f6e396298a38cbb5689c8b88f93b75fb8d634b1cf40232d7be196af13981e8",
+    "sprites/front/3.png": "f3ed13e1666f67ccf6aef1453d4a3fb0ceb6b6c5769c56f9e46ec4ac021542af",
+    "sprites/front/30.png": "dca43586ab29e98aea8fd5b1ca7e0b66d2969a871c80a125f0feadbb3d90ff09",
+    "sprites/front/300.png": "a7d08619f095e59b2026b432f8a54949551ca3f55298aa8096bf9ae6c624bff9",
+    "sprites/front/301.png": "f2cf34a7e0dd1414c82ad7f09c9c9e997afec47d35c3f59846d4a8c8d3edae48",
+    "sprites/front/302.png": "0580531dc8fb6d289386e4cf9d53d015460eaa2eb31888c20cc1b8df42b34b94",
+    "sprites/front/303.png": "9fba6a7408901606f41d04290c72b41a4e8dda9d20b9ca9afecc1869f18b1348",
+    "sprites/front/304.png": "a2c2046cbe1dbeb849787c7a0e93215a41fa7024c596f63a416b719029c6ddca",
+    "sprites/front/305.png": "e8ef1a67c1d482c893f226a03bda11950a0952b00f1840f8308bb7e1b313ea7c",
+    "sprites/front/306.png": "b6db65b3b1f6ccabb0e1efd91525a3dfe6965fd11d88ed50113bc96d5b949303",
+    "sprites/front/307.png": "124c484e2e8c1fea95999812db64fb639350a2e337300fa082a49833252e4174",
+    "sprites/front/308.png": "363c7071f27ec4ceb0ddd5d09fd8fb665ce013aabe11b632bfcce639473aa566",
+    "sprites/front/309.png": "84b2199df395bb5031ff7a8ba70da3cdd789c984ac55e52891da488939699a96",
+    "sprites/front/31.png": "7ec974e35ff214a65fd30b7ab61954b81450efd5240d5d1c8d06f14e4ad2eee9",
+    "sprites/front/310.png": "505989c11c3626ead06ec3b0060bb50a54a21f147ecc046b2e68c10404c7318b",
+    "sprites/front/311.png": "5adf97b4b8f73cc90164cccdf9abc43d440e07b26192e2f065d73dc6e5d742df",
+    "sprites/front/312.png": "dddfa5bc9150ba03f584aa67f7b2c16d09bacc38c276b26d4c06cde565e6ac0f",
+    "sprites/front/313.png": "b35dcf5abb7793227cd7b73727f86ffbefa038703b8857343e9aa69eb4b70257",
+    "sprites/front/314.png": "e26b3cfbb1ed8b5b4e13fdc431708de4ce58c1fc85a5af1d9fd7aadb41fd37e8",
+    "sprites/front/315.png": "958ed5c7650181a88768e8a2cda55025d86fb83888412202fadd9c5e0d404d89",
+    "sprites/front/316.png": "66b9a3fb23ca868ce456d5b450838f3df5978a7ffc2e85cca7351a85e65e6b97",
+    "sprites/front/317.png": "fe8aeb3d6919570eb682cfefb6a981ffafe27a900886f9437fc9b1f10eeced3b",
+    "sprites/front/318.png": "7af20a544f5f3939af7a50543b93f0774f51eae45c0d0bfc24d37ad805644f2a",
+    "sprites/front/319.png": "dcad0a713e1c74e982d777bd4c2ba8ea035d1db88028da6a736172cee3950026",
+    "sprites/front/32.png": "67778a30a104467b8e69a3c620edbaf65fca377b025ff40e2ddb4189352f56cd",
+    "sprites/front/320.png": "75ea72bd3f5a481627f6508b056d21dbebea84cc5efad0f50270e48276e0d206",
+    "sprites/front/321.png": "6032aae8da4e82c02f48eb6f7dde23f8bd3f17ec090baa1a0e01e31ab7db5a6e",
+    "sprites/front/322.png": "3fea53b428eb1ac44d3e4c9261b19446299f454b79f20649cd3e72644c0db0e3",
+    "sprites/front/323.png": "ff0826e011a95f5cc2bb7358e96d19cf3cb39bfb12b3577e6c4edd984107de00",
+    "sprites/front/324.png": "f679c46f081ce5c4554336e04aa74f4a1539625543ec0f5b9b3c779abce15125",
+    "sprites/front/325.png": "b9d4f9dda56aa0815b3ad2b1d3ef7997f0098fe35b18d2aa9f4736b70162547e",
+    "sprites/front/326.png": "e738b113e72e13b24f7c4321b21193c791bc2e0d9ef427096ba13fa900faec59",
+    "sprites/front/327.png": "cdc03066a99ea7309c56cee6b7ae2ecab6a8ee226d9482fafaaf77cc6a9200a7",
+    "sprites/front/328.png": "619bc5668818009c5b3ea0ebc9f3ab280a7d23662884d43741e0880f632e66d2",
+    "sprites/front/329.png": "9bb8bc831648240945cfe851896e270150b74431097a0f6430b09fedfface000",
+    "sprites/front/33.png": "2b890f83679880db7911acf65b2eeda77a9af6f412357c2791d8febf2fc55ea0",
+    "sprites/front/330.png": "390b8cc274d671c11445f5fd427efbaef5d48c00460c2437aaab41f47e587c43",
+    "sprites/front/331.png": "43ed3596288531ef28faa70c82021966057751411f28bc33499365fd02ca12ed",
+    "sprites/front/332.png": "66522012bd41f9e376854ed88ca6dba51ab7991584f1a8032cf063781b0af288",
+    "sprites/front/333.png": "2e6c1bb6de4bad197c4bab5df47aaf8eb6a080b19fd96ccc27242986272a57f1",
+    "sprites/front/334.png": "8b361606c2a8b3b44b1928778c86e374a6d28b4878a837dd4afd591d28b71592",
+    "sprites/front/335.png": "4229ca9af92c5e5394f031c062c47ec395870d9d8f95664578194e59c3b1969a",
+    "sprites/front/336.png": "4ca03f9cc0f4a2e4c84e752598ffdff664950a8bc5a5c12bede9bea3e6bc4f59",
+    "sprites/front/337.png": "d6112fc26939f88d7cd639c9275b44d7ab39a1f3fab5e44d293c0fd6f42e5d97",
+    "sprites/front/338.png": "c824706d09e79ea6e50ae545bdba2116b58e9dff4b4dec3cfb0fe0ab94c2bee1",
+    "sprites/front/339.png": "8383c70eedd6536fe0da6f2e43a6b08c0539b7604461452a2c597b452c08f562",
+    "sprites/front/34.png": "2189c44e3353585bb275849c4095fef3a8c5582efa54cc2f70aa23a68017e123",
+    "sprites/front/340.png": "6c78fa508818d7326d885984ea33f52c0dc41965de1b5f63150e1ed7d13a19c2",
+    "sprites/front/341.png": "a5ee0c39b8924d6be46ae647fedd65a1ba48b22fe0841c09ff54af8dcd1f5888",
+    "sprites/front/342.png": "8f585a04104f3d91e695a188a53cf07541cbe1a762c4a2dcd631b0361876815f",
+    "sprites/front/343.png": "2eb501cbff58e38fad206415bf405db086fec13b0038e07f4356e4729fe42412",
+    "sprites/front/344.png": "ae50c266de27495539f73593930f929f8e337aba4b183461085440655fec7f85",
+    "sprites/front/345.png": "67749c7778d4dbc6786c3cbb740b137c8ddb469fc28470dc450fda9a3e4471db",
+    "sprites/front/346.png": "d32b6eef29fa3dd36bac1e7bf4f4adf3cf372a51a5268359f39863a0817a1d3c",
+    "sprites/front/347.png": "17e245c60f95d2f29355184088c754cff3f7a708d72fbf32a43f672eda47b17e",
+    "sprites/front/348.png": "63e52340ebbf51dea32e921a5a723ecf2fa8f858277484c61b646a0050813a24",
+    "sprites/front/349.png": "3b53972fc82212454fee6042b037a34a3acecc3cef03a8c3225a1f6e241aecc7",
+    "sprites/front/35.png": "ac0619bb1469083b1e122753c5b7d23e07a7191eba999b32e9667f4a166e0d38",
+    "sprites/front/350.png": "97d8c6e9d7d5766e240f16a811bb15d71b37d5a10d680daacf18763b3f9ab78b",
+    "sprites/front/351.png": "61f43c989a1f941bef4aa1802d2692e4c98a790b1bb98cc9dab2097801285826",
+    "sprites/front/352.png": "ca76d392b7ed87ad4d4382714147953aa0a46d2d8cf6bf07061e4aa8f9c525fd",
+    "sprites/front/353.png": "285f1412565bccc780bfca049b905c81b97883f5127dfc51978e91cb500bf565",
+    "sprites/front/354.png": "b0a44403c62f0d27936b19df0e1e8e469652822da754f0f1720aaec428a4a371",
+    "sprites/front/355.png": "e88da5bd59942db67e978d06203d649756f4e8255ce2fc0c45e827c430c274b2",
+    "sprites/front/356.png": "a7ef10de7bea51e6db55551b5dec4ad335c44ebc8cac20b97a87cbe8d341fa1c",
+    "sprites/front/357.png": "e919ae723a8b410542b9f8d6e30ad31395629fa23afca03caf9e742435124d7e",
+    "sprites/front/358.png": "2b6df8f7331dc11f5ded42db0b5a9a9c40523ccb9ec59844a7b80cc52822d0d7",
+    "sprites/front/359.png": "e08e8fa7c90d52bbc79859342b1c88f353a80eff273a5ce7d3960a6e8374da38",
+    "sprites/front/36.png": "cf394d483b36fe9556e4a862489a2fe64ed01f5702de26c4ada0e91602dadefa",
+    "sprites/front/360.png": "b9b3e0b52758203f5679ce77c0af725e35acd3948ccbd7339316b9d404073cf7",
+    "sprites/front/361.png": "9af7cc95041f6aaeb0fc44c71eec1b1105f2213a4620da9c82f4a436d619b0d1",
+    "sprites/front/362.png": "5a081f3038788c6698a5a31d8653b40987fbe5ceaa5540d3b873b577fbf4a002",
+    "sprites/front/363.png": "947c6a79f823a6b539c43d6ca249f96320fc23e54a1a8d260c77bb8cb8f9d0a2",
+    "sprites/front/364.png": "99690ce6cdf904fbcac52e2f8a8ccb7af548ffe78cf4c1b5f8971ab0ee88a082",
+    "sprites/front/365.png": "dfe2b5b9bf7cd43b23138adb95a9bcc17dc6e575f957cab1d8d62eb71547b0b6",
+    "sprites/front/366.png": "5becc0f06e3650fbdb0e878ee0b5e2c4ed4654c57e19310cefcdf4d636f3767e",
+    "sprites/front/367.png": "7d6ba2b55301ef9f43c4ab750bb79cc27ca59a5f717119e92d9f1b8ca62b6153",
+    "sprites/front/368.png": "caba2dca770c32f1a5078bfb4b543f1b2172b23f2e6246404d0cab3c981716d7",
+    "sprites/front/369.png": "147a425e57d77d8ba0a785919ee951e11e47e50c75e0d13ec682298e7c923aa5",
+    "sprites/front/37.png": "9bae640b947d39623a070d0d7d8e9f3d26ea74b604e681faf20b976e382e11a3",
+    "sprites/front/370.png": "3d43df925bab1e58dbdd09e752b790b7bfc29a49b18fd5e69d9f6e1d3cf8cf67",
+    "sprites/front/371.png": "c09ab349f053ea8b6b816ea482995943b29560e8f976abc4264dae960bd8dff5",
+    "sprites/front/372.png": "5402bf3faab7b3144e610f2f338052fe6ddf26549a9c2a61090863e692f367cd",
+    "sprites/front/373.png": "f94e5ea56b3b232cec2024f5323961eecad77052c65bbf609f86d222d7ee36cb",
+    "sprites/front/374.png": "d18b1a22ef56814ccac13fed1c756fe4372cada6ce0c930be082f862672e66fa",
+    "sprites/front/375.png": "281773514f3576433cc3a663c3a70266450d1bd63d500ccb5e1811acdd62cf2a",
+    "sprites/front/376.png": "66e37aa57015e3589338974aefecb917d674cf210935ce834d9e2fc37591c845",
+    "sprites/front/377.png": "05d025c0e9b665db35c595eec8dcacbcf7daecdb7f52759394e1a92849f7b0fe",
+    "sprites/front/378.png": "a0485f55e07f4a0715e9296861bf860d26837ee40d7031f3fe3368e404d57cc6",
+    "sprites/front/379.png": "6c3e126567550aa2b98a7d5b545d3d9fa0768e1c8a8d4acd9fc854f51764e5d6",
+    "sprites/front/38.png": "b5156cc5c4f2b510115b8c6735cb5fb3e74e6a649e23afeec692185fb0a8d13b",
+    "sprites/front/380.png": "6e33be59482beed60a56aaeaf742d7f64b153d50cb993d217739a6fef9202c6a",
+    "sprites/front/381.png": "f1080a0f167efd28b4eca128e2d084bbe18f95171a5c41981966f58b5ca00be4",
+    "sprites/front/382.png": "02c45c92e404ddb71260dbf6d2110acd96dd3870f618e3d006b4d47e8ee1778d",
+    "sprites/front/383.png": "4a29eaa120446ce65fe424ae641ff96fad9a699f88d0057767d4983a39259243",
+    "sprites/front/384.png": "2377f7a7be0f3fe2f164df5e24511216ab5a5bddc3bb23fd06cd7ae26a060875",
+    "sprites/front/385.png": "75dd2daa393a75e1da8d861b5279332fc0e92d70fa1afadd3ddfb19a37fd1c5a",
+    "sprites/front/386.png": "cd194f62c702a3f7914069334a1e8cd99f39235b04ea989801ff5b6aaa4468e3",
+    "sprites/front/387.png": "b42ab2e44f46f3bbf0934f513129db4e21cd1dfd61a22b4537a52f667e45d1d9",
+    "sprites/front/388.png": "024d933daf7060702d9e1faa3f40c5e3d3ddb87e0499e63fc0da7e8a1ca71f3e",
+    "sprites/front/389.png": "1d4e86ccc4c5726635c3b147c2fcfe6c07c122d493a07c270e02e498528b03e0",
+    "sprites/front/39.png": "1bd0edc862890da037247c6247161a7147628f49b367160458b7cbf7d18d924f",
+    "sprites/front/390.png": "1cb427ff0af7073c9e422983d811e5966b4c0d61ba11822b60555b685cb64cc0",
+    "sprites/front/391.png": "eccc19238a3aa246aeeb9dcf354f146874d1912955fee56b14e2029605f1884d",
+    "sprites/front/392.png": "6665dd7576bb12093a412aea050d16736377f0171344a2b1833fd96f220ced25",
+    "sprites/front/393.png": "adb8ebb111f895a0be76eccfd7ae24b188df3240002e7b0faa226d63fb136896",
+    "sprites/front/394.png": "75e39c4c4e295a0b97099645097a567837b5196364b10781424c9ec287dc9a60",
+    "sprites/front/395.png": "fd8a10fd1b73d06b90f73e6f07d606985c39c42f16f984f82c80f907516923c9",
+    "sprites/front/396.png": "d61597060334f9ec3ad448075ecc35623069573d132fc3f5da49df2999ceae26",
+    "sprites/front/397.png": "c174c498681608df1236bba5a0ff145a75bf37a7b9b960356808b58379230f59",
+    "sprites/front/398.png": "978eb45c6de770423164f26437c34cc4ae6fc09a9b6492c02621546646895ef5",
+    "sprites/front/399.png": "dc3a787ff7c0946ce02065197d9aba51a0d3f2dc227192f084e7ed82a928fdd8",
+    "sprites/front/4.png": "4e943ded73aff00aa8323800481412cf0912649d640f5ad5021e8e1e2b3e77c6",
+    "sprites/front/40.png": "2a9ab642433b66f3776999fdd387b536fed9ee430a743d86c2dff5bda356c3ab",
+    "sprites/front/400.png": "0cea06b9db08a621a9a98d770b950b5f24fa64025e2d38df6ff95ab7d5fdcd72",
+    "sprites/front/401.png": "44488b671f5a66cba8fd8e6242b19a9bead1be7f486de085a210a7d402b44206",
+    "sprites/front/402.png": "22c335a61d98c56a6fefbe2677e101035d6a1575a0c99f9833cbf893deb7b1c5",
+    "sprites/front/403.png": "5e555089bcb6f787e89f3e11e7571196c72db1e68928d5679bae101e26a6e761",
+    "sprites/front/404.png": "3c977b77fd807ef3a0d9cfa14a7790c4f5a7462f936549ad12b6040538a1e76b",
+    "sprites/front/405.png": "37c047405d80fa40c877785fe6047cb3335ddd651eb8e1c875f639215f76befc",
+    "sprites/front/406.png": "4bc0bf3a7efaa9afab058d7a18a5bfbe3758ac8a57cb09c39fa39f9dc66c684e",
+    "sprites/front/407.png": "a0f62469e819874f5c878024c5bd08ac011439bbbef398fea24856331e88c34e",
+    "sprites/front/408.png": "e00c4f59bfe269051547bf607c2f747ddc82238440b663d8c8b48f3deaf2c1ac",
+    "sprites/front/409.png": "71ce523a0893c7e724a8175f6dafcc28dfdf880582691dcf5040aabac469ce83",
+    "sprites/front/41.png": "e861d2a3681cc814eafe4a934e1ee7f37cb5c7e849fb3189b4e65d14d63076be",
+    "sprites/front/410.png": "ca7b7be5c99ebd3e3fb205b642eaca16c3bfa2c6f325526b2b6b8b62d0d855b7",
+    "sprites/front/411.png": "5b558d7b16f0b4670d5946f3fc3edd3ad980159f3833c9ae044126a72c17722a",
+    "sprites/front/412.png": "ee102391f303c2300cfb9f6e814f2fd3b300ec218bdd73d31a8e47520557975f",
+    "sprites/front/413.png": "4f3fef69ef93dc5acb88d06a1ea12a15ae279f0ed95869e984d5e5e4544040a3",
+    "sprites/front/414.png": "d00ec52ffa742ca0e77a5c55e30483664746ca578d39068fe199cc3083f32f51",
+    "sprites/front/415.png": "0851c3e91ac97ba770278a09b5ab87fa938d62b66c3d0368e7ee584a00fd7e70",
+    "sprites/front/416.png": "7ff26fc0dde80a17f9bd1fbacd4ea96126c089590f86d9a25b61658c1e31770f",
+    "sprites/front/417.png": "0834dcfd96b7083b1ff1f1201655e25b828245b561c2fda37c0f66d0f0a5dc7e",
+    "sprites/front/418.png": "a616bdb833111f8e48cc4a9b1616091adddcc55e670dcfb143f9187a9621f449",
+    "sprites/front/419.png": "d77497556f6daf282cf82197e49a3489ad44b912c4484bb2a24f7fec1d51811d",
+    "sprites/front/42.png": "88c392db3abd544163be058f2370a7badbe95b4ea9863a0be9e6f879121dfd6d",
+    "sprites/front/420.png": "818c054f0f4d28df3347539ec9a70ff5c7a01495bc137f060d25152280ad735b",
+    "sprites/front/421.png": "9cd6785a48ad4f9db237ab9d80824daa209d68e2ffec9e9b3fb42cbea08f9ffd",
+    "sprites/front/422.png": "8e8cf55fcc7daf0e622073fa6d74a6852d2125c0e0c1c911f30f7ada6f947ddd",
+    "sprites/front/423.png": "fa2d2ef8c18fa4832cb0361745af6e998b5d46e1d556708d4ab06c40d3a6bf86",
+    "sprites/front/424.png": "2a0738931716a2ace41445fa010c5d815f4b27698289c981328e6b3f69b0a20d",
+    "sprites/front/425.png": "64ce6b1d2fe49d4b9173ff2d78e08359d2c8adbe35085eef7efc2415f9cdede9",
+    "sprites/front/426.png": "c5130eefb3858da52950d8e35742ceae443e8bb729cb7228aa32f32862fdb3d4",
+    "sprites/front/427.png": "12d1688fd8a2074fb38faac339a955c332beba29d3864d94bcd51057d7ee431e",
+    "sprites/front/428.png": "5a5d5ba06f305ef439b2886bdd48125bf997bf420a4655372e3b903075bcf22c",
+    "sprites/front/429.png": "dc921bd452148330efeab31089cdccd15c9609b272cb9a7c631d1ef3913df629",
+    "sprites/front/43.png": "a3a8f5cbae73020b3ed917fe952d7ff55fd25e61deaaf717e5393c0418b13102",
+    "sprites/front/430.png": "267037acadd85c0dd44dddb50097cbfb60c9d121cf6052ec9178816d2d780b6f",
+    "sprites/front/431.png": "675dff614ef1b3b978441007bd1f228174270dd9b7b6a00c728f0342d6040e2d",
+    "sprites/front/432.png": "3cf55141d5d200e24380f8b4c5b568dd9e96aab50441680bbdb2168078bfdd16",
+    "sprites/front/433.png": "da88ac97442c3798c0091f73e90217645d69881078bb73a3b5203c32d56b8273",
+    "sprites/front/434.png": "a26f27affe5a9bcff152556cd8513a618d17625997ed28265ee292ad68f63253",
+    "sprites/front/435.png": "1f6aa89bf8eda8f897664d435c0eb153e9609fad21e7c96a3203a20a1c487a81",
+    "sprites/front/436.png": "aa140a26e100888809d8c7308c7c700c14727d3f0ca2a450e88525674afdecaf",
+    "sprites/front/437.png": "40acb8b718bc22185c40b2d0246b27926a8982d8b47e918380c6d26343fcc58c",
+    "sprites/front/438.png": "49a9ca4f4334b763bd251aa890b01eeb3d0ee7b2829dd38fdf1381c081fd5f66",
+    "sprites/front/439.png": "a945050094b9bba5563083f5c256ad50f5736dec0c9fc7ccb77feed8c6e954e3",
+    "sprites/front/44.png": "9f08c01d9d6e43f554b3c7569b1de409bbbd99149cad5adaccf661851553a930",
+    "sprites/front/440.png": "bb8e75c46f10489e153b304046cd055d054489a0edc0c6bf692f8bc96636356f",
+    "sprites/front/441.png": "747dc8d74f95f7609ef4d28df671db7d54fa041f254e844fbb1ba9725d99eb07",
+    "sprites/front/442.png": "4311b00d96c7f96ad2cbc1c28712c7cf7935d6162efdf03102a4c86e90ef9ee3",
+    "sprites/front/443.png": "7fd6f72eacc9d49b710d879ce1cba243375283c55bcd9d2332d1c8cc7ce6c921",
+    "sprites/front/444.png": "13301daeb6ebfec38089be3fd3111e0905b45e8bbba53aa3c00a34422c1af558",
+    "sprites/front/445.png": "9d27f8854985481789606da367120fd62949f6637ee283e1d5c7d1e52213c476",
+    "sprites/front/446.png": "a1d878701f1dcb1da3bf6ac73fc8c9b658ac7a000c7356c871a25c32d98db967",
+    "sprites/front/447.png": "bc6075adc5f0180410f801f0f661651ec050d36a1077b74d81044a3fc150cb1a",
+    "sprites/front/448.png": "fff5dbfe77213ab49bde7b7062aee3d851a2ecb5ec727596d32d5bff04d6ddf2",
+    "sprites/front/449.png": "9c0b91298c5625cdfbc6cdf363ebc392c2c6e0163b2cfd5a1f10ae571f9a0f05",
+    "sprites/front/45.png": "86ad784843512f16d00e5fdf386e30ee560671c0ced3105ffa4f16d5ac06924a",
+    "sprites/front/450.png": "d8d3f6c316ca38bd7eec489d493773ff7517bd3decb0640c7ce3f66a1694accf",
+    "sprites/front/451.png": "3cf61132aab59793fab47ab99fa23815847894f0fa0a9a59d3903715ebb77308",
+    "sprites/front/452.png": "124085cc8d1e309e006db9f21ade5520fbfd083e2c052854d8cb36a1f5157e60",
+    "sprites/front/453.png": "18f2bd4a0bb196bc46322a84f1a0ee724896ef36041c71316929573e072cb5f1",
+    "sprites/front/454.png": "fed79bc17c217f48136aa01ddfdb240d0996aafc1d64ec9d33499b490667532b",
+    "sprites/front/455.png": "2ecd5fc54ff3f5c3275da6c47a98e0339cc00e60ef7d3a2f9ad284a6bc157ee5",
+    "sprites/front/456.png": "088cafbd83183eb0ef562343cb1aaac323272053e0b96ddf717f6110c57fe445",
+    "sprites/front/457.png": "da7b0fd6e8e33edcb7dc4fd114cc1abae745ec40559458e1d1fd16a533fa719e",
+    "sprites/front/458.png": "54ba2cd5a1a6a70600a605519b3429e11294b4126238cbacbd5f4ebc34a4bbea",
+    "sprites/front/459.png": "35c19ed52a51d2b82ed634ad9de4dd4d31d6de19bbfab7b72d7d7154dbe86860",
+    "sprites/front/46.png": "a8548c96ca61dc710a63e855d31d0d30dbdffe60f223f3a1b594a4d22c7b101d",
+    "sprites/front/460.png": "bd3eeeb640cb09f395e89b2529a7a172d0e7ff9508c7c811f931d2977321d389",
+    "sprites/front/461.png": "7251b50e7d1f45683532d57026e555e0c1da8d3e59975ede11df311fd1318140",
+    "sprites/front/462.png": "98867b5dead25088437d95ec563349e80a18e744d93ad1bb8207d93cb4148962",
+    "sprites/front/463.png": "6982ee9595395cd4945b3ec4efc984d7fc79db4a7b95570204cc282c8821403b",
+    "sprites/front/464.png": "680ec519c7d0ee3900108c2937cdd898e5ffbdec6a70b51862174fdfa6e9849c",
+    "sprites/front/465.png": "eecd5b09ed31df4f11e2d5ced8ba3d7b8e9b1106709984ef6527f458354397a8",
+    "sprites/front/466.png": "ecd00412fbfb0d8a8abf6fd63943aa82837629172189ad8f4ee705c2e121f59d",
+    "sprites/front/467.png": "8aee8c5f2fd5f8e935996a761fae47aaa65b170212c539da57a30a6c2a007a6e",
+    "sprites/front/468.png": "d20acd2f8835d9461b98302ee046ad7491a0ae0c21312bd6505771d706542072",
+    "sprites/front/469.png": "7281fc7624bcf53b2880b6a20afd4817291d2ed67be3f20c3d505cadd158f0b0",
+    "sprites/front/47.png": "3a21895faf72d366966d4dd3d4b210cd69025a9bc24e1eb948962f3998c04920",
+    "sprites/front/470.png": "dc4699891713ce44a6dc4e433ba40075c081675947d9fdebcda37e662438c236",
+    "sprites/front/471.png": "54d2d8cdc5f0ed5d2f5da3c4006e4defa226bdd196e30dd4f54c2dd5321de266",
+    "sprites/front/472.png": "468fee6e6b70a77b8b1e1b0a2bcbabe4a462fc0985fb2e6497f6a9c84c565a0f",
+    "sprites/front/473.png": "fdb4900138b06285b949ae72cffa41b53feaa2d2861c5aa2e6966b1a8d6c013c",
+    "sprites/front/474.png": "aba3ce038691ed6bdc7c7557e51d166be7eb35805eb7246f8fa3da278d2f59c8",
+    "sprites/front/475.png": "3e89a82903bafd7f6e653316f24138bca5c11e8d07ef49ec79f20060893deead",
+    "sprites/front/476.png": "d7aa906917d9727e81d57b715be75ef3865494ef6815db9ab65275b4a8dd212c",
+    "sprites/front/477.png": "12977e53941197dc519a448b0d90ddb5761f91a8864637bee1639cf687b96961",
+    "sprites/front/478.png": "946065a3720384578c3975bece598be57c9310bb9b3ef58e3631841c836b8438",
+    "sprites/front/479.png": "cd5209037083ad8d5af86af199625e9cd59fa7704e296874d4872df2a08e98fa",
+    "sprites/front/48.png": "5dd9019bcfef5351e28100057f60004a79d941b0f7c323b7d5d91a920ae815f7",
+    "sprites/front/480.png": "412f4f971f9dacff01a58645d961c66e89866efeb9ba2f36ac24bc3e7f331273",
+    "sprites/front/481.png": "7e1898bd3461504b9d88e03c10c6ec602f05f413077a4c59801c786f8b95b840",
+    "sprites/front/482.png": "859667784421240ca6b65bfb07c44f7f59cdf06287c6ee8ae0132160ed006973",
+    "sprites/front/483.png": "5be5a2cc5001ddfc9668ce42bb895e57555f4188a6b973a6683745248b80e39a",
+    "sprites/front/484.png": "9747898af471d2c3a7e149517359a45f40d559e3b21f7635ac2859f5859254a1",
+    "sprites/front/485.png": "7839de085584e8d883bf506ec99666f36baaec2f843cfb0164343e4d31cd2242",
+    "sprites/front/486.png": "b8431a634a9ec1f6e9d9f42d83476f61e4088a0772feeaff4228a73d6f7678f1",
+    "sprites/front/487.png": "3cabb5dfe194e833596ea552226c429c923664f7351159edf931f78659c94292",
+    "sprites/front/488.png": "956d8f33efcdb4d8eca39e35702ac1d57209001c43617ddd7cb757273746db32",
+    "sprites/front/489.png": "45fedf60683618ee9b54498886f1209d807fb8ddbda301632f4c1dfd9c3a29a7",
+    "sprites/front/49.png": "96a0a9aeb1ff8968f6256c09f8e0e6ab016e285317de29af22af75062b310ae8",
+    "sprites/front/490.png": "16091bb12aa1b0564175df8301f76b85c83da89dd48a34a8b55dab539d24379b",
+    "sprites/front/491.png": "2357dda903b0513639cb34e46a676b5dbef298e8d4ffdceb8587434c2ed3390a",
+    "sprites/front/492.png": "053ac09877d4cf75e2e7bac22c7122b1f89bfac21f6854a519574849f969ff2c",
+    "sprites/front/493.png": "a2ddf0234354ef5730b504482a9c8c1861f1e557ff43d15ccf078633867d327c",
+    "sprites/front/494.png": "eecbeb34e9cf0a43efca8c6dcd66e6c140ba71606e8c10394008720b6a6bced0",
+    "sprites/front/495.png": "19406f6694bb4ebdaba4c152a982b6a900394cfe9beaa866d7ba7e883b7a6098",
+    "sprites/front/496.png": "b7264569870335bc58cd5ab73eb13993d02ab6481c5e9f8012e974f8d1109d4c",
+    "sprites/front/497.png": "421d1b3658edf174fc90b021ab2f12f5183a25959fd4299ea3a289c2bc3c73b1",
+    "sprites/front/498.png": "bfe1995e97daddd42bcd6125a5e2ae848dccd808077d7bee1b6c5ae1e7f30065",
+    "sprites/front/499.png": "bf2fba10c1dc6e16a7409014affd0dfb8d27688da281b086483493a86754539b",
+    "sprites/front/5.png": "bcde3e81319fa632e1aa953ea3ea07752b7b467f268f3ef8079f23c81b07b1e4",
+    "sprites/front/50.png": "ea2beb66d724155983dc47c4b5d0cebcb5780d7268daaa06274fed7e31c2beb8",
+    "sprites/front/500.png": "233041c17989869c2ae800f95ae21305c9fcf45c6b4607be1dbe529eed7bea36",
+    "sprites/front/501.png": "895731b6910334e5c79f777a4021639df85c7f95ac3e527f0fa64db96ce8d31b",
+    "sprites/front/502.png": "b828a1a6ee0fe87669fb9658d7d6abaf74e13ea31f2b4c0d127a306bc039a4a3",
+    "sprites/front/503.png": "6e9daa7a8003f343f40b765b69f55b500639850d3a3e5e3a4ca533889719b120",
+    "sprites/front/504.png": "2bd53cd2771fc202d49d8441c591b277bf701e73416f4ac0609215b733178e51",
+    "sprites/front/505.png": "6217c14a78cea95e0fc7f37cf6bbb78733a44ef766b01b5fe1cc69db88d47710",
+    "sprites/front/506.png": "7b37bd20d73de8ffe1a9eb2dbb2ca395ce6ae94ba1af92bae477df96d94714f8",
+    "sprites/front/507.png": "fd6bed18ab865da4c97edf04b040d45d3e97d94ebd163b81300f362d66d68b04",
+    "sprites/front/508.png": "5a5e0a7bb859f9b0c6496476804a46b716fa05f97e5a0da4feecadd650cbaf20",
+    "sprites/front/509.png": "3ac70aebdfc334f2ef73239422f154a45ed3cd07a19fe2bd05940d7c42ce969f",
+    "sprites/front/51.png": "7d0d4439f30acc3206ae9eee72ee490a7dec544d603e57172cd8a822449fd282",
+    "sprites/front/510.png": "033c0fd60c9555d3bb8b531b47d345a1767a0da3aa104dfbeac0d5c713f7e50a",
+    "sprites/front/511.png": "bc15b24fd58a4603742d7969a0b752988ece0322427fe0a7feb6128aed96c6c5",
+    "sprites/front/512.png": "53e57f631a424d1b24341a7aadd24dcdcfb22da66526de46ac7b3552dd8e404b",
+    "sprites/front/513.png": "a397bb5eb2afd220083c1400a632c7ef2c0238fc2d0bc87a17135fb19cad56e7",
+    "sprites/front/514.png": "e04811fc8ae2a3fef9ed010abd648eb597284fa64f1e82f852b3cc5b7d093430",
+    "sprites/front/515.png": "aeac23eab8a2cfd517c75d5add548b1ba811d0da9cc18ca4976d91def3e7b8db",
+    "sprites/front/516.png": "76d2eb7e78cb9b859afab7128eb368ffb0babd20a82ad403b07ffcab5bb1e757",
+    "sprites/front/517.png": "b5d4cd67f46972ad7aebc0b75b78c8916cca0672ff458bd40efd2f4e4b5f3f0c",
+    "sprites/front/518.png": "d3a22233d179e590bdca57cfd965e2ff5d064f1f258eddc575417fce200d13f6",
+    "sprites/front/519.png": "e13caaaa9874bcdc6e88c2c7901b6f8b937636adeca9a7599f651dffa0bdd71a",
+    "sprites/front/52.png": "66f194ccca113647d606bc3a601958979a7220ad033c6db79ab0da18de37c93c",
+    "sprites/front/520.png": "ed66eed2a535c501a4b4ebaaa2834c7682dd473c448ae39079660fc480f9be62",
+    "sprites/front/521.png": "3c2e3ce67bfffa1ff8c64991adfefc864e0162b43c126f26fe2735b57865e369",
+    "sprites/front/522.png": "44b1de17a79c492637eb75f13004908118699097bcd2c35b32635c1bdfddce90",
+    "sprites/front/523.png": "d4d893871a5cd055fdf06de3890a2526782d3ea6e691a3a3f62febc911d90e45",
+    "sprites/front/524.png": "b95c8b72b6ec94b470c1ac1b8e55b7147854c4c9ff4c17c6c386435779ecd1bd",
+    "sprites/front/525.png": "b44b4ce523c6e0048ed07ca5aeabb5f215a79698e765cc86a313f0985b239e5c",
+    "sprites/front/526.png": "3b2cfdcb219a6b5630ac80bfb69e94e68ef82a3060f08235c918e26c8d15e355",
+    "sprites/front/527.png": "e8c602751f8cac1a6d77850b11e3f24d1055d14d148aab6c001799fee49c3eb5",
+    "sprites/front/528.png": "d9d95de5649445332072eb2d39abdcfd431e94b3d6d002abf6a6fc32328bd3c2",
+    "sprites/front/529.png": "daeefe1b4718d7b224149895065d62e578e78ce3be5f73294d90faaef878064f",
+    "sprites/front/53.png": "8436b3e48656bc2a4f2c4a091fd9fb49d311dfb9b29ec1a023876ffd5b2069b2",
+    "sprites/front/530.png": "33e75c9f0ccc5f11033476ee2868aa469b11c0956271a80012150bf338d41f31",
+    "sprites/front/531.png": "4a091ae8eb3d9fad6b7c1e7c1076c93c15c6b6673672bdebc7472e653896acd0",
+    "sprites/front/532.png": "ef0b1326a6d2998dcbd8c9d97b74cf1a9253ffa2aa91c447ee89cb41288e2fcd",
+    "sprites/front/533.png": "23e87bb71adac587d4d8b92b644f5873ec2765e4c209369efb3b43da7dddcd27",
+    "sprites/front/534.png": "e1b6607ae1af6ac4b76978197cce0824e80474f57b76267a9cd6aa8f2039dc3f",
+    "sprites/front/535.png": "743970d75d4316f9d8ba0ac555e33ed854c4837634f178581b92beaf79575750",
+    "sprites/front/536.png": "5191d7a9f1135db669aa4b4537bc4ddc2d1d937e5164c6f75f56d5c20318a9be",
+    "sprites/front/537.png": "db94ff563350d4291a47521b5420f7f54090feef8ce4e4a83a17477da4ecad11",
+    "sprites/front/538.png": "c1915927323dee921cc9dccad20ec3c46c9226846572ee105a7e84cfdbed5af9",
+    "sprites/front/539.png": "6fc1af06e0e3197d1ef1a5ba67051228a090596271e26d638b6230616c38c1f2",
+    "sprites/front/54.png": "c6cee8266a57cb24657c8230b5f43bc22872b185c871b3ccf66cae8e52da0952",
+    "sprites/front/540.png": "3994d8f898143f1026d1d2a63a4bb7d8db14b931e36bde1cbe710452974994da",
+    "sprites/front/541.png": "3c04d40a532f76f9c1f3ac870d8858df6b4911244b2711cf07cc05a91685460a",
+    "sprites/front/542.png": "8146d18f096917997639664f1134dfc103a7aa1ec7c76ef77bb20e66ea2aaf49",
+    "sprites/front/543.png": "03e48859a7e02f254b68567a9367dbf1b3f3584b35350d08f773fa1406906a07",
+    "sprites/front/544.png": "fea6db7939467ced17a6264e334fc3bd75d79122c054302810eebfcc41f6de66",
+    "sprites/front/545.png": "7914d74a339ea03b4a26d5be0cc6b4ad60d76d93e000446e77d09accfdd9d4c6",
+    "sprites/front/546.png": "f5697ee85fd823e545dfdee1fed68b0f0cd8693c60dce8c8b0f6363c02690142",
+    "sprites/front/547.png": "be90cc59b35682cd41b078ef8ae9d3c982d3590a4df42a9976f465f072528cec",
+    "sprites/front/548.png": "3dc344776acca04786b31c0ab4d242a75b8b8fbef7e6ae1f265ded5f089be24e",
+    "sprites/front/549.png": "0bde2be0af161a54d37828f2df84fbe16b24a28e8a560d9793d686f7dc72edda",
+    "sprites/front/55.png": "4c1bd77d137b89bbda60aae4ab07ac1474681d130f6c7ebe85f8358b99a51bc5",
+    "sprites/front/550.png": "325064725dfc981cf9cd707c1a780697ebf01960bb8addf106568ca1cfa1892a",
+    "sprites/front/551.png": "6694ad40528bbe9e4372091425efd47b7bd2d9da1c1873ddf42e1dde32361410",
+    "sprites/front/552.png": "cb4ba4271cce93f9c24f6ff1845228da991f46cd788d945b96e3865c77c645e7",
+    "sprites/front/553.png": "9da863614d6ce956bc8887269a9c6d83673e2d84b5417476cded63b83a528fc3",
+    "sprites/front/554.png": "008187d07f8bb35de84cdfdc4685c738131638c2c665a07c7e690261f1c2a743",
+    "sprites/front/555.png": "a66a443fe69b34100d28779e264e9c10cc192358afc0003afe4af4b13c8e2fd4",
+    "sprites/front/556.png": "46ed743d236ee0c65fab2316302e896d338db97effd0df3e243cdd51bcabef10",
+    "sprites/front/557.png": "3cdd30f86489d059bef4cbd10eb511a1e1e04974aa5a40ad9074f88590fcd3f4",
+    "sprites/front/558.png": "b7f4074e5dc0e9400624dcf968c5ad41c21a014a785dab44428dc27d441fcddf",
+    "sprites/front/559.png": "4719721bba878bce1dc7dcbb98a92df5f502813ee79c86679f65d76cf4dfc5c7",
+    "sprites/front/56.png": "2a4cb4ef1ea6e9509814e1643c354feab1d61a9bdf73ad9b674007b8edbec7cf",
+    "sprites/front/560.png": "bf2a8f7b9b5ff8e8f49e5514151d7ff51b665d9526149d28fa9c0e0f829cc65a",
+    "sprites/front/561.png": "9c7a23df50edaf4b16e3fe34c96e4bfb02b1ed95ec81e97bf38940e5241c4afc",
+    "sprites/front/562.png": "78ab97f18015021c1724f9cce0fb6f572cac42347c641ddc1cb942c9c483f259",
+    "sprites/front/563.png": "bd0fef2da3a9ecae6961442b7f23f6db5d1d96e8c24499bcfc730ac6b296a026",
+    "sprites/front/564.png": "9ae16648ae201783bc03623af9710b793126f95486a5f4145c771a266d756a31",
+    "sprites/front/565.png": "31c8df4a0eddcf53b675ca955eb855d77eb839b854859b190d239c8fda24fb7c",
+    "sprites/front/566.png": "35f348be2eebf43335b7992582dcd8818bd6dc600aa4921468160c9d9791dee6",
+    "sprites/front/567.png": "26186447a9d06ec76ecd0f0219ab2a031067ebea13889dd672ef16b8ca9d3cd2",
+    "sprites/front/568.png": "fb86b59cad1e6cc4e4044ab0657ae1135eb1a42b7f40cbe966ec92a847dc9d59",
+    "sprites/front/569.png": "48477f0b138b440dd5bfd7146b6a99c4b37f7c07ded1bfbbe9c11f3fa0238284",
+    "sprites/front/57.png": "64e26a7a6cbee03764ec0deca41af2c9c17812d2969248f73096c53606f63c98",
+    "sprites/front/570.png": "202d8d5868a7d47ae74ecf2750561c18a77b72c719b8cf4c0766aae33efe3dde",
+    "sprites/front/571.png": "87bd86cfb37036ba1df374be526049c05c58bb68461c8e3c0369216047384017",
+    "sprites/front/572.png": "8d87f387ea3efcb3feabf1908b2d48b8bdb3a07b904f62f27944e7e2e5bbf541",
+    "sprites/front/573.png": "1d97da9ead49fa2b29f57f0d6dcf51d15a1bf9f42abd8abf8a2fc24c1be20c0f",
+    "sprites/front/574.png": "802dee1f2b107013ad7d6d789a8fb7e43d43e9f9ae6c12f3f9ade01341f5a792",
+    "sprites/front/575.png": "167fe660576117bb936aa82273dad7f0f06ca80d52cac4bde57dcff49fcb52ac",
+    "sprites/front/576.png": "efd049ee96d5bc883a8d718393fbd1cb6ef50845a91cf1e8d34beb276d45a853",
+    "sprites/front/577.png": "344fef5e3cbdab7aa5349634a8799c598f25ea3518907dd4e807072374908cf9",
+    "sprites/front/578.png": "a53f59b3936f507145989e7859a11e36fae3835b94b939ea68e3f3522dec93fa",
+    "sprites/front/579.png": "04a015c366d5653b1dd5bc6b622112c78485d08f0052e552032f8e2c5180a500",
+    "sprites/front/58.png": "59fd8c6642feadf9ec48d688679a53043731242d3fabf9adf6692e7c0cc287e7",
+    "sprites/front/580.png": "fcaf3d9adba01a7d0db4bd43953cdc890ffb1e8e57ba96e1d4eba971506c81f7",
+    "sprites/front/581.png": "af43db7b877accc5df030121211e081ada724f594638a38a8db8373bc10c5476",
+    "sprites/front/582.png": "95eba44ec6b302416d0f96e2f0ab0c4fb3b5ff2747956470e88be03056809465",
+    "sprites/front/583.png": "4dc4872964e66d2f8cfcd05ebb2e552853111f99639fb8df52db151d2e946cec",
+    "sprites/front/584.png": "2a1896d6a2d6c27b92de23967485a8dd3160c143c7093ec92bd9b4566816ffba",
+    "sprites/front/585.png": "ae05281d057175bb311cd4b907f0bcb3d00b14e9d2949eba674412a51b3cf767",
+    "sprites/front/586.png": "d908e5e81f96046ef60d573c8e3bc10c874776092368b8376e8fef3fdb92a389",
+    "sprites/front/587.png": "8bb26be6ad7e0480c6c9c5ecc38a432190908bb5d320511671557f9a31235ec2",
+    "sprites/front/588.png": "7a855f2231ba8f46cc5facab3cfbac61505f34052354848740028448c0452a78",
+    "sprites/front/589.png": "4ab77487aa0e06a007b258cb48528b320762516c6235df527a1f9ab9f02a13d0",
+    "sprites/front/59.png": "4e4ee7f1f2417f9cb14094cc2acabc5705d94be3ff1ca26c34dbcad18df1d55f",
+    "sprites/front/590.png": "52da3f4a72a5bc6a38e1fd28c224dde308e6fd23375dd27b27b55147e70a65d7",
+    "sprites/front/591.png": "8b824d04c876fe0ea242040d0a35820201d0c410c6052eab52a7506ec0c60d27",
+    "sprites/front/592.png": "7be0d3149c8e3664645c39c7a0dc9978cc925135428f0075c12ded425aebdb92",
+    "sprites/front/593.png": "0cc9fc3304a46926f2cc99c53a845dbc2f39232913efe0d83ed4fadfc7de90dc",
+    "sprites/front/594.png": "8a5e15a8109390c808a50e4d1c718f7694ef4613dccb5c42e925a3c0d9d4011a",
+    "sprites/front/595.png": "20b9619204897ec9388a68105960408284975cdbbd1ce8d9723b26793c86b6f9",
+    "sprites/front/596.png": "c891b6a69d62c8440211ee3b90ea9b6242dcadc8051ce8806c1a88cf06989eff",
+    "sprites/front/597.png": "feacf2b6f89846728836194cadcf6db9e506d312244e2509e32e644fc32cd402",
+    "sprites/front/598.png": "869f7ec9cd8515812adbdd0b285fe4cf9a2372b7e011a894b207a0a2a79c726e",
+    "sprites/front/599.png": "8b6a0f73a63b681e7f5e1cb9a40564e8e3ad9609f28c84fe281225e958ebdebe",
+    "sprites/front/6.png": "53358b7e8be91014bd18285862bd56c0549b5d23af175deb59f0e6f6339c878f",
+    "sprites/front/60.png": "ba108c8e41d3883e7c6065bffafa300277983f57fc1e70cece39124535a106b4",
+    "sprites/front/600.png": "204ae2eeb4f224b7536dc2bad613883189a52762a43a28115fae2c64de429be9",
+    "sprites/front/601.png": "2b8e0a6b538271a06f945d0b5df073fc8d3e48b8d5a94df66189b070be39d6b6",
+    "sprites/front/602.png": "c3a6bb630f79bf38d4331acc873c79c4596ae9c50ca0031b64bb52bdcd438cc4",
+    "sprites/front/603.png": "e6e5fdc2fe3b01eb3b0c977a8e3f052789bf91649cb32309ee2ae085e9a44960",
+    "sprites/front/604.png": "109ef4511cb5283e03e2b4a44ec0c697723b904563a1a4fb052f178df9d8b3a9",
+    "sprites/front/605.png": "06eaf7708af95e985e030a3b1face374961868f4942258490b84d2430c2a9cc9",
+    "sprites/front/606.png": "cb07088bc64739654f39d74b16092a0414472e111a1c61e7fbc8bd99c2e144b7",
+    "sprites/front/607.png": "b6cdf4ea364bec06f3a8041c677f088937f723e61937f1fb9c12be8c3b24d402",
+    "sprites/front/608.png": "9bb40474a8526edeb0a8a4b3280eeb6f3fbc245bea52e01ed9168f5407b837b5",
+    "sprites/front/609.png": "32ad9ca97bae7d50d45b8f420187391a0237e79a9c199285026f734f8af28a7c",
+    "sprites/front/61.png": "cb521606eb5ece4139dde6a26c8b3212f13ae02418ce38b2410a1f77e1f894cf",
+    "sprites/front/610.png": "d6d8dfd7937798e5916272f723055ea2c1076a08d0ad6b8b6d7b765ec1fb2b2a",
+    "sprites/front/611.png": "499c6dcdca74fd78408b756c26cc82c51d58cbd8ffe32ff1a948fefaa23266d7",
+    "sprites/front/612.png": "ea2bc0ef81e7c3f0059886f8696dd60fdd41b4a9011a43c41a10cbafb8f5b7ce",
+    "sprites/front/613.png": "ce601161a1f880dbdc9dedb14e12f5567e8b1c4a1e895139c2310e87b4edafa9",
+    "sprites/front/614.png": "34a1509d482689833bbac5d957a7659ebeed14bfabe666aa2abc1cb2a726ca48",
+    "sprites/front/615.png": "66422387945cb1481cd0eccf17de196c2822f8b32b083a214b1bc6454a2b2046",
+    "sprites/front/616.png": "4e0119a3d3c43c30a91098723514b3a2fe9893496502e380e8db81e14ae9971f",
+    "sprites/front/617.png": "32cb975ff84f678c03d4f3ffd69904a7a040c101721bff33b49833ddd2804d85",
+    "sprites/front/618.png": "e156bbb19d4dcbf926bec7dd6a69be58276fb362575939138f11aa754a51852d",
+    "sprites/front/619.png": "a619eff067e7fea3ca0ae59e9667ba8844c85acdb4d99fbba63be4d1d2ad2fc2",
+    "sprites/front/62.png": "e58a967b08304fa0d891490c27427402dbf7d5d1afc5849c43d101ab4f35ca1e",
+    "sprites/front/620.png": "fdde3c97aa3195305fda3db0717b5571f619e85ae036006d1c47188ce831524c",
+    "sprites/front/621.png": "3d9890d00c264c5b695787f9cb44cb39828783ca739695739ef12162a9b00146",
+    "sprites/front/622.png": "45cd9d246a7f0d1afe1c52cafe8fc7a80a843e2d5cb9f10695e185031e32a664",
+    "sprites/front/623.png": "1125e492a843cf04cd1da2d6fed271322dbca7a10cc36d32979129527076afc3",
+    "sprites/front/624.png": "43682888bc742393150e4941ab6442d88a07b3895d65f5fd33b61da8540d757e",
+    "sprites/front/625.png": "c815492417371c0109122842a16eb34ce4604a3af56613bb5e2fe98cab889fe3",
+    "sprites/front/626.png": "5b005fb730fab7fd1f7b4e91d6ba9d56f405419f763603cd8ee5b9ac6caacb5c",
+    "sprites/front/627.png": "f5f6a1d91e594bc7f103af2619be0c0030cc2cbb4744537ce27e5bd9204c2ce0",
+    "sprites/front/628.png": "9f09d1300fb649c919bcc986434d6f1495dfcb129e42988ca89de79ba0b736b2",
+    "sprites/front/629.png": "988174262ea61a7b600c96ba684813dba4a5179f9a264f01cb2d4f56eed555e5",
+    "sprites/front/63.png": "d91f4cdc796462b6dcb019fb3428d53a383353d403a61d0d4029181d57554dfd",
+    "sprites/front/630.png": "21d88519f7e13ded963cf583ba70ac3d3bfeb51856e1f23c549201f71496c991",
+    "sprites/front/631.png": "17bcda37c34726993a7941bb13c6e81cbf2e4ee83b8c50ea9e791a342aa0f7bb",
+    "sprites/front/632.png": "122b06aa228f08e319eb8d2290f40d1fe329cb118afad3cfb6bda5b477925f47",
+    "sprites/front/633.png": "98f039c13c25090174b0edaf80ddeb4862c86ca691e1d8819d5feb2f8edb2817",
+    "sprites/front/634.png": "e7551e6450c94df7bd2667a75a74d8de7f5b62aae082e9d56e547552b20b7f42",
+    "sprites/front/635.png": "2307eb6cfa64b5bc591719fb95e56fa5f0718c8868369c954894a2f1785d8fb5",
+    "sprites/front/636.png": "657ba1701fd490399742800d4dd5f642818de2bcb8378c4f5eb96f6fd7af00d1",
+    "sprites/front/637.png": "974c7eeddd9efbbe9a82ff6b82e8165fa92ae654f796c145f29025cb4cefe378",
+    "sprites/front/638.png": "35201010db8b09e1264a650ac5adf982e1fbabf263ee509e7dfda7e99a70e4e1",
+    "sprites/front/639.png": "232b8604bf53f32c5957f8f6a39c2941a03949ac26028bb7c8cb6c1feb07f987",
+    "sprites/front/64.png": "30d93e35f62fda2e8a9ed9dff8d9ec3910db03e15681fa5553b1b97e29cb14ee",
+    "sprites/front/640.png": "6960381aa53e54afdd130eae76baf50610891f35cf0ca9b9efa4ada7767bd418",
+    "sprites/front/641.png": "58bba438eca62fd65cb9fe9e523eabc96703b77a32f21ac01f4e21871ca6d745",
+    "sprites/front/642.png": "3267db82996f1ed9403e9f5795d1a7d384fca3a5d13a744cd8821ad6d1d256a9",
+    "sprites/front/643.png": "c45da257df77e015ca964221066c34129268ad578eb9e288778962dd1c711bc7",
+    "sprites/front/644.png": "52097cba8e0bd8e1889e72802cd11c6f0e1a6f568e9150b8b1c26c21dd39cb12",
+    "sprites/front/645.png": "9708fb769581a3ad61773f8aab1b21a01ec0994087fa6e00485ee1092d4ed5dd",
+    "sprites/front/646.png": "16b05a5420407f3d5aed368b1c9e69d5bc1b164bd820bab7e647c645cbe36647",
+    "sprites/front/647.png": "8b25f83661d114de0af7d7fb4e8adfe5bf57270b100e4208ee01cbdf95275474",
+    "sprites/front/648.png": "683048f2e597397bb2f5cc98c799c3775880d3d56efb9f28db08b4122c895615",
+    "sprites/front/649.png": "4b640c29b869797ec07c1fbf64256b08d405bfde33d411b8e39fca2a148e7a22",
+    "sprites/front/65.png": "752cdf98d00200922871829e25fab2c8ac7af0521c9613b149d61310dc713597",
+    "sprites/front/66.png": "2456b1a2888f23bb942ed3d08cb2d6ab89a8806bbdc42e5a91557d9dd9356272",
+    "sprites/front/67.png": "c205f151b64a026d78928594112c66b1ad1d1e6164720dcb0d9eee09c09dc537",
+    "sprites/front/68.png": "fe5078d878410cfb2490c773b2ab879c87e35e890d8198ea5117019f1e41d747",
+    "sprites/front/69.png": "ede5bad5bc070fe1373224ba79e1d282b2163477c7c8c25bafe6ceecc69150c7",
+    "sprites/front/7.png": "1309dd0971ab7c5cd1699fa6ead8b00c9d8fa7f39e09313e697b3d31527f0517",
+    "sprites/front/70.png": "b1429f90a35e608f088e18220743955ce8e296ed4bd5c830fa831bb4e1e48ee2",
+    "sprites/front/71.png": "e1c03238814f6dc010f8c28bc7f61a12b5a04ec9af42f0926646ae715b5402da",
+    "sprites/front/72.png": "15a020de2875ad2ce53961807ea662dd3f4f04fc45ee9630d9c2019e2e40a439",
+    "sprites/front/73.png": "6fd0ce9b4abc247b8bebc7bbbad93748996285aae8d58dc8da610ae49e88fadd",
+    "sprites/front/74.png": "708b807b310802c460b9b70fa69f6c7ce3f10eeab7c467ff54e8ff0d0b01fcdd",
+    "sprites/front/75.png": "58920694b2313b2e33002b4f616a6e9f196319cddfbbd80438dafc95fbfad5e9",
+    "sprites/front/76.png": "068a5547fdaa24c87b84144baad7bb8a6da6ea8065de2f3eeb252ea8bc415250",
+    "sprites/front/77.png": "90400ee44ccb5660a7f2e96570ed119b9712a046bdcb77512e896ae98a8776d6",
+    "sprites/front/78.png": "5aa6e1b023857bfe0e62313490153f2d1960373ed1d1d765f45d9e3b986f222b",
+    "sprites/front/79.png": "8cedb26c8118cf89f0b6825ae11afe6f882c48d794461a52e64a13a5b08793a5",
+    "sprites/front/8.png": "b134db468e452916048b96f574d7a2342b401ddb67c061473a88d92e78943f48",
+    "sprites/front/80.png": "d50566a2e9936c3c64e04ea9b3a2b9d7738a98b12ff7192ed2da376ba3c461a4",
+    "sprites/front/81.png": "3ade4f95ee99ce8a84afdb1ca46541a4caa2533e3e198a78fbad95a834b23afd",
+    "sprites/front/82.png": "620ebad92ba42e48f85a7c0dc1191883094e6c19f31868e26b6c3b7e05eec3ef",
+    "sprites/front/83.png": "3d939e7b10339634cc5e6914a619c1802b8e36f83baaf156507f7e63bc81110e",
+    "sprites/front/84.png": "9975156df4dfafbf94682521c62e6f7cf807a28fee1a5059985375e70647222e",
+    "sprites/front/85.png": "f7a5e743bd86cdd02d7342b032820368c31d93f0862e8041b2255dc93043cb55",
+    "sprites/front/86.png": "fe5c199b062dfc67f05bf0af5a3b4378162754a8000688dbf1246fcc4faf8add",
+    "sprites/front/87.png": "a93c6b82440e9c066fa6ed77f75d4affea75efa66e0d739a65388cdc72e7bd7d",
+    "sprites/front/88.png": "03c72d7e56a3d0c1ac1eb0a319a23ffc521cf8e62751539aef982251b30066a5",
+    "sprites/front/89.png": "2accd82231cf35bf9c5c393aa140831f6c1bd2844ce1eaa6bb30fcce4e2a35ee",
+    "sprites/front/9.png": "440579ff6026385631d7fe17377e5e58da3f0088531afffb527fbb8c3936dc34",
+    "sprites/front/90.png": "96b68448c1541873a87e06ca71cb0b8a6231ebc1464284022939070c564256d4",
+    "sprites/front/91.png": "651f89d949275a7f1239d8b259b8c05307b7a885b4a0efb089bc39c2daa0284d",
+    "sprites/front/92.png": "eaed759213fab01f32b8814d7a2ae8e12ce5d8501001888ad8315da3286dfe3c",
+    "sprites/front/93.png": "8f0a50e396bb5e0a975afa8a7beb84f1b58544e7acc4c38dad34bf679b755617",
+    "sprites/front/94.png": "00ad4a589f9fc1a88f77dcd512477e2e124ec4030b01d8e786700fad14d38ead",
+    "sprites/front/95.png": "85b38372ca190f64c8d562a69a50c444d116e8f01d3f19891d66df11d8977ae3",
+    "sprites/front/96.png": "85122732b566156c32676ec35c74f19c5a048677ac976eb098eac0efdabe924b",
+    "sprites/front/97.png": "d7f4142e03fcd8bbfb80859e404996f8247e91a962afcf7c6b3ce4b3a489375f",
+    "sprites/front/98.png": "762668719496421194a8d76c3964984d63e42d4ff061fe85894922a15e8bca5b",
+    "sprites/front/99.png": "4a85b15721776767b4fea5b495d9bb74214cb8589615b9bc4cb866812f0b1107"
+  },
+  "fonts": "0eb7e7be6f65e356cfffd0de8caf3e74e4e9437c",
+  "portraits": {
+    "back": {
+      "1": [
+        31,
+        33,
+        32,
+        30
+      ],
+      "10": [
+        29,
+        33,
+        33,
+        34
+      ],
+      "100": [
+        33,
+        33,
+        30,
+        30
+      ],
+      "101": [
+        26,
+        25,
+        44,
+        46
+      ],
+      "102": [
+        22,
+        33,
+        53,
+        33
+      ],
+      "103": [
+        16,
+        12,
+        63,
+        70
+      ],
+      "104": [
+        27,
+        28,
+        43,
+        39
+      ],
+      "105": [
+        20,
+        20,
+        55,
+        49
+      ],
+      "106": [
+        21,
+        15,
+        54,
+        66
+      ],
+      "107": [
+        24,
+        19,
+        44,
+        56
+      ],
+      "108": [
+        19,
+        24,
+        59,
+        53
+      ],
+      "109": [
+        16,
+        21,
+        65,
+        53
+      ],
+      "11": [
+        30,
+        26,
+        32,
+        43
+      ],
+      "110": [
+        6,
+        12,
+        80,
+        63
+      ],
+      "111": [
+        17,
+        23,
+        69,
+        54
+      ],
+      "112": [
+        11,
+        17,
+        75,
+        62
+      ],
+      "113": [
+        23,
+        27,
+        51,
+        44
+      ],
+      "114": [
+        24,
+        28,
+        47,
+        41
+      ],
+      "115": [
+        14,
+        19,
+        64,
+        65
+      ],
+      "116": [
+        32,
+        32,
+        31,
+        32
+      ],
+      "117": [
+        18,
+        23,
+        55,
+        47
+      ],
+      "118": [
+        17,
+        33,
+        62,
+        37
+      ],
+      "119": [
+        1,
+        16,
+        75,
+        56
+      ],
+      "12": [
+        19,
+        22,
+        58,
+        51
+      ],
+      "120": [
+        26,
+        25,
+        40,
+        44
+      ],
+      "121": [
+        22,
+        21,
+        52,
+        54
+      ],
+      "122": [
+        22,
+        23,
+        54,
+        51
+      ],
+      "123": [
+        20,
+        17,
+        62,
+        62
+      ],
+      "124": [
+        26,
+        24,
+        56,
+        53
+      ],
+      "125": [
+        14,
+        19,
+        62,
+        59
+      ],
+      "126": [
+        17,
+        18,
+        61,
+        59
+      ],
+      "127": [
+        14,
+        18,
+        69,
+        61
+      ],
+      "128": [
+        14,
+        24,
+        66,
+        53
+      ],
+      "129": [
+        24,
+        24,
+        51,
+        50
+      ],
+      "13": [
+        27,
+        27,
+        36,
+        38
+      ],
+      "130": [
+        3,
+        7,
+        91,
+        77
+      ],
+      "131": [
+        11,
+        12,
+        75,
+        71
+      ],
+      "132": [
+        30,
+        33,
+        36,
+        29
+      ],
+      "133": [
+        28,
+        25,
+        36,
+        47
+      ],
+      "134": [
+        26,
+        20,
+        46,
+        54
+      ],
+      "135": [
+        22,
+        23,
+        46,
+        48
+      ],
+      "136": [
+        21,
+        25,
+        54,
+        47
+      ],
+      "137": [
+        27,
+        30,
+        43,
+        38
+      ],
+      "138": [
+        29,
+        31,
+        38,
+        34
+      ],
+      "139": [
+        25,
+        23,
+        54,
+        50
+      ],
+      "14": [
+        37,
+        29,
+        21,
+        39
+      ],
+      "140": [
+        29,
+        33,
+        33,
+        32
+      ],
+      "141": [
+        14,
+        21,
+        66,
+        55
+      ],
+      "142": [
+        9,
+        15,
+        79,
+        67
+      ],
+      "143": [
+        16,
+        16,
+        63,
+        63
+      ],
+      "144": [
+        9,
+        13,
+        78,
+        78
+      ],
+      "145": [
+        9,
+        21,
+        79,
+        61
+      ],
+      "146": [
+        0,
+        18,
+        96,
+        61
+      ],
+      "147": [
+        24,
+        26,
+        40,
+        46
+      ],
+      "148": [
+        14,
+        14,
+        57,
+        66
+      ],
+      "149": [
+        10,
+        4,
+        69,
+        80
+      ],
+      "15": [
+        20,
+        19,
+        60,
+        59
+      ],
+      "150": [
+        10,
+        16,
+        69,
+        65
+      ],
+      "151": [
+        24,
+        26,
+        48,
+        44
+      ],
+      "16": [
+        28,
+        26,
+        40,
+        40
+      ],
+      "17": [
+        11,
+        10,
+        75,
+        77
+      ],
+      "18": [
+        14,
+        14,
+        63,
+        66
+      ],
+      "19": [
+        23,
+        24,
+        48,
+        42
+      ],
+      "2": [
+        19,
+        27,
+        57,
+        45
+      ],
+      "20": [
+        20,
+        23,
+        57,
+        52
+      ],
+      "21": [
+        31,
+        27,
+        34,
+        40
+      ],
+      "22": [
+        13,
+        10,
+        70,
+        77
+      ],
+      "23": [
+        27,
+        23,
+        43,
+        47
+      ],
+      "24": [
+        16,
+        15,
+        63,
+        66
+      ],
+      "25": [
+        26,
+        22,
+        35,
+        47
+      ],
+      "26": [
+        18,
+        16,
+        63,
+        65
+      ],
+      "27": [
+        23,
+        28,
+        40,
+        38
+      ],
+      "28": [
+        23,
+        24,
+        52,
+        48
+      ],
+      "29": [
+        33,
+        30,
+        32,
+        36
+      ],
+      "3": [
+        6,
+        17,
+        81,
+        63
+      ],
+      "30": [
+        23,
+        29,
+        49,
+        43
+      ],
+      "31": [
+        7,
+        13,
+        78,
+        68
+      ],
+      "32": [
+        30,
+        28,
+        37,
+        40
+      ],
+      "33": [
+        25,
+        23,
+        54,
+        52
+      ],
+      "34": [
+        8,
+        16,
+        80,
+        63
+      ],
+      "35": [
+        25,
+        28,
+        46,
+        40
+      ],
+      "36": [
+        27,
+        26,
+        53,
+        51
+      ],
+      "37": [
+        18,
+        23,
+        57,
+        48
+      ],
+      "38": [
+        10,
+        19,
+        75,
+        64
+      ],
+      "39": [
+        28,
+        30,
+        35,
+        35
+      ],
+      "4": [
+        24,
+        30,
+        40,
+        41
+      ],
+      "40": [
+        27,
+        21,
+        40,
+        54
+      ],
+      "41": [
+        24,
+        16,
+        49,
+        48
+      ],
+      "42": [
+        8,
+        15,
+        80,
+        62
+      ],
+      "43": [
+        29,
+        30,
+        38,
+        36
+      ],
+      "44": [
+        24,
+        26,
+        48,
+        45
+      ],
+      "45": [
+        20,
+        25,
+        56,
+        48
+      ],
+      "46": [
+        25,
+        32,
+        47,
+        32
+      ],
+      "47": [
+        18,
+        22,
+        60,
+        52
+      ],
+      "48": [
+        29,
+        20,
+        42,
+        52
+      ],
+      "49": [
+        15,
+        17,
+        67,
+        63
+      ],
+      "5": [
+        23,
+        19,
+        49,
+        58
+      ],
+      "50": [
+        25,
+        37,
+        38,
+        27
+      ],
+      "51": [
+        21,
+        27,
+        52,
+        42
+      ],
+      "52": [
+        25,
+        24,
+        50,
+        47
+      ],
+      "53": [
+        10,
+        25,
+        77,
+        56
+      ],
+      "54": [
+        29,
+        25,
+        34,
+        44
+      ],
+      "55": [
+        21,
+        19,
+        53,
+        57
+      ],
+      "56": [
+        19,
+        24,
+        59,
+        48
+      ],
+      "57": [
+        12,
+        21,
+        66,
+        54
+      ],
+      "58": [
+        19,
+        25,
+        53,
+        46
+      ],
+      "59": [
+        17,
+        19,
+        67,
+        68
+      ],
+      "6": [
+        4,
+        4,
+        84,
+        83
+      ],
+      "60": [
+        18,
+        35,
+        50,
+        34
+      ],
+      "61": [
+        15,
+        25,
+        67,
+        47
+      ],
+      "62": [
+        12,
+        20,
+        71,
+        56
+      ],
+      "63": [
+        19,
+        26,
+        57,
+        43
+      ],
+      "64": [
+        15,
+        21,
+        65,
+        57
+      ],
+      "65": [
+        10,
+        14,
+        76,
+        66
+      ],
+      "66": [
+        22,
+        24,
+        51,
+        51
+      ],
+      "67": [
+        20,
+        14,
+        57,
+        68
+      ],
+      "68": [
+        17,
+        17,
+        67,
+        69
+      ],
+      "69": [
+        25,
+        25,
+        42,
+        46
+      ],
+      "7": [
+        26,
+        28,
+        38,
+        39
+      ],
+      "70": [
+        23,
+        24,
+        51,
+        48
+      ],
+      "71": [
+        10,
+        18,
+        66,
+        68
+      ],
+      "72": [
+        21,
+        22,
+        50,
+        53
+      ],
+      "73": [
+        12,
+        17,
+        73,
+        62
+      ],
+      "74": [
+        23,
+        35,
+        57,
+        28
+      ],
+      "75": [
+        19,
+        26,
+        65,
+        42
+      ],
+      "76": [
+        15,
+        21,
+        66,
+        55
+      ],
+      "77": [
+        16,
+        18,
+        53,
+        59
+      ],
+      "78": [
+        5,
+        10,
+        74,
+        73
+      ],
+      "79": [
+        20,
+        26,
+        56,
+        44
+      ],
+      "8": [
+        18,
+        16,
+        52,
+        61
+      ],
+      "80": [
+        13,
+        22,
+        69,
+        57
+      ],
+      "81": [
+        31,
+        36,
+        35,
+        24
+      ],
+      "82": [
+        20,
+        22,
+        57,
+        52
+      ],
+      "83": [
+        25,
+        24,
+        46,
+        50
+      ],
+      "84": [
+        25,
+        21,
+        52,
+        54
+      ],
+      "85": [
+        16,
+        11,
+        65,
+        74
+      ],
+      "86": [
+        14,
+        27,
+        58,
+        43
+      ],
+      "87": [
+        14,
+        13,
+        70,
+        65
+      ],
+      "88": [
+        22,
+        29,
+        50,
+        39
+      ],
+      "89": [
+        5,
+        15,
+        79,
+        62
+      ],
+      "9": [
+        17,
+        18,
+        63,
+        61
+      ],
+      "90": [
+        28,
+        35,
+        37,
+        27
+      ],
+      "91": [
+        19,
+        20,
+        59,
+        56
+      ],
+      "92": [
+        14,
+        18,
+        60,
+        56
+      ],
+      "93": [
+        19,
+        24,
+        65,
+        46
+      ],
+      "94": [
+        21,
+        21,
+        55,
+        54
+      ],
+      "95": [
+        0,
+        13,
+        96,
+        70
+      ],
+      "96": [
+        23,
+        22,
+        53,
+        52
+      ],
+      "97": [
+        23,
+        18,
+        55,
+        60
+      ],
+      "98": [
+        22,
+        26,
+        52,
+        42
+      ],
+      "99": [
+        9,
+        16,
+        79,
+        62
+      ]
+    },
+    "front": {
+      "1": [
+        28,
+        30,
+        35,
+        33
+      ],
+      "10": [
+        33,
+        33,
+        31,
+        35
+      ],
+      "100": [
+        33,
+        33,
+        30,
+        30
+      ],
+      "101": [
+        26,
+        25,
+        44,
+        46
+      ],
+      "102": [
+        21,
+        30,
+        54,
+        36
+      ],
+      "103": [
+        17,
+        15,
+        63,
+        70
+      ],
+      "104": [
+        22,
+        27,
+        41,
+        39
+      ],
+      "105": [
+        14,
+        22,
+        64,
+        47
+      ],
+      "106": [
+        17,
+        11,
+        57,
+        69
+      ],
+      "107": [
+        33,
+        18,
+        33,
+        59
+      ],
+      "108": [
+        21,
+        24,
+        56,
+        52
+      ],
+      "109": [
+        15,
+        21,
+        65,
+        53
+      ],
+      "11": [
+        33,
+        29,
+        31,
+        37
+      ],
+      "110": [
+        12,
+        14,
+        78,
+        64
+      ],
+      "111": [
+        14,
+        21,
+        64,
+        54
+      ],
+      "112": [
+        10,
+        18,
+        73,
+        63
+      ],
+      "113": [
+        23,
+        26,
+        51,
+        44
+      ],
+      "114": [
+        25,
+        28,
+        47,
+        42
+      ],
+      "115": [
+        11,
+        19,
+        71,
+        61
+      ],
+      "116": [
+        32,
+        31,
+        30,
+        35
+      ],
+      "117": [
+        23,
+        25,
+        50,
+        47
+      ],
+      "118": [
+        15,
+        27,
+        64,
+        39
+      ],
+      "119": [
+        17,
+        23,
+        59,
+        50
+      ],
+      "12": [
+        19,
+        22,
+        57,
+        51
+      ],
+      "120": [
+        29,
+        25,
+        40,
+        44
+      ],
+      "121": [
+        23,
+        22,
+        49,
+        51
+      ],
+      "122": [
+        21,
+        21,
+        55,
+        53
+      ],
+      "123": [
+        22,
+        19,
+        50,
+        61
+      ],
+      "124": [
+        17,
+        20,
+        58,
+        53
+      ],
+      "125": [
+        18,
+        16,
+        60,
+        61
+      ],
+      "126": [
+        19,
+        18,
+        60,
+        61
+      ],
+      "127": [
+        6,
+        15,
+        66,
+        61
+      ],
+      "128": [
+        21,
+        18,
+        67,
+        59
+      ],
+      "129": [
+        26,
+        19,
+        44,
+        57
+      ],
+      "13": [
+        34,
+        30,
+        28,
+        37
+      ],
+      "130": [
+        5,
+        9,
+        81,
+        77
+      ],
+      "131": [
+        17,
+        15,
+        68,
+        66
+      ],
+      "132": [
+        30,
+        33,
+        36,
+        29
+      ],
+      "133": [
+        30,
+        21,
+        37,
+        47
+      ],
+      "134": [
+        24,
+        21,
+        47,
+        53
+      ],
+      "135": [
+        28,
+        22,
+        46,
+        49
+      ],
+      "136": [
+        22,
+        24,
+        55,
+        49
+      ],
+      "137": [
+        28,
+        28,
+        36,
+        40
+      ],
+      "138": [
+        31,
+        31,
+        35,
+        34
+      ],
+      "139": [
+        20,
+        24,
+        54,
+        48
+      ],
+      "14": [
+        36,
+        29,
+        21,
+        39
+      ],
+      "140": [
+        31,
+        33,
+        33,
+        30
+      ],
+      "141": [
+        19,
+        16,
+        64,
+        61
+      ],
+      "142": [
+        6,
+        17,
+        79,
+        59
+      ],
+      "143": [
+        18,
+        15,
+        62,
+        67
+      ],
+      "144": [
+        12,
+        6,
+        72,
+        81
+      ],
+      "145": [
+        3,
+        20,
+        91,
+        58
+      ],
+      "146": [
+        4,
+        13,
+        87,
+        70
+      ],
+      "147": [
+        29,
+        26,
+        35,
+        44
+      ],
+      "148": [
+        18,
+        11,
+        60,
+        68
+      ],
+      "149": [
+        18,
+        7,
+        64,
+        80
+      ],
+      "15": [
+        15,
+        19,
+        62,
+        59
+      ],
+      "150": [
+        17,
+        18,
+        68,
+        65
+      ],
+      "151": [
+        26,
+        27,
+        50,
+        42
+      ],
+      "152": [
+        33,
+        28,
+        39,
+        44
+      ],
+      "153": [
+        27,
+        12,
+        46,
+        61
+      ],
+      "154": [
+        20,
+        7,
+        55,
+        82
+      ],
+      "155": [
+        32,
+        28,
+        42,
+        37
+      ],
+      "156": [
+        19,
+        26,
+        59,
+        45
+      ],
+      "157": [
+        21,
+        12,
+        55,
+        71
+      ],
+      "158": [
+        27,
+        30,
+        37,
+        36
+      ],
+      "159": [
+        25,
+        18,
+        44,
+        58
+      ],
+      "16": [
+        31,
+        27,
+        37,
+        41
+      ],
+      "160": [
+        12,
+        12,
+        73,
+        72
+      ],
+      "161": [
+        30,
+        15,
+        32,
+        63
+      ],
+      "162": [
+        26,
+        20,
+        43,
+        56
+      ],
+      "163": [
+        24,
+        26,
+        43,
+        43
+      ],
+      "164": [
+        27,
+        14,
+        42,
+        66
+      ],
+      "165": [
+        25,
+        24,
+        42,
+        48
+      ],
+      "166": [
+        27,
+        21,
+        43,
+        53
+      ],
+      "167": [
+        26,
+        36,
+        42,
+        26
+      ],
+      "168": [
+        15,
+        23,
+        56,
+        49
+      ],
+      "169": [
+        4,
+        20,
+        88,
+        48
+      ],
+      "17": [
+        10,
+        5,
+        68,
+        80
+      ],
+      "170": [
+        16,
+        31,
+        57,
+        35
+      ],
+      "171": [
+        15,
+        26,
+        65,
+        46
+      ],
+      "172": [
+        33,
+        26,
+        26,
+        37
+      ],
+      "173": [
+        35,
+        35,
+        26,
+        27
+      ],
+      "174": [
+        35,
+        33,
+        26,
+        31
+      ],
+      "175": [
+        33,
+        34,
+        24,
+        28
+      ],
+      "176": [
+        34,
+        25,
+        29,
+        49
+      ],
+      "177": [
+        30,
+        28,
+        29,
+        37
+      ],
+      "178": [
+        31,
+        21,
+        34,
+        53
+      ],
+      "179": [
+        27,
+        32,
+        41,
+        39
+      ],
+      "18": [
+        19,
+        14,
+        55,
+        68
+      ],
+      "180": [
+        29,
+        22,
+        40,
+        51
+      ],
+      "181": [
+        24,
+        14,
+        55,
+        66
+      ],
+      "182": [
+        31,
+        26,
+        34,
+        39
+      ],
+      "183": [
+        27,
+        31,
+        43,
+        34
+      ],
+      "184": [
+        22,
+        16,
+        58,
+        59
+      ],
+      "185": [
+        26,
+        17,
+        47,
+        55
+      ],
+      "186": [
+        21,
+        16,
+        46,
+        58
+      ],
+      "187": [
+        29,
+        25,
+        46,
+        43
+      ],
+      "188": [
+        26,
+        34,
+        40,
+        30
+      ],
+      "189": [
+        20,
+        18,
+        55,
+        51
+      ],
+      "19": [
+        28,
+        22,
+        36,
+        43
+      ],
+      "190": [
+        35,
+        21,
+        32,
+        56
+      ],
+      "191": [
+        35,
+        31,
+        26,
+        32
+      ],
+      "192": [
+        25,
+        24,
+        39,
+        48
+      ],
+      "193": [
+        9,
+        28,
+        78,
+        41
+      ],
+      "194": [
+        26,
+        34,
+        41,
+        31
+      ],
+      "195": [
+        19,
+        25,
+        59,
+        52
+      ],
+      "196": [
+        26,
+        22,
+        41,
+        53
+      ],
+      "197": [
+        27,
+        22,
+        42,
+        51
+      ],
+      "198": [
+        29,
+        24,
+        40,
+        44
+      ],
+      "199": [
+        25,
+        14,
+        44,
+        68
+      ],
+      "2": [
+        19,
+        23,
+        58,
+        51
+      ],
+      "20": [
+        19,
+        22,
+        56,
+        51
+      ],
+      "200": [
+        27,
+        27,
+        41,
+        42
+      ],
+      "201": [
+        39,
+        31,
+        18,
+        34
+      ],
+      "202": [
+        25,
+        23,
+        46,
+        51
+      ],
+      "203": [
+        22,
+        13,
+        51,
+        69
+      ],
+      "204": [
+        29,
+        26,
+        35,
+        41
+      ],
+      "205": [
+        17,
+        24,
+        60,
+        48
+      ],
+      "206": [
+        27,
+        23,
+        37,
+        45
+      ],
+      "207": [
+        18,
+        21,
+        59,
+        51
+      ],
+      "208": [
+        5,
+        12,
+        81,
+        74
+      ],
+      "209": [
+        27,
+        28,
+        39,
+        39
+      ],
+      "21": [
+        33,
+        27,
+        32,
+        39
+      ],
+      "210": [
+        25,
+        21,
+        45,
+        54
+      ],
+      "211": [
+        28,
+        28,
+        38,
+        44
+      ],
+      "212": [
+        15,
+        14,
+        68,
+        73
+      ],
+      "213": [
+        26,
+        25,
+        47,
+        45
+      ],
+      "214": [
+        20,
+        12,
+        58,
+        63
+      ],
+      "215": [
+        18,
+        24,
+        53,
+        48
+      ],
+      "216": [
+        34,
+        30,
+        27,
+        36
+      ],
+      "217": [
+        17,
+        15,
+        61,
+        68
+      ],
+      "218": [
+        35,
+        29,
+        34,
+        40
+      ],
+      "219": [
+        23,
+        20,
+        50,
+        56
+      ],
+      "22": [
+        3,
+        8,
+        82,
+        72
+      ],
+      "220": [
+        32,
+        39,
+        32,
+        22
+      ],
+      "221": [
+        24,
+        23,
+        49,
+        54
+      ],
+      "222": [
+        28,
+        27,
+        41,
+        42
+      ],
+      "223": [
+        30,
+        30,
+        36,
+        36
+      ],
+      "224": [
+        22,
+        25,
+        49,
+        45
+      ],
+      "225": [
+        22,
+        24,
+        46,
+        50
+      ],
+      "226": [
+        12,
+        20,
+        73,
+        55
+      ],
+      "227": [
+        13,
+        14,
+        66,
+        68
+      ],
+      "228": [
+        29,
+        25,
+        37,
+        44
+      ],
+      "229": [
+        16,
+        13,
+        65,
+        67
+      ],
+      "23": [
+        27,
+        25,
+        41,
+        44
+      ],
+      "230": [
+        21,
+        15,
+        54,
+        66
+      ],
+      "231": [
+        28,
+        34,
+        37,
+        31
+      ],
+      "232": [
+        8,
+        24,
+        72,
+        48
+      ],
+      "233": [
+        28,
+        34,
+        37,
+        31
+      ],
+      "234": [
+        22,
+        13,
+        45,
+        71
+      ],
+      "235": [
+        16,
+        23,
+        52,
+        49
+      ],
+      "236": [
+        33,
+        25,
+        30,
+        45
+      ],
+      "237": [
+        16,
+        21,
+        55,
+        52
+      ],
+      "238": [
+        36,
+        29,
+        24,
+        36
+      ],
+      "239": [
+        24,
+        28,
+        43,
+        40
+      ],
+      "24": [
+        10,
+        14,
+        61,
+        65
+      ],
+      "240": [
+        34,
+        28,
+        29,
+        39
+      ],
+      "241": [
+        21,
+        25,
+        54,
+        47
+      ],
+      "242": [
+        21,
+        21,
+        53,
+        54
+      ],
+      "243": [
+        12,
+        18,
+        78,
+        65
+      ],
+      "244": [
+        11,
+        14,
+        75,
+        68
+      ],
+      "245": [
+        12,
+        13,
+        74,
+        69
+      ],
+      "246": [
+        31,
+        28,
+        34,
+        44
+      ],
+      "247": [
+        28,
+        27,
+        36,
+        43
+      ],
+      "248": [
+        10,
+        10,
+        77,
+        76
+      ],
+      "249": [
+        0,
+        2,
+        96,
+        85
+      ],
+      "25": [
+        31,
+        24,
+        39,
+        46
+      ],
+      "250": [
+        6,
+        3,
+        83,
+        91
+      ],
+      "251": [
+        30,
+        26,
+        32,
+        40
+      ],
+      "252": [
+        27,
+        26,
+        41,
+        45
+      ],
+      "253": [
+        18,
+        20,
+        60,
+        57
+      ],
+      "254": [
+        16,
+        12,
+        64,
+        71
+      ],
+      "255": [
+        36,
+        27,
+        25,
+        43
+      ],
+      "256": [
+        23,
+        16,
+        50,
+        63
+      ],
+      "257": [
+        19,
+        11,
+        59,
+        75
+      ],
+      "258": [
+        29,
+        27,
+        39,
+        42
+      ],
+      "259": [
+        23,
+        20,
+        50,
+        56
+      ],
+      "26": [
+        10,
+        16,
+        63,
+        61
+      ],
+      "260": [
+        11,
+        19,
+        74,
+        58
+      ],
+      "261": [
+        26,
+        28,
+        44,
+        40
+      ],
+      "262": [
+        14,
+        16,
+        68,
+        64
+      ],
+      "263": [
+        25,
+        33,
+        55,
+        38
+      ],
+      "264": [
+        11,
+        31,
+        75,
+        34
+      ],
+      "265": [
+        30,
+        28,
+        36,
+        40
+      ],
+      "266": [
+        24,
+        27,
+        48,
+        43
+      ],
+      "267": [
+        19,
+        23,
+        58,
+        50
+      ],
+      "268": [
+        21,
+        29,
+        54,
+        38
+      ],
+      "269": [
+        16,
+        26,
+        64,
+        43
+      ],
+      "27": [
+        32,
+        27,
+        35,
+        39
+      ],
+      "270": [
+        30,
+        32,
+        36,
+        33
+      ],
+      "271": [
+        26,
+        26,
+        44,
+        45
+      ],
+      "272": [
+        19,
+        11,
+        59,
+        73
+      ],
+      "273": [
+        35,
+        29,
+        27,
+        38
+      ],
+      "274": [
+        27,
+        20,
+        43,
+        56
+      ],
+      "275": [
+        7,
+        15,
+        83,
+        66
+      ],
+      "276": [
+        28,
+        30,
+        40,
+        36
+      ],
+      "277": [
+        17,
+        20,
+        62,
+        56
+      ],
+      "278": [
+        19,
+        27,
+        58,
+        41
+      ],
+      "279": [
+        15,
+        18,
+        65,
+        61
+      ],
+      "28": [
+        21,
+        22,
+        53,
+        49
+      ],
+      "280": [
+        37,
+        29,
+        23,
+        38
+      ],
+      "281": [
+        33,
+        21,
+        30,
+        54
+      ],
+      "282": [
+        14,
+        11,
+        69,
+        73
+      ],
+      "283": [
+        26,
+        27,
+        44,
+        42
+      ],
+      "284": [
+        17,
+        19,
+        63,
+        58
+      ],
+      "285": [
+        27,
+        31,
+        39,
+        33
+      ],
+      "286": [
+        25,
+        17,
+        46,
+        62
+      ],
+      "287": [
+        22,
+        34,
+        51,
+        29
+      ],
+      "288": [
+        10,
+        20,
+        67,
+        55
+      ],
+      "289": [
+        12,
+        19,
+        72,
+        57
+      ],
+      "29": [
+        29,
+        34,
+        34,
+        34
+      ],
+      "290": [
+        23,
+        34,
+        51,
+        27
+      ],
+      "291": [
+        20,
+        26,
+        57,
+        45
+      ],
+      "292": [
+        27,
+        26,
+        43,
+        44
+      ],
+      "293": [
+        25,
+        28,
+        39,
+        38
+      ],
+      "294": [
+        19,
+        17,
+        58,
+        61
+      ],
+      "295": [
+        16,
+        13,
+        64,
+        68
+      ],
+      "296": [
+        24,
+        21,
+        48,
+        53
+      ],
+      "297": [
+        10,
+        10,
+        76,
+        76
+      ],
+      "298": [
+        29,
+        25,
+        44,
+        43
+      ],
+      "299": [
+        30,
+        25,
+        37,
+        46
+      ],
+      "3": [
+        8,
+        12,
+        79,
+        69
+      ],
+      "30": [
+        25,
+        22,
+        47,
+        45
+      ],
+      "300": [
+        25,
+        27,
+        46,
+        40
+      ],
+      "301": [
+        22,
+        21,
+        51,
+        55
+      ],
+      "302": [
+        27,
+        27,
+        42,
+        43
+      ],
+      "303": [
+        20,
+        24,
+        57,
+        47
+      ],
+      "304": [
+        32,
+        32,
+        31,
+        31
+      ],
+      "305": [
+        19,
+        23,
+        58,
+        49
+      ],
+      "306": [
+        12,
+        12,
+        72,
+        72
+      ],
+      "307": [
+        27,
+        27,
+        43,
+        42
+      ],
+      "308": [
+        29,
+        15,
+        38,
+        66
+      ],
+      "309": [
+        23,
+        31,
+        49,
+        35
+      ],
+      "31": [
+        8,
+        13,
+        74,
+        69
+      ],
+      "310": [
+        19,
+        15,
+        54,
+        67
+      ],
+      "311": [
+        30,
+        26,
+        31,
+        43
+      ],
+      "312": [
+        31,
+        26,
+        36,
+        43
+      ],
+      "313": [
+        26,
+        23,
+        45,
+        50
+      ],
+      "314": [
+        31,
+        25,
+        34,
+        45
+      ],
+      "315": [
+        20,
+        25,
+        56,
+        46
+      ],
+      "316": [
+        31,
+        29,
+        35,
+        38
+      ],
+      "317": [
+        19,
+        19,
+        58,
+        59
+      ],
+      "318": [
+        24,
+        22,
+        48,
+        51
+      ],
+      "319": [
+        18,
+        12,
+        62,
+        70
+      ],
+      "32": [
+        28,
+        28,
+        34,
+        36
+      ],
+      "320": [
+        11,
+        24,
+        72,
+        47
+      ],
+      "321": [
+        5,
+        11,
+        87,
+        74
+      ],
+      "322": [
+        27,
+        25,
+        43,
+        47
+      ],
+      "323": [
+        12,
+        19,
+        72,
+        60
+      ],
+      "324": [
+        18,
+        17,
+        62,
+        63
+      ],
+      "325": [
+        33,
+        23,
+        26,
+        51
+      ],
+      "326": [
+        19,
+        16,
+        58,
+        64
+      ],
+      "327": [
+        29,
+        22,
+        35,
+        50
+      ],
+      "328": [
+        29,
+        27,
+        38,
+        42
+      ],
+      "329": [
+        17,
+        24,
+        62,
+        47
+      ],
+      "33": [
+        21,
+        20,
+        51,
+        51
+      ],
+      "330": [
+        12,
+        14,
+        69,
+        69
+      ],
+      "331": [
+        19,
+        30,
+        54,
+        37
+      ],
+      "332": [
+        17,
+        13,
+        63,
+        70
+      ],
+      "333": [
+        13,
+        30,
+        70,
+        36
+      ],
+      "334": [
+        19,
+        16,
+        58,
+        63
+      ],
+      "335": [
+        19,
+        18,
+        58,
+        61
+      ],
+      "336": [
+        10,
+        18,
+        74,
+        59
+      ],
+      "337": [
+        28,
+        25,
+        41,
+        46
+      ],
+      "338": [
+        16,
+        16,
+        64,
+        64
+      ],
+      "339": [
+        26,
+        35,
+        44,
+        27
+      ],
+      "34": [
+        9,
+        17,
+        78,
+        67
+      ],
+      "340": [
+        14,
+        22,
+        71,
+        48
+      ],
+      "341": [
+        20,
+        26,
+        48,
+        44
+      ],
+      "342": [
+        15,
+        18,
+        65,
+        60
+      ],
+      "343": [
+        31,
+        30,
+        37,
+        37
+      ],
+      "344": [
+        18,
+        16,
+        57,
+        64
+      ],
+      "345": [
+        25,
+        21,
+        46,
+        54
+      ],
+      "346": [
+        19,
+        9,
+        53,
+        78
+      ],
+      "347": [
+        26,
+        24,
+        45,
+        48
+      ],
+      "348": [
+        15,
+        14,
+        72,
+        67
+      ],
+      "349": [
+        31,
+        25,
+        34,
+        46
+      ],
+      "35": [
+        27,
+        31,
+        41,
+        39
+      ],
+      "350": [
+        6,
+        10,
+        84,
+        76
+      ],
+      "351": [
+        33,
+        30,
+        23,
+        34
+      ],
+      "352": [
+        25,
+        21,
+        46,
+        54
+      ],
+      "353": [
+        31,
+        28,
+        35,
+        39
+      ],
+      "354": [
+        25,
+        22,
+        49,
+        51
+      ],
+      "355": [
+        29,
+        28,
+        38,
+        41
+      ],
+      "356": [
+        11,
+        14,
+        74,
+        68
+      ],
+      "357": [
+        7,
+        8,
+        83,
+        80
+      ],
+      "358": [
+        38,
+        18,
+        20,
+        58
+      ],
+      "359": [
+        22,
+        19,
+        53,
+        58
+      ],
+      "36": [
+        20,
+        24,
+        52,
+        52
+      ],
+      "360": [
+        30,
+        28,
+        39,
+        40
+      ],
+      "361": [
+        32,
+        28,
+        31,
+        39
+      ],
+      "362": [
+        21,
+        20,
+        55,
+        56
+      ],
+      "363": [
+        29,
+        31,
+        39,
+        34
+      ],
+      "364": [
+        19,
+        24,
+        59,
+        47
+      ],
+      "365": [
+        13,
+        15,
+        70,
+        66
+      ],
+      "366": [
+        29,
+        28,
+        38,
+        41
+      ],
+      "367": [
+        14,
+        15,
+        67,
+        66
+      ],
+      "368": [
+        8,
+        22,
+        80,
+        51
+      ],
+      "369": [
+        20,
+        22,
+        51,
+        49
+      ],
+      "37": [
+        20,
+        28,
+        53,
+        46
+      ],
+      "370": [
+        37,
+        31,
+        22,
+        34
+      ],
+      "371": [
+        30,
+        23,
+        31,
+        49
+      ],
+      "372": [
+        27,
+        23,
+        43,
+        49
+      ],
+      "373": [
+        9,
+        12,
+        78,
+        71
+      ],
+      "374": [
+        28,
+        31,
+        41,
+        34
+      ],
+      "375": [
+        11,
+        21,
+        74,
+        54
+      ],
+      "376": [
+        9,
+        22,
+        77,
+        52
+      ],
+      "377": [
+        11,
+        14,
+        73,
+        69
+      ],
+      "378": [
+        11,
+        15,
+        74,
+        66
+      ],
+      "379": [
+        14,
+        18,
+        67,
+        61
+      ],
+      "38": [
+        12,
+        15,
+        74,
+        69
+      ],
+      "380": [
+        14,
+        21,
+        68,
+        53
+      ],
+      "381": [
+        13,
+        12,
+        70,
+        72
+      ],
+      "382": [
+        1,
+        19,
+        94,
+        57
+      ],
+      "383": [
+        10,
+        11,
+        77,
+        74
+      ],
+      "384": [
+        4,
+        6,
+        89,
+        83
+      ],
+      "385": [
+        21,
+        28,
+        54,
+        40
+      ],
+      "386": [
+        15,
+        9,
+        65,
+        77
+      ],
+      "387": [
+        32,
+        27,
+        31,
+        42
+      ],
+      "388": [
+        20,
+        15,
+        56,
+        58
+      ],
+      "389": [
+        12,
+        11,
+        72,
+        77
+      ],
+      "39": [
+        32,
+        30,
+        34,
+        35
+      ],
+      "390": [
+        32,
+        27,
+        30,
+        45
+      ],
+      "391": [
+        20,
+        20,
+        60,
+        52
+      ],
+      "392": [
+        16,
+        12,
+        62,
+        68
+      ],
+      "393": [
+        33,
+        28,
+        27,
+        35
+      ],
+      "394": [
+        21,
+        18,
+        46,
+        57
+      ],
+      "395": [
+        10,
+        9,
+        69,
+        77
+      ],
+      "396": [
+        31,
+        28,
+        34,
+        39
+      ],
+      "397": [
+        32,
+        21,
+        37,
+        52
+      ],
+      "398": [
+        20,
+        12,
+        55,
+        64
+      ],
+      "399": [
+        27,
+        29,
+        42,
+        39
+      ],
+      "4": [
+        30,
+        29,
+        38,
+        42
+      ],
+      "40": [
+        28,
+        19,
+        40,
+        57
+      ],
+      "400": [
+        17,
+        20,
+        62,
+        56
+      ],
+      "401": [
+        30,
+        26,
+        32,
+        45
+      ],
+      "402": [
+        20,
+        19,
+        50,
+        58
+      ],
+      "403": [
+        25,
+        30,
+        47,
+        36
+      ],
+      "404": [
+        18,
+        24,
+        60,
+        48
+      ],
+      "405": [
+        15,
+        17,
+        66,
+        62
+      ],
+      "406": [
+        35,
+        30,
+        24,
+        40
+      ],
+      "407": [
+        19,
+        19,
+        59,
+        58
+      ],
+      "408": [
+        28,
+        20,
+        34,
+        56
+      ],
+      "409": [
+        20,
+        9,
+        55,
+        78
+      ],
+      "41": [
+        22,
+        28,
+        51,
+        37
+      ],
+      "410": [
+        29,
+        28,
+        39,
+        39
+      ],
+      "411": [
+        14,
+        20,
+        68,
+        57
+      ],
+      "412": [
+        35,
+        26,
+        24,
+        44
+      ],
+      "413": [
+        26,
+        24,
+        42,
+        49
+      ],
+      "414": [
+        10,
+        26,
+        76,
+        44
+      ],
+      "415": [
+        18,
+        32,
+        60,
+        33
+      ],
+      "416": [
+        23,
+        19,
+        49,
+        58
+      ],
+      "417": [
+        26,
+        24,
+        44,
+        49
+      ],
+      "418": [
+        32,
+        24,
+        40,
+        49
+      ],
+      "419": [
+        18,
+        13,
+        60,
+        69
+      ],
+      "42": [
+        8,
+        15,
+        80,
+        62
+      ],
+      "420": [
+        33,
+        32,
+        31,
+        32
+      ],
+      "421": [
+        33,
+        24,
+        30,
+        47
+      ],
+      "422": [
+        32,
+        28,
+        31,
+        37
+      ],
+      "423": [
+        23,
+        21,
+        49,
+        54
+      ],
+      "424": [
+        16,
+        13,
+        63,
+        70
+      ],
+      "425": [
+        31,
+        21,
+        33,
+        56
+      ],
+      "426": [
+        18,
+        19,
+        60,
+        59
+      ],
+      "427": [
+        32,
+        19,
+        32,
+        57
+      ],
+      "428": [
+        20,
+        18,
+        53,
+        62
+      ],
+      "429": [
+        21,
+        15,
+        53,
+        65
+      ],
+      "43": [
+        31,
+        32,
+        34,
+        35
+      ],
+      "430": [
+        21,
+        20,
+        54,
+        56
+      ],
+      "431": [
+        18,
+        19,
+        55,
+        58
+      ],
+      "432": [
+        18,
+        19,
+        59,
+        58
+      ],
+      "433": [
+        32,
+        30,
+        32,
+        37
+      ],
+      "434": [
+        22,
+        27,
+        51,
+        42
+      ],
+      "435": [
+        11,
+        21,
+        74,
+        54
+      ],
+      "436": [
+        33,
+        30,
+        31,
+        37
+      ],
+      "437": [
+        3,
+        19,
+        90,
+        58
+      ],
+      "438": [
+        34,
+        23,
+        29,
+        50
+      ],
+      "439": [
+        28,
+        20,
+        39,
+        58
+      ],
+      "44": [
+        21,
+        26,
+        49,
+        45
+      ],
+      "440": [
+        34,
+        27,
+        29,
+        42
+      ],
+      "441": [
+        30,
+        28,
+        37,
+        41
+      ],
+      "442": [
+        20,
+        22,
+        55,
+        52
+      ],
+      "443": [
+        25,
+        20,
+        45,
+        51
+      ],
+      "444": [
+        15,
+        18,
+        65,
+        61
+      ],
+      "445": [
+        9,
+        10,
+        73,
+        76
+      ],
+      "446": [
+        28,
+        25,
+        36,
+        46
+      ],
+      "447": [
+        26,
+        25,
+        42,
+        45
+      ],
+      "448": [
+        25,
+        17,
+        46,
+        63
+      ],
+      "449": [
+        17,
+        28,
+        62,
+        40
+      ],
+      "45": [
+        16,
+        25,
+        56,
+        49
+      ],
+      "450": [
+        8,
+        18,
+        80,
+        61
+      ],
+      "451": [
+        22,
+        25,
+        52,
+        46
+      ],
+      "452": [
+        8,
+        17,
+        80,
+        62
+      ],
+      "453": [
+        29,
+        27,
+        38,
+        42
+      ],
+      "454": [
+        20,
+        19,
+        56,
+        58
+      ],
+      "455": [
+        9,
+        18,
+        78,
+        60
+      ],
+      "456": [
+        29,
+        31,
+        38,
+        33
+      ],
+      "457": [
+        20,
+        20,
+        57,
+        57
+      ],
+      "458": [
+        21,
+        25,
+        55,
+        47
+      ],
+      "459": [
+        15,
+        23,
+        66,
+        51
+      ],
+      "46": [
+        20,
+        27,
+        45,
+        37
+      ],
+      "460": [
+        8,
+        14,
+        80,
+        69
+      ],
+      "461": [
+        23,
+        16,
+        51,
+        65
+      ],
+      "462": [
+        10,
+        20,
+        76,
+        56
+      ],
+      "463": [
+        17,
+        15,
+        62,
+        66
+      ],
+      "464": [
+        8,
+        15,
+        80,
+        68
+      ],
+      "465": [
+        7,
+        15,
+        81,
+        65
+      ],
+      "466": [
+        10,
+        13,
+        72,
+        71
+      ],
+      "467": [
+        17,
+        9,
+        67,
+        74
+      ],
+      "468": [
+        10,
+        26,
+        77,
+        43
+      ],
+      "469": [
+        8,
+        19,
+        78,
+        60
+      ],
+      "47": [
+        19,
+        20,
+        55,
+        57
+      ],
+      "470": [
+        23,
+        23,
+        51,
+        50
+      ],
+      "471": [
+        15,
+        22,
+        68,
+        53
+      ],
+      "472": [
+        12,
+        20,
+        73,
+        57
+      ],
+      "473": [
+        8,
+        13,
+        80,
+        69
+      ],
+      "474": [
+        30,
+        22,
+        37,
+        52
+      ],
+      "475": [
+        21,
+        14,
+        54,
+        69
+      ],
+      "476": [
+        17,
+        17,
+        61,
+        62
+      ],
+      "477": [
+        11,
+        16,
+        73,
+        65
+      ],
+      "478": [
+        33,
+        20,
+        32,
+        55
+      ],
+      "479": [
+        17,
+        23,
+        61,
+        50
+      ],
+      "48": [
+        30,
+        20,
+        41,
+        53
+      ],
+      "480": [
+        36,
+        29,
+        40,
+        38
+      ],
+      "481": [
+        28,
+        23,
+        40,
+        50
+      ],
+      "482": [
+        19,
+        32,
+        58,
+        31
+      ],
+      "483": [
+        8,
+        5,
+        79,
+        87
+      ],
+      "484": [
+        9,
+        15,
+        78,
+        67
+      ],
+      "485": [
+        9,
+        21,
+        80,
+        55
+      ],
+      "486": [
+        9,
+        14,
+        78,
+        68
+      ],
+      "487": [
+        6,
+        6,
+        84,
+        81
+      ],
+      "488": [
+        14,
+        13,
+        69,
+        69
+      ],
+      "489": [
+        23,
+        29,
+        49,
+        37
+      ],
+      "49": [
+        14,
+        13,
+        59,
+        61
+      ],
+      "490": [
+        21,
+        29,
+        54,
+        38
+      ],
+      "491": [
+        10,
+        15,
+        72,
+        66
+      ],
+      "492": [
+        27,
+        33,
+        33,
+        31
+      ],
+      "493": [
+        14,
+        11,
+        68,
+        73
+      ],
+      "494": [
+        28,
+        21,
+        41,
+        54
+      ],
+      "495": [
+        28,
+        30,
+        40,
+        37
+      ],
+      "496": [
+        25,
+        19,
+        46,
+        58
+      ],
+      "497": [
+        8,
+        14,
+        78,
+        68
+      ],
+      "498": [
+        29,
+        25,
+        33,
+        39
+      ],
+      "499": [
+        23,
+        15,
+        55,
+        57
+      ],
+      "5": [
+        23,
+        22,
+        60,
+        56
+      ],
+      "50": [
+        31,
+        37,
+        38,
+        27
+      ],
+      "500": [
+        9,
+        12,
+        80,
+        73
+      ],
+      "501": [
+        33,
+        30,
+        29,
+        36
+      ],
+      "502": [
+        28,
+        20,
+        35,
+        56
+      ],
+      "503": [
+        11,
+        8,
+        77,
+        80
+      ],
+      "504": [
+        27,
+        30,
+        44,
+        40
+      ],
+      "505": [
+        32,
+        13,
+        33,
+        69
+      ],
+      "506": [
+        31,
+        27,
+        33,
+        43
+      ],
+      "507": [
+        21,
+        21,
+        51,
+        53
+      ],
+      "508": [
+        13,
+        14,
+        70,
+        68
+      ],
+      "509": [
+        26,
+        23,
+        44,
+        49
+      ],
+      "51": [
+        24,
+        28,
+        52,
+        41
+      ],
+      "510": [
+        14,
+        17,
+        69,
+        62
+      ],
+      "511": [
+        24,
+        27,
+        40,
+        42
+      ],
+      "512": [
+        18,
+        10,
+        61,
+        70
+      ],
+      "513": [
+        27,
+        27,
+        42,
+        43
+      ],
+      "514": [
+        18,
+        17,
+        61,
+        59
+      ],
+      "515": [
+        22,
+        27,
+        44,
+        44
+      ],
+      "516": [
+        18,
+        19,
+        59,
+        58
+      ],
+      "517": [
+        32,
+        32,
+        31,
+        31
+      ],
+      "518": [
+        16,
+        17,
+        64,
+        61
+      ],
+      "519": [
+        34,
+        32,
+        32,
+        37
+      ],
+      "52": [
+        27,
+        23,
+        41,
+        49
+      ],
+      "520": [
+        28,
+        16,
+        43,
+        56
+      ],
+      "521": [
+        22,
+        8,
+        57,
+        75
+      ],
+      "522": [
+        27,
+        17,
+        41,
+        61
+      ],
+      "523": [
+        18,
+        10,
+        68,
+        72
+      ],
+      "524": [
+        38,
+        30,
+        20,
+        36
+      ],
+      "525": [
+        17,
+        20,
+        58,
+        50
+      ],
+      "526": [
+        9,
+        8,
+        80,
+        76
+      ],
+      "527": [
+        15,
+        29,
+        63,
+        36
+      ],
+      "528": [
+        0,
+        19,
+        95,
+        53
+      ],
+      "529": [
+        20,
+        23,
+        53,
+        50
+      ],
+      "53": [
+        22,
+        18,
+        69,
+        62
+      ],
+      "530": [
+        8,
+        14,
+        78,
+        63
+      ],
+      "531": [
+        21,
+        19,
+        45,
+        52
+      ],
+      "532": [
+        24,
+        27,
+        47,
+        41
+      ],
+      "533": [
+        17,
+        1,
+        66,
+        71
+      ],
+      "534": [
+        1,
+        15,
+        82,
+        65
+      ],
+      "535": [
+        33,
+        31,
+        31,
+        34
+      ],
+      "536": [
+        29,
+        25,
+        40,
+        47
+      ],
+      "537": [
+        10,
+        18,
+        71,
+        65
+      ],
+      "538": [
+        12,
+        21,
+        69,
+        51
+      ],
+      "539": [
+        21,
+        19,
+        55,
+        57
+      ],
+      "54": [
+        33,
+        24,
+        34,
+        45
+      ],
+      "540": [
+        31,
+        29,
+        30,
+        35
+      ],
+      "541": [
+        24,
+        25,
+        49,
+        41
+      ],
+      "542": [
+        27,
+        13,
+        43,
+        75
+      ],
+      "543": [
+        27,
+        30,
+        46,
+        34
+      ],
+      "544": [
+        19,
+        26,
+        59,
+        43
+      ],
+      "545": [
+        4,
+        7,
+        89,
+        82
+      ],
+      "546": [
+        23,
+        34,
+        50,
+        28
+      ],
+      "547": [
+        19,
+        21,
+        55,
+        52
+      ],
+      "548": [
+        35,
+        25,
+        27,
+        45
+      ],
+      "549": [
+        21,
+        14,
+        52,
+        67
+      ],
+      "55": [
+        15,
+        19,
+        59,
+        59
+      ],
+      "550": [
+        21,
+        27,
+        50,
+        38
+      ],
+      "551": [
+        23,
+        35,
+        45,
+        26
+      ],
+      "552": [
+        23,
+        19,
+        56,
+        60
+      ],
+      "553": [
+        7,
+        13,
+        78,
+        72
+      ],
+      "554": [
+        29,
+        30,
+        38,
+        36
+      ],
+      "555": [
+        15,
+        13,
+        58,
+        65
+      ],
+      "556": [
+        19,
+        13,
+        58,
+        71
+      ],
+      "557": [
+        30,
+        31,
+        38,
+        33
+      ],
+      "558": [
+        13,
+        16,
+        70,
+        63
+      ],
+      "559": [
+        32,
+        28,
+        32,
+        41
+      ],
+      "56": [
+        20,
+        24,
+        63,
+        49
+      ],
+      "560": [
+        26,
+        18,
+        44,
+        61
+      ],
+      "561": [
+        8,
+        2,
+        80,
+        91
+      ],
+      "562": [
+        20,
+        28,
+        53,
+        38
+      ],
+      "563": [
+        3,
+        10,
+        91,
+        76
+      ],
+      "564": [
+        19,
+        29,
+        58,
+        37
+      ],
+      "565": [
+        15,
+        19,
+        66,
+        59
+      ],
+      "566": [
+        19,
+        29,
+        58,
+        39
+      ],
+      "567": [
+        13,
+        6,
+        70,
+        84
+      ],
+      "568": [
+        26,
+        29,
+        43,
+        37
+      ],
+      "569": [
+        7,
+        13,
+        82,
+        69
+      ],
+      "57": [
+        12,
+        21,
+        62,
+        55
+      ],
+      "570": [
+        28,
+        24,
+        40,
+        47
+      ],
+      "571": [
+        15,
+        18,
+        68,
+        64
+      ],
+      "572": [
+        21,
+        26,
+        57,
+        49
+      ],
+      "573": [
+        18,
+        22,
+        57,
+        56
+      ],
+      "574": [
+        34,
+        27,
+        28,
+        39
+      ],
+      "575": [
+        25,
+        21,
+        46,
+        52
+      ],
+      "576": [
+        22,
+        12,
+        52,
+        73
+      ],
+      "577": [
+        33,
+        35,
+        30,
+        28
+      ],
+      "578": [
+        26,
+        24,
+        41,
+        45
+      ],
+      "579": [
+        4,
+        23,
+        88,
+        51
+      ],
+      "58": [
+        24,
+        26,
+        48,
+        42
+      ],
+      "580": [
+        36,
+        29,
+        25,
+        40
+      ],
+      "581": [
+        24,
+        16,
+        51,
+        64
+      ],
+      "582": [
+        36,
+        28,
+        24,
+        36
+      ],
+      "583": [
+        32,
+        19,
+        33,
+        58
+      ],
+      "584": [
+        17,
+        20,
+        59,
+        61
+      ],
+      "585": [
+        30,
+        22,
+        31,
+        49
+      ],
+      "586": [
+        26,
+        11,
+        45,
+        75
+      ],
+      "587": [
+        25,
+        23,
+        55,
+        41
+      ],
+      "588": [
+        31,
+        22,
+        28,
+        42
+      ],
+      "589": [
+        12,
+        13,
+        63,
+        71
+      ],
+      "59": [
+        13,
+        15,
+        70,
+        69
+      ],
+      "590": [
+        33,
+        32,
+        30,
+        32
+      ],
+      "591": [
+        16,
+        19,
+        58,
+        53
+      ],
+      "592": [
+        19,
+        15,
+        59,
+        63
+      ],
+      "593": [
+        10,
+        14,
+        77,
+        67
+      ],
+      "594": [
+        32,
+        8,
+        32,
+        80
+      ],
+      "595": [
+        23,
+        32,
+        41,
+        32
+      ],
+      "596": [
+        12,
+        19,
+        65,
+        52
+      ],
+      "597": [
+        33,
+        30,
+        30,
+        36
+      ],
+      "598": [
+        15,
+        2,
+        66,
+        66
+      ],
+      "599": [
+        27,
+        28,
+        43,
+        39
+      ],
+      "6": [
+        9,
+        8,
+        74,
+        80
+      ],
+      "60": [
+        29,
+        35,
+        48,
+        34
+      ],
+      "600": [
+        19,
+        23,
+        58,
+        50
+      ],
+      "601": [
+        17,
+        19,
+        62,
+        58
+      ],
+      "602": [
+        29,
+        40,
+        38,
+        17
+      ],
+      "603": [
+        23,
+        16,
+        49,
+        63
+      ],
+      "604": [
+        10,
+        20,
+        77,
+        59
+      ],
+      "605": [
+        32,
+        26,
+        30,
+        45
+      ],
+      "606": [
+        26,
+        18,
+        43,
+        61
+      ],
+      "607": [
+        35,
+        29,
+        27,
+        37
+      ],
+      "608": [
+        23,
+        23,
+        50,
+        49
+      ],
+      "609": [
+        15,
+        16,
+        65,
+        64
+      ],
+      "61": [
+        20,
+        26,
+        59,
+        46
+      ],
+      "610": [
+        28,
+        23,
+        36,
+        45
+      ],
+      "611": [
+        21,
+        18,
+        58,
+        58
+      ],
+      "612": [
+        17,
+        7,
+        66,
+        85
+      ],
+      "613": [
+        35,
+        29,
+        27,
+        36
+      ],
+      "614": [
+        8,
+        10,
+        78,
+        74
+      ],
+      "615": [
+        16,
+        13,
+        62,
+        70
+      ],
+      "616": [
+        27,
+        28,
+        40,
+        35
+      ],
+      "617": [
+        34,
+        18,
+        60,
+        55
+      ],
+      "618": [
+        19,
+        27,
+        58,
+        42
+      ],
+      "619": [
+        28,
+        28,
+        42,
+        44
+      ],
+      "62": [
+        6,
+        20,
+        80,
+        57
+      ],
+      "620": [
+        13,
+        14,
+        76,
+        66
+      ],
+      "621": [
+        6,
+        11,
+        81,
+        71
+      ],
+      "622": [
+        19,
+        21,
+        58,
+        56
+      ],
+      "623": [
+        9,
+        9,
+        77,
+        79
+      ],
+      "624": [
+        13,
+        27,
+        50,
+        44
+      ],
+      "625": [
+        25,
+        12,
+        47,
+        71
+      ],
+      "626": [
+        15,
+        20,
+        67,
+        57
+      ],
+      "627": [
+        33,
+        24,
+        30,
+        48
+      ],
+      "628": [
+        3,
+        7,
+        88,
+        82
+      ],
+      "629": [
+        20,
+        13,
+        54,
+        59
+      ],
+      "63": [
+        22,
+        26,
+        51,
+        44
+      ],
+      "630": [
+        23,
+        11,
+        48,
+        69
+      ],
+      "631": [
+        13,
+        21,
+        66,
+        57
+      ],
+      "632": [
+        22,
+        33,
+        51,
+        31
+      ],
+      "633": [
+        28,
+        19,
+        37,
+        50
+      ],
+      "634": [
+        18,
+        18,
+        62,
+        60
+      ],
+      "635": [
+        9,
+        8,
+        80,
+        78
+      ],
+      "636": [
+        27,
+        25,
+        43,
+        45
+      ],
+      "637": [
+        10,
+        15,
+        76,
+        66
+      ],
+      "638": [
+        23,
+        11,
+        52,
+        75
+      ],
+      "639": [
+        7,
+        19,
+        78,
+        59
+      ],
+      "64": [
+        15,
+        22,
+        70,
+        56
+      ],
+      "640": [
+        22,
+        13,
+        53,
+        70
+      ],
+      "641": [
+        13,
+        6,
+        72,
+        76
+      ],
+      "642": [
+        8,
+        9,
+        77,
+        73
+      ],
+      "643": [
+        0,
+        7,
+        96,
+        82
+      ],
+      "644": [
+        0,
+        3,
+        95,
+        91
+      ],
+      "645": [
+        7,
+        7,
+        78,
+        75
+      ],
+      "646": [
+        1,
+        2,
+        94,
+        74
+      ],
+      "647": [
+        20,
+        19,
+        57,
+        59
+      ],
+      "648": [
+        31,
+        22,
+        35,
+        52
+      ],
+      "649": [
+        18,
+        13,
+        57,
+        68
+      ],
+      "65": [
+        9,
+        15,
+        72,
+        67
+      ],
+      "66": [
+        22,
+        23,
+        50,
+        50
+      ],
+      "67": [
+        18,
+        13,
+        56,
+        69
+      ],
+      "68": [
+        14,
+        15,
+        63,
+        68
+      ],
+      "69": [
+        29,
+        26,
+        37,
+        44
+      ],
+      "7": [
+        29,
+        29,
+        38,
+        39
+      ],
+      "70": [
+        16,
+        20,
+        51,
+        48
+      ],
+      "71": [
+        21,
+        14,
+        55,
+        71
+      ],
+      "72": [
+        23,
+        22,
+        50,
+        53
+      ],
+      "73": [
+        2,
+        19,
+        71,
+        63
+      ],
+      "74": [
+        21,
+        35,
+        56,
+        24
+      ],
+      "75": [
+        13,
+        26,
+        67,
+        44
+      ],
+      "76": [
+        13,
+        22,
+        65,
+        57
+      ],
+      "77": [
+        27,
+        20,
+        52,
+        57
+      ],
+      "78": [
+        16,
+        13,
+        71,
+        73
+      ],
+      "79": [
+        17,
+        27,
+        56,
+        44
+      ],
+      "8": [
+        21,
+        21,
+        56,
+        57
+      ],
+      "80": [
+        23,
+        20,
+        53,
+        60
+      ],
+      "81": [
+        31,
+        36,
+        35,
+        24
+      ],
+      "82": [
+        18,
+        20,
+        55,
+        53
+      ],
+      "83": [
+        24,
+        26,
+        45,
+        48
+      ],
+      "84": [
+        21,
+        21,
+        52,
+        53
+      ],
+      "85": [
+        17,
+        11,
+        61,
+        76
+      ],
+      "86": [
+        26,
+        26,
+        55,
+        46
+      ],
+      "87": [
+        15,
+        16,
+        66,
+        67
+      ],
+      "88": [
+        19,
+        29,
+        53,
+        37
+      ],
+      "89": [
+        10,
+        20,
+        78,
+        58
+      ],
+      "9": [
+        13,
+        18,
+        66,
+        62
+      ],
+      "90": [
+        30,
+        33,
+        36,
+        31
+      ],
+      "91": [
+        14,
+        15,
+        61,
+        62
+      ],
+      "92": [
+        16,
+        21,
+        65,
+        55
+      ],
+      "93": [
+        16,
+        21,
+        61,
+        48
+      ],
+      "94": [
+        17,
+        20,
+        58,
+        56
+      ],
+      "95": [
+        13,
+        11,
+        72,
+        73
+      ],
+      "96": [
+        21,
+        22,
+        51,
+        52
+      ],
+      "97": [
+        16,
+        15,
+        58,
+        62
+      ],
+      "98": [
+        25,
+        30,
+        50,
+        39
+      ],
+      "99": [
+        11,
+        19,
+        77,
+        59
+      ]
+    }
+  },
+  "sprites": "c0542f7c51215d9672439012838c99f520596cbd"
+}

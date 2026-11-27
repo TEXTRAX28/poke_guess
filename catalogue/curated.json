@@ -1,0 +1,1182 @@
+{
+  "version": "2026.11.3",
+  "language": "en",
+  "matching_version": "en-single-edit-v1",
+  "scoring_version": "editorial-v1",
+  "entities": [
+    {
+      "id": "game-ruby",
+      "name": "Pokémon Ruby Version",
+      "type": "Game title",
+      "aliases": [
+        "Ruby",
+        "Pokémon Ruby",
+        "Ruby Version",
+        "Pokemon Ruby Version",
+        "Pokemon Ruby"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Game Boy Advance game on 2003-07-25.",
+      "platform": "Game Boy Advance",
+      "release_date": "2003-07-25",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-sapphire",
+      "name": "Pokémon Sapphire Version",
+      "type": "Game title",
+      "aliases": [
+        "Sapphire",
+        "Pokémon Sapphire",
+        "Sapphire Version",
+        "Pokemon Sapphire Version",
+        "Pokemon Sapphire"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Game Boy Advance game on 2003-07-25.",
+      "platform": "Game Boy Advance",
+      "release_date": "2003-07-25",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-firered",
+      "name": "Pokémon FireRed Version",
+      "type": "Game title",
+      "aliases": [
+        "FireRed",
+        "Pokémon FireRed",
+        "FireRed Version",
+        "Fire Red",
+        "Pokemon FireRed Version",
+        "Pokemon FireRed"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Game Boy Advance game on 2004-10-01.",
+      "platform": "Game Boy Advance",
+      "release_date": "2004-10-01",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-leafgreen",
+      "name": "Pokémon LeafGreen Version",
+      "type": "Game title",
+      "aliases": [
+        "LeafGreen",
+        "Pokémon LeafGreen",
+        "LeafGreen Version",
+        "Leaf Green",
+        "Pokemon LeafGreen Version",
+        "Pokemon LeafGreen"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Game Boy Advance game on 2004-10-01.",
+      "platform": "Game Boy Advance",
+      "release_date": "2004-10-01",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-emerald",
+      "name": "Pokémon Emerald Version",
+      "type": "Game title",
+      "aliases": [
+        "Emerald",
+        "Pokémon Emerald",
+        "Emerald Version",
+        "Pokemon Emerald Version",
+        "Pokemon Emerald"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Game Boy Advance game on 2005-10-21.",
+      "platform": "Game Boy Advance",
+      "release_date": "2005-10-21",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-diamond",
+      "name": "Pokémon Diamond Version",
+      "type": "Game title",
+      "aliases": [
+        "Diamond",
+        "Pokémon Diamond",
+        "Diamond Version",
+        "Pokemon Diamond Version",
+        "Pokemon Diamond"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2007-07-27.",
+      "platform": "Nintendo DS",
+      "release_date": "2007-07-27",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-pearl",
+      "name": "Pokémon Pearl Version",
+      "type": "Game title",
+      "aliases": [
+        "Pearl",
+        "Pokémon Pearl",
+        "Pearl Version",
+        "Pokemon Pearl Version",
+        "Pokemon Pearl"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2007-07-27.",
+      "platform": "Nintendo DS",
+      "release_date": "2007-07-27",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-platinum",
+      "name": "Pokémon Platinum Version",
+      "type": "Game title",
+      "aliases": [
+        "Platinum",
+        "Pokémon Platinum",
+        "Platinum Version",
+        "Pokemon Platinum Version",
+        "Pokemon Platinum"
+      ],
+      "source": "https://www.nintendo.com/en-gb/Games/Nintendo-DS/Pokemon-Platinum-Version-272321.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2009-05-22.",
+      "platform": "Nintendo DS",
+      "release_date": "2009-05-22",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-heartgold",
+      "name": "Pokémon HeartGold Version",
+      "type": "Game title",
+      "aliases": [
+        "HeartGold",
+        "Pokémon HeartGold",
+        "HeartGold Version",
+        "Heart Gold",
+        "Pokemon HeartGold Version",
+        "Pokemon HeartGold"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2010-03-26.",
+      "platform": "Nintendo DS",
+      "release_date": "2010-03-26",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-soulsilver",
+      "name": "Pokémon SoulSilver Version",
+      "type": "Game title",
+      "aliases": [
+        "SoulSilver",
+        "Pokémon SoulSilver",
+        "SoulSilver Version",
+        "Soul Silver",
+        "Pokemon SoulSilver Version",
+        "Pokemon SoulSilver"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2010-03-26.",
+      "platform": "Nintendo DS",
+      "release_date": "2010-03-26",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-black",
+      "name": "Pokémon Black Version",
+      "type": "Game title",
+      "aliases": [
+        "Black",
+        "Pokémon Black",
+        "Black Version",
+        "Pokemon Black Version",
+        "Pokemon Black"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2011-03-04.",
+      "platform": "Nintendo DS",
+      "release_date": "2011-03-04",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-white",
+      "name": "Pokémon White Version",
+      "type": "Game title",
+      "aliases": [
+        "White",
+        "Pokémon White",
+        "White Version",
+        "Pokemon White Version",
+        "Pokemon White"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2011-03-04.",
+      "platform": "Nintendo DS",
+      "release_date": "2011-03-04",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-black-2",
+      "name": "Pokémon Black Version 2",
+      "type": "Game title",
+      "aliases": [
+        "Black 2",
+        "Pokémon Black 2",
+        "Black Version 2",
+        "Pokemon Black Version 2",
+        "Pokemon Black 2"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2012-10-12.",
+      "platform": "Nintendo DS",
+      "release_date": "2012-10-12",
+      "release_market": "UK"
+    },
+    {
+      "id": "game-white-2",
+      "name": "Pokémon White Version 2",
+      "type": "Game title",
+      "aliases": [
+        "White 2",
+        "Pokémon White 2",
+        "White Version 2",
+        "Pokemon White Version 2",
+        "Pokemon White 2"
+      ],
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "description": "Nintendo’s UK retrospective lists this Nintendo DS game on 2012-10-12.",
+      "platform": "Nintendo DS",
+      "release_date": "2012-10-12",
+      "release_market": "UK"
+    },
+    {
+      "id": "sinnoh-leader-roark",
+      "name": "Roark",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "description": "Oreburgh City’s Gym Leader in Pokémon Diamond Version.",
+      "continuity": "core games"
+    },
+    {
+      "id": "sinnoh-leader-gardenia",
+      "name": "Gardenia",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "description": "Eterna City’s Gym Leader in Pokémon Diamond Version.",
+      "continuity": "core games"
+    },
+    {
+      "id": "sinnoh-leader-fantina",
+      "name": "Fantina",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "description": "Hearthome City’s Gym Leader in Pokémon Diamond Version.",
+      "continuity": "core games"
+    },
+    {
+      "id": "sinnoh-leader-maylene",
+      "name": "Maylene",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "description": "Veilstone City’s Gym Leader in Pokémon Diamond Version.",
+      "continuity": "core games"
+    },
+    {
+      "id": "sinnoh-leader-crasher-wake",
+      "name": "Crasher Wake",
+      "type": "Character",
+      "aliases": [
+        "Wake"
+      ],
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "description": "Pastoria City’s Gym Leader in Pokémon Diamond Version.",
+      "continuity": "core games"
+    },
+    {
+      "id": "sinnoh-leader-byron",
+      "name": "Byron",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "description": "Canalave City’s Gym Leader in Pokémon Diamond Version.",
+      "continuity": "core games"
+    },
+    {
+      "id": "sinnoh-leader-candice",
+      "name": "Candice",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "description": "Snowpoint City’s Gym Leader in Pokémon Diamond Version.",
+      "continuity": "core games"
+    },
+    {
+      "id": "sinnoh-leader-volkner",
+      "name": "Volkner",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "description": "Sunyshore City’s Gym Leader in Pokémon Diamond Version.",
+      "continuity": "core games"
+    },
+    {
+      "id": "galactic-cyrus",
+      "name": "Cyrus",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://diamondpearl.pokemon.com/en-us/story/",
+      "description": "Team Galactic’s boss in Brilliant Diamond and Shining Pearl.",
+      "continuity": "core games"
+    },
+    {
+      "id": "galactic-mars",
+      "name": "Mars",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://diamondpearl.pokemon.com/en-us/story/",
+      "description": "Team Galactic’s commander in Brilliant Diamond and Shining Pearl.",
+      "continuity": "core games"
+    },
+    {
+      "id": "galactic-jupiter",
+      "name": "Jupiter",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://diamondpearl.pokemon.com/en-us/story/",
+      "description": "Team Galactic’s commander in Brilliant Diamond and Shining Pearl.",
+      "continuity": "core games"
+    },
+    {
+      "id": "galactic-saturn",
+      "name": "Saturn",
+      "type": "Character",
+      "aliases": [],
+      "source": "https://diamondpearl.pokemon.com/en-us/story/",
+      "description": "Team Galactic’s commander in Brilliant Diamond and Shining Pearl.",
+      "continuity": "core games"
+    },
+    {
+      "id": "film-shelf-01",
+      "name": "Pokémon: The First Movie",
+      "type": "Film title",
+      "aliases": [
+        "The First Movie",
+        "Mewtwo Strikes Back",
+        "Pokémon The First Movie",
+        "Pokemon: The First Movie - Mewtwo Strikes Back",
+        "Pokemon: The First Movie",
+        "Pokemon The First Movie"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 1999.",
+      "index_year": 1999,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-02",
+      "name": "Pokémon the Movie 2000",
+      "type": "Film title",
+      "aliases": [
+        "The Power of One",
+        "Pokémon 2000",
+        "Pokemon the Movie 2000: The Power of One",
+        "Pokemon the Movie 2000",
+        "Pokemon 2000"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2000.",
+      "index_year": 2000,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-03",
+      "name": "Pokémon 3: The Movie",
+      "type": "Film title",
+      "aliases": [
+        "Spell of the Unown",
+        "Spell of the Unown: Entei",
+        "Pokémon 3",
+        "Pokemon 3 The Movie",
+        "Pokemon 3: The Movie",
+        "Pokemon 3"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2001.",
+      "index_year": 2001,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-04",
+      "name": "Pokémon 4Ever",
+      "type": "Film title",
+      "aliases": [
+        "Pokémon 4 Ever",
+        "Celebi: Voice of the Forest",
+        "Celebi Voice of the Forest",
+        "Pokemon 4Ever",
+        "Pokemon 4 Ever"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2002.",
+      "index_year": 2002,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-05",
+      "name": "Pokémon Heroes",
+      "type": "Film title",
+      "aliases": [
+        "Pokemon Heroes: Latios and Latias",
+        "Pokemon Heroes"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2003.",
+      "index_year": 2003,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-06",
+      "name": "Jirachi: Wish Maker",
+      "type": "Film title",
+      "aliases": [
+        "Jirachi Wish Maker",
+        "Pokemon: Jirachi Wish Maker"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2004.",
+      "index_year": 2004,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-07",
+      "name": "Pokémon: Destiny Deoxys",
+      "type": "Film title",
+      "aliases": [
+        "Destiny Deoxys",
+        "Pokémon Destiny Deoxys",
+        "Pokemon: Destiny Deoxys",
+        "Pokemon Destiny Deoxys"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2005.",
+      "index_year": 2005,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-08",
+      "name": "Pokémon: Lucario and the Mystery of Mew",
+      "type": "Film title",
+      "aliases": [
+        "Lucario and the Mystery of Mew",
+        "Pokemon: Lucario and the Mystery of Mew"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2006.",
+      "index_year": 2006,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-09",
+      "name": "Pokémon the Movie: Diancie and the Cocoon of Destruction",
+      "type": "Film title",
+      "aliases": [
+        "Diancie and the Cocoon of Destruction",
+        "Pokemon the Movie: Diancie and the Cocoon of Destruction"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2014.",
+      "index_year": 2014,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-10",
+      "name": "Pokémon the Movie: Genesect and the Legend Awakened",
+      "type": "Film title",
+      "aliases": [
+        "Genesect and the Legend Awakened",
+        "Pokemon the Movie: Genesect and the Legend Awakened"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2014.",
+      "index_year": 2014,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-11",
+      "name": "Pokémon the Movie: Hoopa and the Clash of Ages",
+      "type": "Film title",
+      "aliases": [
+        "Hoopa and the Clash of Ages",
+        "Pokemon the Movie: Hoopa and the Clash of Ages"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2015.",
+      "index_year": 2015,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-12",
+      "name": "Pokémon the Movie: Volcanion and the Mechanical Marvel",
+      "type": "Film title",
+      "aliases": [
+        "Volcanion and the Mechanical Marvel",
+        "Pokemon the Movie: Volcanion and the Mechanical Marvel"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2016.",
+      "index_year": 2016,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-13",
+      "name": "Pokémon the Movie: I Choose You!",
+      "type": "Film title",
+      "aliases": [
+        "I Choose You!",
+        "I Choose You",
+        "Pokemon the Movie: I Choose You!"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2017.",
+      "index_year": 2017,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-14",
+      "name": "Pokémon the Movie: The Power of Us",
+      "type": "Film title",
+      "aliases": [
+        "The Power of Us",
+        "Pokemon the Movie: The Power of Us"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2018.",
+      "index_year": 2018,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-15",
+      "name": "Pokémon: Mewtwo Strikes Back—Evolution",
+      "type": "Film title",
+      "aliases": [
+        "Mewtwo Strikes Back Evolution",
+        "Mewtwo Strikes Back: Evolution",
+        "Mewtwo Strikes Back - Evolution",
+        "Pokemon: Mewtwo Strikes Back—Evolution"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2020.",
+      "index_year": 2020,
+      "release_market": "US index"
+    },
+    {
+      "id": "film-shelf-16",
+      "name": "Pokémon the Movie: Secrets of the Jungle",
+      "type": "Film title",
+      "aliases": [
+        "Secrets of the Jungle",
+        "Pokemon the Movie: Secrets of the Jungle"
+      ],
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "description": "The official US movie index lists this animated feature under 2021.",
+      "index_year": 2021,
+      "release_market": "US index"
+    },
+    {
+      "id": "tv-season-1",
+      "name": "Pokémon: Indigo League",
+      "type": "TV season",
+      "aliases": [
+        "Indigo League",
+        "Pokémon Indigo League",
+        "Pokemon: Indigo League",
+        "Pokemon Indigo League"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 1 of the English-language TV anime.",
+      "season": 1
+    },
+    {
+      "id": "tv-season-2",
+      "name": "Pokémon: Adventures in the Orange Islands",
+      "type": "TV season",
+      "aliases": [
+        "Adventures in the Orange Islands",
+        "Pokémon Adventures in the Orange Islands",
+        "Pokemon: Adventures in the Orange Islands",
+        "Pokemon Adventures in the Orange Islands"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 2 of the English-language TV anime.",
+      "season": 2
+    },
+    {
+      "id": "tv-season-3",
+      "name": "Pokémon: The Johto Journeys",
+      "type": "TV season",
+      "aliases": [
+        "The Johto Journeys",
+        "Pokémon The Johto Journeys",
+        "Pokemon: The Johto Journeys",
+        "Pokemon The Johto Journeys"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 3 of the English-language TV anime.",
+      "season": 3
+    },
+    {
+      "id": "tv-season-4",
+      "name": "Pokémon: Johto League Champions",
+      "type": "TV season",
+      "aliases": [
+        "Johto League Champions",
+        "Pokémon Johto League Champions",
+        "Pokemon: Johto League Champions",
+        "Pokemon Johto League Champions"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 4 of the English-language TV anime.",
+      "season": 4
+    },
+    {
+      "id": "tv-season-5",
+      "name": "Pokémon: Master Quest",
+      "type": "TV season",
+      "aliases": [
+        "Master Quest",
+        "Pokémon Master Quest",
+        "Pokemon: Master Quest",
+        "Pokemon Master Quest"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 5 of the English-language TV anime.",
+      "season": 5
+    },
+    {
+      "id": "tv-season-6",
+      "name": "Pokémon Advanced",
+      "type": "TV season",
+      "aliases": [
+        "Advanced",
+        "Pokemon Advanced"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 6 of the English-language TV anime.",
+      "season": 6
+    },
+    {
+      "id": "tv-season-7",
+      "name": "Pokémon: Advanced Challenge",
+      "type": "TV season",
+      "aliases": [
+        "Advanced Challenge",
+        "Pokémon Advanced Challenge",
+        "Pokemon: Advanced Challenge",
+        "Pokemon Advanced Challenge"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 7 of the English-language TV anime.",
+      "season": 7
+    },
+    {
+      "id": "tv-season-8",
+      "name": "Pokémon: Advanced Battle",
+      "type": "TV season",
+      "aliases": [
+        "Advanced Battle",
+        "Pokémon Advanced Battle",
+        "Pokemon: Advanced Battle",
+        "Pokemon Advanced Battle"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 8 of the English-language TV anime.",
+      "season": 8
+    },
+    {
+      "id": "tv-season-9",
+      "name": "Pokémon: Battle Frontier",
+      "type": "TV season",
+      "aliases": [
+        "Battle Frontier",
+        "Pokémon Battle Frontier",
+        "Pokemon: Battle Frontier",
+        "Pokemon Battle Frontier"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 9 of the English-language TV anime.",
+      "season": 9
+    },
+    {
+      "id": "tv-season-10",
+      "name": "Pokémon: Diamond and Pearl",
+      "type": "TV season",
+      "aliases": [
+        "Diamond and Pearl",
+        "Pokémon Diamond and Pearl",
+        "Pokemon: Diamond and Pearl",
+        "Pokemon Diamond and Pearl"
+      ],
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "description": "Season 10 of the English-language TV anime.",
+      "season": 10
+    },
+    {
+      "id": "manga-adventures",
+      "name": "Pokémon Adventures",
+      "type": "Manga series",
+      "aliases": [
+        "Adventures",
+        "Pokemon Adventures"
+      ],
+      "source": "https://www.viz.com/manga-books/manga/pokemon-adventures-volume-1/product/1958",
+      "description": "The first English VIZ volume follows Red.",
+      "continuity": "Pokémon Adventures"
+    },
+    {
+      "id": "manga-hareta",
+      "name": "Pokémon Diamond and Pearl Adventure!",
+      "type": "Manga series",
+      "aliases": [
+        "Diamond and Pearl Adventure!",
+        "Diamond and Pearl Adventure",
+        "Pokémon Diamond and Pearl Adventure",
+        "Pokemon Diamond and Pearl Adventure!",
+        "Pokemon Diamond and Pearl Adventure"
+      ],
+      "source": "https://www.viz.com/manga-books/manga/pokemon-diamond-and-pearl-adventure-volume-1-0/product/1744",
+      "description": "The first English VIZ volume follows Hareta.",
+      "continuity": "Pokémon Diamond and Pearl Adventure!"
+    },
+    {
+      "id": "manga-horizon",
+      "name": "Pokémon Horizon: Sun & Moon",
+      "type": "Manga series",
+      "aliases": [
+        "Horizon: Sun & Moon",
+        "Horizon Sun and Moon",
+        "Pokémon Horizon: Sun and Moon",
+        "Pokemon Horizon: Sun & Moon",
+        "Pokemon Horizon: Sun and Moon"
+      ],
+      "source": "https://www.viz.com/manga-books/manga/pokemon-volume-1-0/product/5560",
+      "description": "The first English VIZ volume follows Akira.",
+      "continuity": "Pokémon Horizon: Sun & Moon"
+    },
+    {
+      "id": "manga-journeys",
+      "name": "Pokémon Journeys",
+      "type": "Manga series",
+      "aliases": [
+        "Journeys",
+        "Pokemon Journeys"
+      ],
+      "source": "https://www.viz.com/manga-books/manga/pokemon-journeys-volume-1-0/product/6870",
+      "description": "The first English VIZ volume follows Ash and Goh.",
+      "continuity": "Pokémon Journeys"
+    }
+  ],
+  "questions": [
+    {
+      "id": "main-series-ds",
+      "version": 1,
+      "status": "draft",
+      "category": "Games",
+      "difficulty": "easy",
+      "answer_type": "Game title",
+      "scope": "Nintendo DS · core RPG releases · English titles",
+      "prompt": "Name a main-series Pokémon game first released for Nintendo DS.",
+      "hint": "One game title",
+      "explanation": "Nintendo records this individual version under the platform. Paired releases count separately.",
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "answers": {
+        "game-diamond": 10,
+        "game-pearl": 25,
+        "game-platinum": 10,
+        "game-heartgold": 50,
+        "game-soulsilver": 50,
+        "game-black": 25,
+        "game-white": 50,
+        "game-black-2": 75,
+        "game-white-2": 100
+      }
+    },
+    {
+      "id": "main-series-gba",
+      "version": 1,
+      "status": "draft",
+      "category": "Games",
+      "difficulty": "medium",
+      "answer_type": "Game title",
+      "scope": "Game Boy Advance · core RPG releases · English titles",
+      "prompt": "Name a main-series Pokémon game first released for Game Boy Advance.",
+      "hint": "One game title",
+      "explanation": "Nintendo records this individual version under the platform. Paired releases count separately.",
+      "source": "https://www.nintendo.com/en-gb/News/2016/August/What-is-Pokemon-Catch-up-on-the-phenomenon-with-our-feature-news-1128960.html",
+      "answers": {
+        "game-ruby": 10,
+        "game-sapphire": 25,
+        "game-firered": 50,
+        "game-leafgreen": 75,
+        "game-emerald": 10
+      }
+    },
+    {
+      "id": "diamond-gym-leaders",
+      "version": 1,
+      "status": "draft",
+      "category": "Characters",
+      "difficulty": "medium",
+      "answer_type": "Character",
+      "scope": "Pokémon Diamond Version · Sinnoh League",
+      "prompt": "Name a Gym Leader who awards a badge in Pokémon Diamond Version.",
+      "hint": "Trainer name",
+      "explanation": "The original Nintendo DS manual pairs each of the eight Sinnoh Gym Leaders with a city and badge on pages 16–17.",
+      "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Pokemon_Diamond",
+      "answers": {
+        "sinnoh-leader-roark": 10,
+        "sinnoh-leader-gardenia": 25,
+        "sinnoh-leader-fantina": 25,
+        "sinnoh-leader-maylene": 50,
+        "sinnoh-leader-crasher-wake": 25,
+        "sinnoh-leader-byron": 75,
+        "sinnoh-leader-candice": 50,
+        "sinnoh-leader-volkner": 50
+      },
+      "scope_entity_ids": [
+        "game-diamond"
+      ]
+    },
+    {
+      "id": "galactic-command",
+      "version": 2,
+      "status": "draft",
+      "category": "Characters",
+      "difficulty": "medium",
+      "answer_type": "Character",
+      "scope": "Brilliant Diamond & Shining Pearl · Sinnoh story",
+      "prompt": "Name the boss or a commander of Team Galactic in the Sinnoh remakes.",
+      "hint": "Character name",
+      "explanation": "The official story guide identifies Cyrus as boss and gives profiles for three commanders.",
+      "source": "https://diamondpearl.pokemon.com/en-us/story/",
+      "answers": {
+        "galactic-cyrus": 10,
+        "galactic-mars": 25,
+        "galactic-jupiter": 50,
+        "galactic-saturn": 75
+      }
+    },
+    {
+      "id": "films-early",
+      "version": 1,
+      "status": "draft",
+      "category": "Films",
+      "difficulty": "medium",
+      "answer_type": "Film title",
+      "scope": "Official US movie index · 1999–2006 · English titles",
+      "prompt": "Name an animated Pokémon film listed for 1999–2006.",
+      "hint": "Film title or distinctive subtitle",
+      "explanation": "The year follows the US movie index. International premieres and Japanese theatrical dates can differ.",
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "answers": {
+        "film-shelf-01": 10,
+        "film-shelf-02": 25,
+        "film-shelf-03": 50,
+        "film-shelf-04": 50,
+        "film-shelf-05": 50,
+        "film-shelf-06": 75,
+        "film-shelf-07": 75,
+        "film-shelf-08": 50
+      }
+    },
+    {
+      "id": "films-late",
+      "version": 1,
+      "status": "draft",
+      "category": "Films",
+      "difficulty": "hard",
+      "answer_type": "Film title",
+      "scope": "Official US movie index · 2014–2021 · English titles",
+      "prompt": "Name an animated Pokémon film listed for 2014–2021.",
+      "hint": "Film title or distinctive subtitle",
+      "explanation": "The year follows the US movie index. International premieres and Japanese theatrical dates can differ.",
+      "source": "https://www.pokemon.com/us/animation/movies",
+      "answers": {
+        "film-shelf-09": 75,
+        "film-shelf-10": 75,
+        "film-shelf-11": 50,
+        "film-shelf-12": 100,
+        "film-shelf-13": 10,
+        "film-shelf-14": 25,
+        "film-shelf-15": 25,
+        "film-shelf-16": 50
+      }
+    },
+    {
+      "id": "anime-seasons-1",
+      "version": 1,
+      "status": "draft",
+      "category": "Anime",
+      "difficulty": "medium",
+      "answer_type": "TV season",
+      "scope": "English TV anime · seasons 1–5",
+      "prompt": "Name one of the English-dubbed Pokémon seasons numbered 1–5.",
+      "hint": "Season title",
+      "explanation": "The official English season directory lists this title in seasons 1–5.",
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "answers": {
+        "tv-season-1": 10,
+        "tv-season-2": 50,
+        "tv-season-3": 25,
+        "tv-season-4": 75,
+        "tv-season-5": 50
+      }
+    },
+    {
+      "id": "anime-seasons-6",
+      "version": 1,
+      "status": "draft",
+      "category": "Anime",
+      "difficulty": "medium",
+      "answer_type": "TV season",
+      "scope": "English TV anime · seasons 6–10",
+      "prompt": "Name one of the English-dubbed Pokémon seasons numbered 6–10.",
+      "hint": "Season title",
+      "explanation": "The official English season directory lists this title in seasons 6–10.",
+      "source": "https://www.pokemon.com/us/pokemon-episodes/16_13-the-names-n/",
+      "answers": {
+        "tv-season-6": 10,
+        "tv-season-7": 25,
+        "tv-season-8": 50,
+        "tv-season-9": 25,
+        "tv-season-10": 10
+      }
+    },
+    {
+      "id": "viz-first-volumes",
+      "version": 1,
+      "status": "draft",
+      "category": "Manga",
+      "difficulty": "hard",
+      "answer_type": "Manga series",
+      "scope": "VIZ English manga · series titles · four first volumes",
+      "prompt": "Which manga series opens with Red, Hareta, Akira, or the duo Ash and Goh?",
+      "hint": "Series title",
+      "explanation": "Each first volume on this four-title shelf introduces one of the leads in the question. The answer is the series title.",
+      "source": "https://www.viz.com/copyrights",
+      "answers": {
+        "manga-adventures": 10,
+        "manga-hareta": 75,
+        "manga-horizon": 100,
+        "manga-journeys": 25
+      }
+    }
+  ],
+  "priors": {
+    "kanto-water": {
+      "10": [
+        "Squirtle",
+        "Blastoise",
+        "Magikarp",
+        "Gyarados"
+      ],
+      "25": [
+        "Psyduck",
+        "Lapras",
+        "Vaporeon",
+        "Staryu",
+        "Wartortle",
+        "Slowpoke"
+      ],
+      "50": [
+        "Poliwag",
+        "Poliwhirl",
+        "Poliwrath",
+        "Tentacool",
+        "Starmie",
+        "Slowbro",
+        "Horsea",
+        "Goldeen",
+        "Krabby"
+      ],
+      "75": [
+        "Dewgong",
+        "Seel",
+        "Cloyster",
+        "Shellder",
+        "Tentacruel",
+        "Kingler",
+        "Seadra",
+        "Golduck",
+        "Omanyte",
+        "Kabuto"
+      ],
+      "100": [
+        "Seaking",
+        "Omastar",
+        "Kabutops"
+      ]
+    },
+    "kanto-fire": {
+      "10": [
+        "Charmander",
+        "Charizard"
+      ],
+      "25": [
+        "Charmeleon",
+        "Vulpix",
+        "Growlithe",
+        "Flareon"
+      ],
+      "50": [
+        "Arcanine",
+        "Ninetales",
+        "Ponyta",
+        "Moltres"
+      ],
+      "75": [
+        "Rapidash",
+        "Magmar"
+      ]
+    },
+    "kanto-electric": {
+      "10": [
+        "Pikachu",
+        "Raichu"
+      ],
+      "25": [
+        "Jolteon",
+        "Zapdos"
+      ],
+      "50": [
+        "Magnemite",
+        "Voltorb"
+      ],
+      "75": [
+        "Electrode",
+        "Magneton",
+        "Electabuzz"
+      ]
+    },
+    "effort-berries": {
+      "25": [
+        "Pomeg Berry"
+      ],
+      "50": [
+        "Kelpsy Berry",
+        "Tamato Berry"
+      ],
+      "75": [
+        "Qualot Berry",
+        "Grepa Berry"
+      ],
+      "100": [
+        "Hondew Berry"
+      ]
+    },
+    "sinnoh-settlements": {
+      "10": [
+        "Twinleaf Town",
+        "Jubilife City"
+      ],
+      "25": [
+        "Eterna City",
+        "Hearthome City",
+        "Sandgem Town"
+      ],
+      "50": [
+        "Veilstone City",
+        "Oreburgh City",
+        "Snowpoint City",
+        "Sunyshore City"
+      ],
+      "75": [
+        "Canalave City",
+        "Pastoria City",
+        "Floaroma Town",
+        "Solaceon Town"
+      ],
+      "100": [
+        "Celestic Town"
+      ]
+    },
+    "weak-grass": {
+      "10": [
+        "Fire"
+      ],
+      "25": [
+        "Flying"
+      ],
+      "50": [
+        "Ice",
+        "Bug"
+      ],
+      "75": [
+        "Poison"
+      ]
+    },
+    "weak-rock": {
+      "10": [
+        "Water"
+      ],
+      "25": [
+        "Grass"
+      ],
+      "50": [
+        "Fighting",
+        "Ground"
+      ],
+      "75": [
+        "Steel"
+      ]
+    },
+    "water-moves": {
+      "10": [
+        "Surf",
+        "Water Gun"
+      ],
+      "25": [
+        "Hydro Pump",
+        "Waterfall"
+      ],
+      "50": [
+        "Bubble",
+        "Bubble Beam"
+      ],
+      "75": [
+        "Withdraw",
+        "Crabhammer"
+      ],
+      "100": [
+        "Clamp"
+      ]
+    },
+    "kanto-abilities": {
+      "10": [
+        "Blaze"
+      ],
+      "25": [
+        "Torrent",
+        "Overgrow"
+      ],
+      "50": [
+        "Chlorophyll"
+      ],
+      "75": [
+        "Solar Power",
+        "Rain Dish"
+      ]
+    }
+  },
+  "alias_policy": "English. Explicit alternate input spellings selected during release review. Candidate aliases are scoped to the named entity and never promoted automatically.",
+  "upstream_revision": "cd5f6c6232f23430aa6089896d96230f5f7ecef4",
+  "derived_versions": {
+    "kanto-fire": 2,
+    "kanto-water": 2,
+    "kanto-electric": 2,
+    "sinnoh-settlements": 3,
+    "effort-berries": 2,
+    "water-moves": 2,
+    "kanto-abilities": 2
+  }
+}

@@ -1,0 +1,2 @@
+# The asset manifest verifies these upstream notices byte-for-byte.
+web/assets/fonts/*-OFL.txt -text

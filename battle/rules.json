@@ -1,0 +1,21 @@
+{
+  "ROUNDS": 7, "ROUND_SECONDS": 25, "GRACE_SECONDS": 1, "HITS_TO_KO": 4,
+  "DAILY_RESET_TZ": "UTC", "LAUNCH_DATE": "2026-11-26",
+  "START_LABEL": "ENTER THE TALL GRASS", "DEFAULT_PARTNER": 25, "BATTLE_PARTNER_VIEW": "back",
+  "PARTNER_POOL": [1, 151], "OPPONENT_POOL": [1, 649],
+  "EASY_OPPONENTS": [1,4,7,10,12,16,19,25,35,37,39,41,43,52,54,58,60,63,66,74,79,92,95,104,113,129,131,132,133,143,147,152,155,158,175,179,183,196,197,202,252,255,258,280,311,312,387,390,393,403,417,447,495,498,501,570,587],
+  "DIFFICULTIES": {
+    "easy": {"label":"Easy","description":"Familiar faces, places and moves.","minimum":60,"ko":100},
+    "medium": {"label":"Medium","description":"Abilities, evolutions and Gym Leaders.","minimum":30,"ko":150},
+    "hard": {"label":"Hard","description":"Game-specific discoveries and spin-offs.","minimum":20,"ko":200}
+  },
+  "FLAWLESS_BONUS": 100, "OBSERVED_MINIMUM": 200, "PRIOR_WEIGHT": 50, "REVEAL_MINIMUM": 50,
+  "MIN_LIBRARY": 60, "CATEGORY_CAP": 2,
+  "TIERS": [
+    {"label":"Common","points":10,"fame":5,"min_share":0.08,"prior":0.54,"gem":"stone","square":"⬜","message":"A glancing hit."},
+    {"label":"Uncommon","points":25,"fame":4,"min_share":0.03,"prior":0.055,"gem":"leaf","square":"🟩","message":"A solid hit."},
+    {"label":"Rare","points":50,"fame":3,"min_share":0.01,"prior":0.02,"gem":"drop","square":"🟦","message":"It's super effective!"},
+    {"label":"Very Rare","points":75,"fame":2,"min_share":0.002,"prior":0.006,"gem":"star","square":"🟪","message":"A critical hit!"},
+    {"label":"Legendary","points":100,"fame":1,"min_share":0,"prior":0.001,"gem":"crown","square":"🟨","message":"A critical hit!"}
+  ]
+}
