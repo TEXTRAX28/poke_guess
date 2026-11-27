@@ -848,7 +848,7 @@ function feedback(s, animate) {
     <div class="button-row">${key("next", "Next round" + " " + icon("right"), "hot")}<strong>${s.total} pts</strong></div></section>`;
   frame(s.difficulty, "battle", s.partner.id, s.opponent.id);
   if (animate) {
-    field.play(hit, outcome.points, false, true, false, outcome.move?.key, settle);
+    field.play(hit, outcome.points, outcome.move?.key, settle);
     if (hit && outcome.move) sound.play("move", outcome.move.key);
     sound.play(hit ? "hit" : "miss", tier?.label);
     animation = window.setTimeout(settle, 1100);
@@ -879,7 +879,7 @@ function terminal(s) {
   terminalSkip = finish; $("#next").onclick = finish;
   if (outcome.status === "hit") {
     sound.play("move", outcome.move?.key); sound.play("hit", outcome.tier);
-    field.play(true, outcome.points, false, true, false, outcome.move?.key, () => {});
+    field.play(true, outcome.points, outcome.move?.key, () => {});
   } else sound.play("miss");
   animation = window.setTimeout(() => {
     if (!finished && serial === generation) field.terminal(win ? "ko" : "loss", finish);

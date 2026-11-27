@@ -93,21 +93,18 @@ export const timelines = {
     idle,
   ],
 };
-export function pose(key, tick, hit, hadTarget, rare = false) {
+export function pose(key, tick, hit, rare = false) {
   const series = timelines[key] || timelines.gesture;
   const [dx, dy, recoil, flash, effect, stage] = series[tick] || idle;
-  const dodge = !hit && hadTarget && tick >= 3 && tick <= 4;
-  const counter = !hit && hadTarget && tick >= 8 && tick <= 10;
+  const dodge = !hit && tick >= 3 && tick <= 4;
+  const counter = !hit && tick >= 8 && tick <= 10;
   return {
     dx,
     dy,
-    recoil: hadTarget ? (hit ? recoil : dodge ? 5 : counter ? -4 : 0) : 0,
+    recoil: hit ? recoil : dodge ? 5 : counter ? -4 : 0,
     lift: dodge ? -2 : counter ? 1 : 0,
-    flash: hit && hadTarget && flash,
-    effect:
-      (hadTarget && (hit || effect !== "impact")) || effect === "speed"
-        ? effect
-        : "",
+    flash: hit && flash,
+    effect: !hit && effect === "impact" ? "" : effect,
     stage,
     rare,
     dodge,

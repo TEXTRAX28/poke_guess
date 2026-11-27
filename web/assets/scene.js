@@ -404,14 +404,13 @@ export class Field {
     this.last = 0;
     this.frame = requestAnimationFrame(loop);
   }
-  play(hit, points, ko, hadTarget, escaped, move, finished) {
+  play(hit, points, move, finished) {
     clearTimeout(this.effectTimer);
     this.ending = null;
     this.finished = finished;
     this.effect = {
       hit,
       points,
-      hadTarget,
       move: move || "gesture",
       start: performance.now(),
     };
@@ -500,7 +499,7 @@ export class Field {
     const e = this.effect,
       age = e ? performance.now() - e.start : 0;
     const beat = e ? Math.min(14, Math.floor(age / 80)) : 0;
-    const movePose = pose(e?.move, beat, e?.hit, e?.hadTarget, e?.points >= 75);
+    const movePose = pose(e?.move, beat, e?.hit, e?.points >= 75);
     if (e) {
       this.canvas.dataset.move = e.move;
       this.canvas.dataset.beat = String(beat);
@@ -557,7 +556,7 @@ export class Field {
     }
     c.save();
     const [shakeOn, shakeOff] = timing.attack.shakes;
-    if (e?.hit && e.hadTarget && e.points >= 75 && age >= shakeOn[0] && age < shakeOff[0])
+    if (e?.hit && e.points >= 75 && age >= shakeOn[0] && age < shakeOff[0])
       c.translate(e.points === 100 ? 2 : 1, 0);
     const partner = this.phase === "result" ? null : this.partner;
     const player = getSprite(partner, this.partnerView, () => this.draw());
@@ -622,7 +621,7 @@ export class Field {
           actorY,
           fxPalette,
         );
-      if (e.hit && e.hadTarget && e.points === 100 && beat >= 8 && beat <= 10)
+      if (e.hit && e.points === 100 && beat >= 8 && beat <= 10)
         for (let j = 0; j < 8; j++) {
           const a = (j * Math.PI) / 4,
             r = 9 + (beat - 8) * 3;

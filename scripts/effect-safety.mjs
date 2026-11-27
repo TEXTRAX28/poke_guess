@@ -24,8 +24,8 @@ for (const effect of Object.values(timing)) {
 for (const key of Object.keys(timelines)) {
   const hits = [], counters = [];
   for (let tick = 0; tick < 15; tick++) {
-    hits.push([tick * 80, pose(key, tick, true, true, true).flash]);
-    counters.push([tick * 80, pose(key, tick, false, true).counter && tick === 9]);
+    hits.push([tick * 80, pose(key, tick, true, true).flash]);
+    counters.push([tick * 80, pose(key, tick, false).counter && tick === 9]);
   }
   const knockout = timing.ko.flashes.map(([at]) => timing.attack.duration + at);
   checkFlashes([...edges(hits), ...knockout]);
