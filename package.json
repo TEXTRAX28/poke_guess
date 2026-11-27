@@ -6,6 +6,9 @@
     "lint": "python -m ruff check . && node --check scripts/browser-smoke.cjs && node --check scripts/field-qa.cjs && node --check scripts/pixel-audit.cjs && node --check scripts/courtyard-qa.cjs",
     "test": "python -m pytest -q",
     "validate:prompts": "python -m battle.content validate",
+    "build:partners": "python -m scripts.build_partners build",
+    "validate:partners": "python -m scripts.build_partners validate",
+    "dev:set-xp": "python -m devtools.progress set-xp",
     "build": "python -m scripts.build_battle",
     "test:browser": "node scripts/browser-smoke.cjs",
     "test:courtyard": "node scripts/browser-smoke.cjs --courtyard-evidence --all-partners"
