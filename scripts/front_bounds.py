@@ -9,8 +9,8 @@ from PIL import Image, ImageSequence
 
 from battle.families import reachable
 
-# Upright frames from the original 151-partner release, used when a broad idle
-# loop cannot clear both the door and the controls at the historic display size.
+# Upright frames from the source idle loops clear the door and controls when
+# the full wingspan would make the partner too small on a narrow screen.
 # Values are (zero-based frame, horizontal reflection, banking angle in degrees).
 COMPACT = {
     41: (2, False, 0),
@@ -22,6 +22,7 @@ COMPACT = {
     142: (1, False, 0),
     145: (3, False, 8),
     146: (0, False, 0),
+    169: (14, False, 0),
 }
 
 
