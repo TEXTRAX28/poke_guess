@@ -149,11 +149,13 @@ function viewport() {
 }
 function alignBattle() {
   const box = $(".battle-box") || $(".result-sheet");
-  const edge = box
-    ? Math.round(
-        box.getBoundingClientRect().top - world.getBoundingClientRect().top,
-      )
-    : null;
+  const origin = world.getBoundingClientRect();
+  const edge = box ? Math.round(box.getBoundingClientRect().top - origin.top) : null;
+  field.hud = [...document.querySelectorAll(".utilities button, .nameplate")].filter(el => el.offsetWidth)
+    .map(el => {
+      const r = el.getBoundingClientRect();
+      return {left:r.left-origin.left, right:r.right-origin.left, bottom:r.bottom-origin.top};
+    });
   if (field.boxY !== edge) {
     field.boxY = edge;
     field.build();
@@ -164,17 +166,18 @@ const boxSize = new ResizeObserver(alignBattle);
 function frame(mode, phase, partner, foe) {
   boxSize.disconnect();
   field.boxY = null;
+  world.dataset.screen = screen;
+  $("#home-key").hidden = screen === "home";
   field.set(mode, phase, partner, foe);
   const box = $(".battle-box") || $(".result-sheet");
   if (box) {
     boxSize.observe(box);
+    for (const overlay of document.querySelectorAll(".utilities, .nameplate")) boxSize.observe(overlay);
     alignBattle();
   }
-  world.dataset.screen = screen;
   field.danger(screen === "battle" && run?.hp === 1);
   if (phase !== "terminal") sound.scene(phase === "home" ? "home" :
     ["battle","intro"].includes(phase) ? "battle" : phase === "result" ? "result" : "setup");
-  $("#home-key").hidden = screen === "home";
 }
 function openDialog(title, content, drawer = false) {
   if (!dialog.open) opener = document.activeElement;
@@ -734,7 +737,9 @@ function tryResponse(response) {
     shakeWrong(input);
     sound.play("wrong");
   }
-  input.value = ""; storage.remove("draft:" + run.id + ":" + run.index); input.focus();
+  input.value = ""; storage.remove("draft:" + run.id + ":" + run.index);
+  input.focus({preventScroll:true});
+  line.scrollIntoView({block:"nearest"});
 }
 function stopRound() {
   clearInterval(clock);
@@ -942,9 +947,9 @@ async function result(s, gen) {
   }
   main.innerHTML = `<section class="screen result-main"><div class="sheet result-sheet"><div class="sheet-heading"><div><p class="kicker">${esc(label)} · ${esc(tier)}</p>
     <h1>Wild ${esc(who)} ${win ? "fainted!" : "got away…"}</h1></div>${icon(win ? "flag" : "grass")}</div>
+    ${saved.archived ? "" : '<div class="xp-progress" hidden><strong id="xp-award"></strong> <span id="xp-levels"></span><progress aria-label="Partner level progress"></progress></div>'}
     <div class="scroll-pane" tabindex="0" aria-label="Battle result"><div class="result-actor"><span id="result-partner">${frontImage(form(),true)}</span><div class="result-score">0 pts</div></div>
     <div class="score-list">${rows.map(([value,caption]) => '<span data-points="' + value + '" hidden>' + esc(caption) + '</span>').join("")}</div>
-    ${saved.archived ? "" : '<div class="xp-progress" hidden><strong id="xp-award"></strong> <span id="xp-levels"></span><progress aria-label="Partner level progress"></progress></div>'}
     <div class="gem-strip" aria-label="${s.history.length} played rounds">${s.history.map(r => '<span role="img" aria-label="Round ' + r.index + ': ' + esc(r.tier || 'miss') + '">' + gem(rules().TIERS.find(t => t.points === r.points)) + '</span>').join("")}</div>
     ${s.history.map(historyRow).join("")}</div><div class="button-row" id="result-buttons">${key("skip-tally","Skip tally","quiet")}</div>
     <p class="era reset-clock"></p></div></section><div id="evolution-slot" hidden></div>`;
@@ -1090,7 +1095,6 @@ dialog.addEventListener("click", (e) => {
       $("#close")?.click();
   }
 });
-$("#wipe").onclick = finishWipe;
 document.addEventListener(
   "keydown",
   (e) => {

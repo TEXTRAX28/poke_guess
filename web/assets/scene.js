@@ -221,6 +221,7 @@ function bank(c, w, h, hy, p, mode, home) {
   if (home) trainerHouse(c, w, h, hy, housePalette);
 }
 const sprites = new Map();
+const isBattle = phase => ["intro", "battle", "terminal"].includes(phase);
 function getSprite(id, pose, ready) {
   if (!id) return null;
   const key = pose + "/" + id;
@@ -303,6 +304,7 @@ export class Field {
     this.frame = 0;
     this.last = 0;
     this.boxY = null;
+    this.hud = [];
     this.resize = new ResizeObserver(() => this.fit());
     this.resize.observe(canvas.parentElement);
     document.addEventListener("visibilitychange", () => this.refreshMotion());
@@ -334,8 +336,11 @@ export class Field {
     root.setProperty("--logo-scale", String(Math.max(1, Math.floor(
       Math.min(box.width - 24, box.height * 0.78, 800) / 104
     ))));
-    this.canvas.width = this.w;
-    this.canvas.height = this.h;
+    // Keep the scenery on its pixel grid while letting each battle actor use
+    // the largest whole number of screen pixels that fits its own lane.
+    this.density = isBattle(this.phase) ? this.scale : 1;
+    this.canvas.width = this.w * this.density;
+    this.canvas.height = this.h * this.density;
     this.canvas.style.width = this.w * this.scale + "px";
     this.canvas.style.height = this.h * this.scale + "px";
     this.build();
@@ -343,7 +348,8 @@ export class Field {
   }
   set(mode, phase, partner, opponent) {
     const change = this.mode !== mode || this.phase !== phase;
-    const refit = (this.phase === "partner") !== (phase === "partner");
+    const refit = (this.phase === "partner") !== (phase === "partner") ||
+      isBattle(this.phase) !== isBattle(phase);
     this.mode = mode;
     this.phase = phase;
     this.partner = partner;
@@ -449,6 +455,7 @@ export class Field {
     const { w, h, horizon: y } = this,
       p = themes[this.mode] || themes.home;
     const c = this.canvas.getContext("2d");
+    c.setTransform(this.density, 0, 0, this.density, 0, 0);
     c.imageSmoothingEnabled = false;
     const t = this.tick;
     c.drawImage(this.sky, 0, 0);
@@ -507,13 +514,28 @@ export class Field {
       delete this.canvas.dataset.move;
       delete this.canvas.dataset.beat;
     }
-    const battle = ["intro", "battle", "terminal", "result"].includes(this.phase);
-    if (!battle) return;
+    if (!isBattle(this.phase)) return;
+    const ground = Math.min(h - 8, this.boxY == null ? h * 0.66 : this.boxY / this.scale);
+    const lane = (sprite, near) => {
+      const margin = 3, left = w * (near ? 0.02 : 0.51), right = w * (near ? 0.49 : 0.98);
+      const x = Math.round((left + right) / 2);
+      const ceiling = Math.max(margin, ...this.hud.filter(r =>
+        r.right > left * this.scale && r.left < right * this.scale
+      ).map(r => r.bottom / this.scale + margin));
+      const floor = ground - (near ? 5 : 9);
+      const k = Math.max(1, Math.min(this.scale,
+        Math.floor((right - left - margin * 2) * this.scale / (sprite?.w || 40)),
+        Math.floor((floor - ceiling - 2) * this.scale / (sprite?.h || 40))));
+      const ratio = k / this.scale;
+      const height = (sprite?.h || 40) * ratio;
+      return {x, y: near ? floor : Math.min(floor, Math.max(ceiling + height + 1, ground * .62)), ratio, height};
+    };
+    const foe = getSprite(this.opponent, "front", () => this.draw());
+    const player = getSprite(this.partner, this.partnerView, () => this.draw());
+    const far = lane(foe, false), near = lane(player, true);
     const draw = (
-      id,
-      pose,
-      px,
-      py,
+      s,
+      spot,
       alpha = true,
       shift = 0,
       drop = 0,
@@ -521,31 +543,19 @@ export class Field {
       portion = 1,
       turned = false,
     ) => {
-      const s = getSprite(id, pose, () => this.draw());
       if (!s || !alpha) return;
-      const x = Math.round(
-        Math.max(0, Math.min(w - s.w, px - s.w / 2)) + shift,
-      );
-      const top = Math.round(py - s.h + drop - (t % 18 >= 9 ? 1 : 0));
+      const width = s.w * spot.ratio;
+      const snap = value => Math.round(value * this.scale) / this.scale;
+      const x = snap(spot.x - width / 2 + shift);
+      const top = snap(spot.y - spot.height + drop - (t % 18 >= 9 ? 1 : 0));
       const rows = Math.ceil(s.h * portion);
       if (!rows) return;
       c.save();
-      if (turned) { c.translate(x * 2 + s.w, 0); c.scale(-1, 1); }
-      c.drawImage(s[variant], s.x0, s.y0, s.w, rows, x, top, s.w, rows);
+      if (turned) { c.translate(x * 2 + width, 0); c.scale(-1, 1); }
+      c.drawImage(s[variant], s.x0, s.y0, s.w, rows, x, top, width, rows * spot.ratio);
       c.restore();
     };
-    const ground = Math.min(
-      h - 8,
-      this.boxY == null ? h * 0.66 : this.boxY / this.scale,
-    );
-    const foe = getSprite(this.opponent, "front", () => this.draw());
-    const enemyY = Math.min(
-      ground - 5,
-      Math.max(ground * 0.56, (foe?.h || 36) + 9),
-    );
-    const playerY = ground - 3,
-      fx = w * 0.74,
-      px = w * 0.25;
+    const {x:fx, y:enemyY} = far, {x:px, y:playerY} = near;
     if (this.opponent) platform(c, fx, enemyY + 1, Math.min(32, w * 0.2), p);
     platform(c, px, playerY + 1, Math.min(40, w * 0.25), p);
     const elapsed = this.ending ? performance.now() - this.ending.start : 0;
@@ -558,16 +568,12 @@ export class Field {
     const [shakeOn, shakeOff] = timing.attack.shakes;
     if (e?.hit && e.points >= 75 && age >= shakeOn[0] && age < shakeOff[0])
       c.translate(e.points === 100 ? 2 : 1, 0);
-    const partner = this.phase === "result" ? null : this.partner;
-    const player = getSprite(partner, this.partnerView, () => this.draw());
-    const actorY = playerY - (player?.h || 30) / 2;
+    const actorY = playerY - near.height / 2;
     if (e && movePose.trails)
       for (let i = 1; i <= Math.min(3, movePose.trails); i++) {
         draw(
-          partner,
-          this.partnerView,
-          px,
-          playerY,
+          player,
+          near,
           true,
           movePose.dx - i * 4,
           movePose.dy + i,
@@ -575,10 +581,8 @@ export class Field {
         );
       }
     draw(
-      this.opponent,
-      "front",
-      fx,
-      enemyY,
+      foe,
+      far,
       Boolean(this.opponent),
       end ? Math.round(end.travel * (w - fx + (foe?.w || 36))) : movePose.recoil,
       end ? end.drop : movePose.lift,
@@ -587,10 +591,8 @@ export class Field {
       end ? end.turn : false,
     );
     draw(
-      partner,
-      this.partnerView,
-      px,
-      playerY,
+      player,
+      near,
       true,
       movePose.dx,
       (end?.hop || 0) + movePose.dy,
@@ -603,10 +605,10 @@ export class Field {
         fx +
           (e.hit
             ? movePose.effect === "impact"
-              ? -Math.round((foe?.w || 24) * 0.36)
+              ? -Math.round((foe?.w || 24) * far.ratio * 0.36)
               : 0
             : -7),
-        enemyY - (foe?.h || 30) / 2,
+        enemyY - far.height / 2,
         px + movePose.dx,
         actorY + movePose.dy,
         fxPalette,
@@ -628,7 +630,7 @@ export class Field {
           rect(
             c,
             fx + Math.cos(a) * r,
-            enemyY - (foe?.h || 30) / 2 + Math.sin(a) * r,
+            enemyY - far.height / 2 + Math.sin(a) * r,
             2,
             2,
             j % 2 ? cream : gold,

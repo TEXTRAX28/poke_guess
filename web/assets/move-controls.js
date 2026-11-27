@@ -18,11 +18,9 @@ export function moveRow(partner) {
     return (
       '<div class="single-move">' +
       esc(choices[0].name) +
-      " " +
-      chip(choices[0]) +
-      " · " +
-      esc(choices[0].damage_class) +
-      "</div>"
+      '</div><p class="move-detail" id="move-detail">' +
+      esc(choices[0].type + " · " + choices[0].damage_class) +
+      "</p>"
     );
   return (
     '<div class="move-row" role="radiogroup" aria-label="Choose a move">' +
