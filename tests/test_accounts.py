@@ -120,6 +120,42 @@ def test_real_battle_final_answer_and_replay(accounts):
         assert card["currentSpeciesId"] == 5 and card["path"] == [4,5]
 
 
+def test_last_timeout_racing_with_reconnect_persists_one_award(accounts, monkeypatch):
+    moment = [time.time()]
+    monkeypatch.setattr(accounts.engine, "clock", lambda: moment[0])
+    game = Battles(accounts.engine)
+    run = game.create("trainer", "daily", "easy", 172)
+    active = game.start("trainer", run["id"], 1)
+    with accounts.engine._connection() as db:
+        prompt = db.execute("SELECT prompt FROM battle_turns WHERE battle=?", (run["id"],)).fetchone()[0]
+    options = game.questions[prompt]["answers"]
+    text = next(game.facts[key]["name"] for key in options
+                if game.matcher.resolve(game.facts[key]["name"], options) == key)
+    hit = game.answer("trainer", run["id"], 1, active["round"]["token"], text)
+    for index in range(2, RULES["ROUNDS"] + 1):
+        active = game.start("trainer", run["id"], index)
+        moment[0] += RULES["ROUND_SECONDS"]
+        if index < RULES["ROUNDS"]:
+            assert game.get("trainer", run["id"])["history"][-1]["status"] == "timeout"
+
+    gate = Barrier(2)
+    def reconnect(submit):
+        gate.wait(timeout=20)
+        if submit:
+            return game.answer("trainer", run["id"], index, active["round"]["token"], "")
+        return game.get("trainer", run["id"])
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        first, second = executor.map(reconnect, [True, False])
+    assert first["result"] == second["result"]
+    assert first["complete"] and first["history"][-1]["status"] == "timeout"
+    assert first["result"]["xpAwarded"] == hit["total"] > 0
+    with accounts.engine._connection() as db:
+        assert db.execute("SELECT COUNT(*) FROM xp_ledger").fetchone()[0] == 1
+        partner = accounts.profile(db, "trainer")["activePartner"]
+        assert partner["battlesPlayed"] == 1 and partner["battlesWon"] == 0
+
+
 def test_parallel_rewards_caps_and_reset_tombstones(accounts):
     one = new_run(accounts, "trainer", 4)
     two = new_run(accounts, "trainer", 4)
