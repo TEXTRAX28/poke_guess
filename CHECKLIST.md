@@ -9,7 +9,7 @@
 | 3. Combined game | **Verified** | Starting Daily goes directly to the ready card. A complete session uses seven different categories. The nine available categories include games, anime, films and manga. |
 | 4. Random selection and fairness | **Verified** | A shared persisted order references immutable catalogue/question versions, matcher, score sheet, timer and rules. UTC reset, content shortages, easy/hard balance, category uniqueness and practice repetition are covered by engine tests. |
 | 5. Gameplay rules | **Verified** | One accepted answer, skip or timeout per round. Eight attempts, server expiry, tie policy, practice timing and first guest daily are explicit. Completed runs can be reopened. |
-| 6. Mobile question interface | **Verified** | One input, visible type/scope, ready screen, progress, countdown, Enter, Skip, announcements and keyboard focus were exercised in Chrome. Responsive layout and reduced-motion treatment are in the shipped CSS. |
+| 6. Mobile question interface | **Verified** | One input, visible type/scope, ready screen, progress, countdown, Enter, Skip, announcements and keyboard focus were exercised in Chrome. |
 | 7. Home, results and discovery | **Verified** | Daily, standard/extended/untimed practice, sourced result cards, spoiler-conscious sharing, daily records, paginated Journal search/type filters and source details work. |
 | 8. Entity architecture | **Verified** | Stable typed IDs, scoped works, form→species relationships, English aliases, immutable catalogues, relational question membership and frozen awards. Additional languages and deeper cross-continuity relationship tables await supported questions. |
 | 9. Sourcing and coverage | **Verified** | Pinned CSV import with schema/hash checks and source metadata. Complete eligible pools were checked and offline rebuild reproduced the bank. Game titles, Gym Leaders, manga series, seasons and films use source-specific scopes. The named-object example and English-name uncertainty are documented. |
@@ -29,7 +29,7 @@
 
 ## Verification record
 
-The overworld update passed all 33 Python tests. Chrome played all seven rounds and checked camera travel on a correct answer, a stationary camera on skip and timeout, and restoration of the trainer’s location on refresh. An invalid guess retained the same field and selection. Editing the guess cleared its rejection message. Both reduced-motion settings were exercised. Desktop and phone-sized viewports were checked, including a 390 × 390 viewport for a shortened keyboard-height layout.
+The overworld update passed all 33 Python tests. Chrome played all seven rounds and checked camera travel on a correct answer, a stationary camera on skip and timeout, and restoration of the trainer’s location on refresh. An invalid guess retained the same field and selection. Editing the guess cleared its rejection message. Desktop and phone-sized viewports were checked, including a 390 × 390 viewport for a shortened keyboard-height layout.
 
 On 24 November 2026 all 33 Python tests passed, including the 499-to-500 response threshold, legacy daily migration and frozen answer sheets. Chrome exercised the animated reward, depth accumulation, complete post-round answer lists, animation controls and a refresh into a settled result. Desktop and mobile viewport checks included the four-title manga timeout. Physical handset testing remains open.
 

@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from battle import moves, pokedex
-from battle.config import ROOT, RULES
+from battle import families, moves, pokedex
+from battle.config import ROOT
 from battle.game import Battles
 from engine import Engine, GameError
 
@@ -31,15 +31,15 @@ def test_every_menu_against_independent_raw_learnset():
     cache = ROOT / "var/source/pokemon_moves.csv"
     if not cache.exists():
         pytest.skip("Rebuild verification needs the pinned upstream CSV cache")
+    reachable = set(families.reachable())
     with cache.open(encoding="utf8", newline="") as f:
         learned = {
             (int(r["pokemon_id"]), int(r["move_id"]))
             for r in csv.DictReader(f)
-            if int(r["pokemon_id"]) <= RULES["PARTNER_POOL"][1]
+            if int(r["pokemon_id"]) in reachable
         }
-    lo, hi = RULES["PARTNER_POOL"]
     assert moves.compile_moves(stretch=True) == moves.catalog()
-    for n in range(lo, hi + 1):
+    for n in reachable:
         options = moves.available(n)
         assert len(options) <= 3 and all((n, m["id"]) in learned for m in options)
     assert not moves.available(132)
@@ -71,17 +71,23 @@ def test_cosmetic_move_lock_timer_resume_and_abandon(tmp_path):
         game.choose_move("a", sid, 1, a["token"], "tackle")
     b = game.start("a", sid, 2)["round"]
     assert b["move"]["key"] == "slash"
-    hit = game.answer("a", sid, 2, b["token"], "", "tackle")
+    with game.engine._connection() as db:
+        prompt = db.execute(
+            "SELECT prompt FROM battle_turns WHERE battle=? AND position=2", (sid,)
+        ).fetchone()[0]
+    question = game.questions[prompt]
+    name = game.facts[question["answers"][0]]["name"]
+    hit = game.answer("a", sid, 2, b["token"], name, "tackle")
     assert hit["history"][-1]["move"]["key"] == "tackle"
-    retry = game.answer("a", sid, 2, b["token"], "", "scratch")
+    retry = game.answer("a", sid, 2, b["token"], name, "scratch")
     assert retry["history"][-1]["move"] == hit["history"][-1]["move"]
-    free = game.create("a", "unlimited", "easy", 132)
+    free = game.create("weedle-trainer", "unlimited", "easy", 13)
     assert not free["partner"]["moves"]
-    f = game.start("a", free["id"], 1)
+    f = game.start("weedle-trainer", free["id"], 1)
     assert f["round"]["move"] is None
     with pytest.raises(GameError):
         game.abandon("b", free["id"])
-    assert game.abandon("a", free["id"]) == game.abandon("a", free["id"])
+    assert game.abandon("weedle-trainer", free["id"]) == game.abandon("weedle-trainer", free["id"])
     with pytest.raises(GameError) as gone:
-        game.get("a", free["id"])
+        game.get("weedle-trainer", free["id"])
     assert gone.value.status == 410

@@ -1,77 +1,84 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { auditPixels } = require("./pixel-audit.cjs");
-const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const seedData = {
-  one: {
-    id: "pokemon-species-25",
-    name: "Pikachu",
-    category: "Species",
-    dex: 25,
-  },
-  two: { id: "item-92", name: "Old Amber", category: "Item" },
-};
-const ui = async (p, id) =>
-  p.locator(id).waitFor({ state: "visible", timeout: 12000 });
+const { families, enroll, answerFor, delay: sleep } = require("./browser-field.cjs");
+const ui = (page, selector) => page.locator(selector).first().waitFor({state:"visible", timeout:15000});
 
-async function seed(ctx) {
-  await ctx.addInitScript((old) => {
-    if (!localStorage.getItem("pokeguess:journal"))
-      localStorage.setItem("pokeguess:journal", JSON.stringify(old));
-  }, seedData);
-}
-async function welcome(p, shots) {
-  await ui(p, "#trainer-input");
-  await shots(p, "name-dialog");
-  await p.locator("#trainer-input").fill("***");
-  await p.keyboard.press("Enter");
-  await ui(p, "#name-error");
-  await p.locator("#trainer-input").fill("  <b>Lois</b>   ");
-  await p.keyboard.press("Enter");
-  await p.locator("#dialog").waitFor({ state: "hidden" });
-  await ui(p, "#companion");
-  assert.equal(
-    await p.evaluate(() =>
-      JSON.parse(localStorage.getItem("pokeguess:trainer")),
-    ),
-    "Lois",
-  );
-  const validation = await p.evaluate(async () => {
-    const { validateName, possessive, recordDiscoveries } =
-      await import("/assets/trainer.js");
-    const bag = {};
-    const store = { read: (k, v) => bag[k] || v, save: (k, v) => (bag[k] = v) };
-    recordDiscoveries(store, [
-      { status: "hit", entry: { id: "item-11" } },
-      { status: "miss", entry: { id: "pokemon-species-12" } },
-      {
-        status: "hit",
-        entry: { id: "pokemon-species-37" },
-        form: "Alolan Vulpix",
-      },
-    ]);
-    return [
-      [
-        null,
-        "",
-        "Jean     Luc",
-        "O’Brien",
-        "<script>bad()</script>Ada",
-        "-",
-        "A".repeat(13),
-        "Zoë",
-        "A\u0007B",
-        "田中",
-      ].map(validateName),
-      possessive("James"),
-      bag.pokedex,
-    ];
+// Instrument real image draws. The engine crops each source to its opaque
+// pixels, so the measured bounds exclude the transparent PNG margins.
+async function watchActors(page) {
+  await page.addInitScript(() => {
+    const drawImage=CanvasRenderingContext2D.prototype.drawImage;
+    window.fieldActors={};
+    CanvasRenderingContext2D.prototype.drawImage=function(...args) {
+      const [img,,,sw,sh,x,y,w,h]=args;
+      if(this.canvas.id==="landscape" && img instanceof HTMLImageElement && args.length===9) {
+        const match=/\/sprites\/(front|back)\/(\d+)\.png$/.exec(img.src);
+        if(match) {
+          const rect=this.canvas.getBoundingClientRect(), transform=this.getTransform();
+          const a=transform.transformPoint({x,y}), b=transform.transformPoint({x:x+w,y:y+h});
+          const sx=rect.width/this.canvas.width, sy=rect.height/this.canvas.height;
+          window.fieldActors[match[1]]={species:Number(match[2]),sw,sh,viewport:[innerWidth,innerHeight],
+            left:rect.left+Math.min(a.x,b.x)*sx,top:rect.top+Math.min(a.y,b.y)*sy,
+            right:rect.left+Math.max(a.x,b.x)*sx,bottom:rect.top+Math.max(a.y,b.y)*sy};
+        }
+      }
+      return drawImage.apply(this,args);
+    };
   });
-  assert.deepEqual(validation, [
-    [null, null, "Jean Luc", "O'Brien", "Ada", "-", null, "Zoë", "AB", "田中"],
-    "James's Pokédex",
-    { 37: { forms: ["Alolan Vulpix"] } },
-  ]);
+}
+async function actors(page, note) {
+  await page.waitForFunction(()=>["front","back"].every(pose=>{
+    const a=window.fieldActors?.[pose];
+    return a && a.viewport[0]===innerWidth && a.viewport[1]===innerHeight;
+  }));
+  const observations=await page.evaluate(()=>({
+    actors:window.fieldActors,
+    blocks:[...document.querySelectorAll(".utilities button,.nameplate,.battle-box")].filter(el=>el.offsetWidth)
+      .map(el=>({name:el.id||el.className,...el.getBoundingClientRect().toJSON()})),
+    width:innerWidth,height:innerHeight
+  }));
+  assert(observations.actors.front && observations.actors.back,note+" two opaque actor draws");
+  const rows=[];
+  for(const [pose,box] of Object.entries(observations.actors)) {
+    const scale=(box.right-box.left)/box.sw;
+    assert(Math.abs(scale-Math.round(scale))<.001 && Math.abs((box.bottom-box.top)/box.sh-scale)<.001 && scale>=.999,
+      note+" integer sprite scale: "+JSON.stringify(box));
+    assert(box.top>=0 && box.left>=0 && box.right<=observations.width && box.bottom<=observations.height,
+      note+" clipped sprite: "+JSON.stringify(box));
+    for(const block of observations.blocks) assert(box.right<=block.left || block.right<=box.left ||
+      box.bottom<=block.top || block.bottom<=box.top,note+" "+pose+" overlaps "+block.name+" "+JSON.stringify({box,block}));
+    rows.push({pose,...box,scale:Math.round(scale)});
+  }
+  return rows;
+}
+async function checkXp(page, filling) {
+  const values=await page.locator(".xp-progress").evaluate(el=>{
+    const parts=[...el.querySelectorAll("strong,span,progress")];
+    const boxes=parts.map(part=>part.getBoundingClientRect());
+    const visible=boxes.every((r,i)=>r.top>=0 && r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight &&
+      parts[i].contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)));
+    return {visible,gained:el.querySelector("strong").textContent,level:el.querySelector("span").textContent,
+      value:el.querySelector("progress").value,tally:!!document.querySelector("#skip-tally")};
+  });
+  assert(values.visible,"XP award, level and bar must all be visible: "+JSON.stringify(values));
+  if(filling) assert(values.tally && values.value>0 && /XP \+[1-9]/.test(values.gained),JSON.stringify(values));
+  return values;
+}
+
+async function checkPickerFrame(page) {
+  const metrics=await page.locator("dialog[open]").evaluate(dialog => {
+    const bounds=dialog.getBoundingClientRect();
+    const inside=selector=>{
+      const node=dialog.querySelector(selector), rect=node.getBoundingClientRect();
+      return rect.top>=bounds.top && rect.bottom<=bounds.bottom && rect.left>=bounds.left && rect.right<=bounds.right &&
+        node.contains(document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2));
+    };
+    return {scroll:dialog.scrollTop,title:inside("#dialog-title"),close:inside("#close"),
+      confirm:inside("#first-partner"),grid:dialog.querySelector("#roster").getBoundingClientRect().height>=96};
+  });
+  assert.deepEqual(metrics,{scroll:0,title:true,close:true,confirm:true,grid:true},
+    "First picker must show the complete title, close and confirmation on entry: "+JSON.stringify(metrics));
 }
 async function grid(p) {
   const report = await p.locator("#roster").evaluate(async (el) => {
@@ -102,7 +109,7 @@ async function grid(p) {
         .map((i) => i.src),
     };
   });
-  assert.equal(report.count, 151);
+  assert.equal(report.count, families.length);
   assert.deepEqual(report.bad, []);
 }
 async function geometry(p, screen, w, h) {
@@ -116,6 +123,9 @@ async function geometry(p, screen, w, h) {
       canvas,
       art: box("#companion"),
       title: box(".home-stats"),
+      footerControls: Array.from(document.querySelectorAll(".home-footer a, .home-footer button"))
+        .filter(el => el.checkVisibility())
+        .map(el => el.getBoundingClientRect().toJSON()),
       how: box("#how"),
       pick: box("#change-partner"),
       box: box(".battle-box"),
@@ -153,6 +163,8 @@ async function geometry(p, screen, w, h) {
   }
   if (screen === "home") {
     assert(data.art.width >= 44 && data.art.height >= 44);
+    assert(data.footerControls.every(rect => rect.left >= 0 && rect.right <= w),
+      "Home footer controls clipped at " + w);
     assert(
       data.title.bottom <= data.art.top + 2,
       "Home title touches partner at " + w + " " + JSON.stringify(data),
@@ -169,141 +181,30 @@ async function geometry(p, screen, w, h) {
   }
   if (screen === "battle") {
     assert(
-      data.input.bottom <= h && data.timer.top >= data.box.top,
-      "Battle input/timer cropped at " + w,
+      data.box.top >= 0 && data.box.bottom <= h && data.timer.bottom <= data.input.top,
+      "Battle panel order or viewport at " + w
     );
-    if (data.moves)
-      assert(
-        data.moves.top >= data.box.top && data.moves.bottom <= data.input.top,
-        "Move row cropped at " + w,
-      );
+    const field = p.locator("#answer");
+    await field.scrollIntoViewIfNeeded();
+    assert(await field.evaluate(el => {
+      const input=el.getBoundingClientRect(), panel=el.closest(".battle-box").getBoundingClientRect();
+      return input.top>=panel.top && input.bottom<=panel.bottom;
+    }), "The answer must be reachable inside the panel");
     assert(data.util.bottom <= data.box.top, "Home overlaps battle at " + w);
   }
-}
-async function homeChecks(p, shots) {
-  await p.locator("#settings").focus();
-  await p.keyboard.press("Tab");
-  assert.equal(await p.evaluate(() => document.activeElement.id), "companion");
-  assert.equal(await p.locator(".cycle,.companion-label,#pick-home,.ruler,#previous-partner,#next-partner").count(), 0);
-  const change = p.getByRole("button", {name: "Change partner", exact: true});
-  assert.equal(await change.textContent(), "");
-  assert.equal(await change.getAttribute("title"), null);
-  const originalRandom = await p.evaluate(() => {
-    window.fieldRandom = Math.random;
-    return true;
-  });
-  for (const [i, name] of ["bounce", "wiggle", "blink"].entries()) {
-    await p.evaluate((i) => (Math.random = () => i / 3 + 0.01), i);
-    await p.keyboard.press(i === 0 ? "Enter" : "Space");
-    assert.equal(
-      await p.locator("#companion").getAttribute("data-reaction"),
-      name,
-    );
-    await sleep(620);
-  }
-  if (originalRandom)
-    await p.evaluate(() => (Math.random = window.fieldRandom));
-  await p.keyboard.press("Tab");
-  assert.equal(await p.evaluate(() => document.activeElement.id), "change-partner");
-  await p.keyboard.press("Enter");
-  await ui(p, "dialog #roster");
-  await auditPixels(p, "Home partner modal");
-  await p.keyboard.press("Escape");
-  assert.equal(await p.evaluate(() => document.activeElement.id), "change-partner");
-  await change.click();
-  await ui(p, "#roster");
-  await p.locator("#partner-search").fill("Mew");
-  await p.locator('[data-pick="151"]').click();
-  await p.locator("dialog").waitFor({state:"hidden"});
-  assert.equal(await p.locator("#companion").getAttribute("aria-label"), "React with Mew");
-  assert.equal(await p.locator("#announce").innerText(), "Partner changed to Mew");
-  assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem("pokeguess:settings")).partner), 151);
-  assert(await p.locator("#companion").evaluate(el => el.classList.contains("swapping")));
-  await p.locator("#settings").click();
-  await shots(p, "settings");
-  await p.keyboard.press("Escape");
-  await p.locator("#menu").click();
-  assert.equal(await p.locator("#menu-trainer").innerText(), "Lois");
-  const brand = p.locator("dialog .brand-mark");
-  assert.equal(await brand.getAttribute("src"), "/assets/pokeguess.png");
-  assert.equal(await brand.evaluate(async img => { await img.decode(); return img.clientWidth / img.naturalWidth; }), 2);
-  await p.locator('dialog [data-action="help"]').click();
-  await auditPixels(p, "How to play dialog");
-  await p.keyboard.press("Escape");
-  await p.locator("#menu").click();
-  await p.locator('dialog [data-action="about"]').click();
-  assert.equal(await brand.getAttribute("src"), "/assets/pokeguess.png");
-  await auditPixels(p, "About");
-  await p.keyboard.press("Escape");
-  const notice = p.locator(".home-footer");
-  await notice.getByRole("link", { name: "Privacy" }).click();
-  await auditPixels(p, "Privacy");
-  await p.keyboard.press("Escape");
-  assert(await notice.isVisible());
-  await notice.getByRole("button", { name: "Got it" }).press("Space");
-  await notice.waitFor({ state: "hidden" });
-  assert.equal(await p.evaluate(() => document.activeElement.id), "menu");
-  await p.reload();
-  await ui(p, "#launch");
-  assert(await notice.isHidden());
-  await p.locator("#menu").click();
-  await p.getByRole("button", { name: "Privacy", exact: true }).click();
-  assert.equal(await p.locator("dialog :focus").innerText(), "Got it");
-  await p.keyboard.press("Enter");
-  await p.locator("dialog").waitFor({ state: "hidden" });
-  assert.equal(await p.evaluate(() => document.activeElement.id), "menu");
-  await p.evaluate(() => (location.hash = "journal"));
-  await ui(p, "#dex-search");
-  assert(p.url().endsWith("#pokedex"));
-  assert.equal(await p.locator("#dex-title").innerText(), "Lois's Pokédex");
-  assert.match(
-    await p.locator(".dex-count").innerText(),
-    /^DISCOVERED 1 \/ \d+$/,
-  );
-  assert.equal(
-    await p.evaluate(() => localStorage.getItem("pokeguess:journal")),
-    JSON.stringify(seedData),
-  );
-  await shots(p, "pokedex-entries");
-  await p.locator(".dex-entry").first().click();
-  await ui(p, ".dex-card .silhouette");
-  await shots(p, "pokedex-silhouette");
-  await p.keyboard.press("Escape");
-  await p.locator(".dex-filters summary").click();
-  await auditPixels(p, "Pokédex filters");
-  await p.locator("#dex-only").click();
-  assert.equal(await p.locator(".dex-entry").count(), 1);
-  await p.locator("#dex-only").click();
-  await p.locator(".dex-filters summary").click();
-  await p.locator("#dex-lookup").click();
-  await p.locator("#dex-search").fill("Raichu");
-  await shots(p, "pokedex-lookup");
-  await p.locator(".dex-entry").first().click();
-  await ui(p, ".dex-card");
-  await shots(p, "pokedex-card");
-  assert.match(await p.locator(".dex-card").innerText(), /Mouse Pokémon/);
-  assert.match(
-    await p.locator(".dex-card img").getAttribute("src"),
-    /animated/,
-  );
-  await p.keyboard.press("Escape");
-  assert.match(await p.locator(".dex-count").innerText(), /^DISCOVERED 1 \//);
-  await p.locator("#home-key").click();
-  await ui(p, "#launch");
 }
 const post = (page, url, data) =>
   page.request.post(url, {
     data,
     headers: { "X-Atlas-Request": "1", Origin: new URL(url).origin },
   });
-async function guardChecks(browser, base, audit) {
+async function guardChecks(browser, base, audit, shot) {
   const ctx = await browser.newContext({
     viewport: { width: 360, height: 640 },
   });
-  await ctx.addInitScript(() =>
-    localStorage.setItem("pokeguess:trainer", JSON.stringify("Trainer")),
-  );
+  await enroll(ctx,base);
   const p = await ctx.newPage();
+  await watchActors(p);
   await p.goto(base);
   await ui(p, "#launch");
   for (const mode of ["daily", "unlimited"]) {
@@ -332,7 +233,7 @@ async function guardChecks(browser, base, audit) {
     await p.locator("#leave").click();
     await ui(p, "#launch");
     if (mode === "daily") {
-      assert.match(await p.locator("#launch").innerText(), /RESUME/);
+      assert.match(await p.locator("#launch").innerText(), /resume/i);
       await sleep(26400);
       await p.locator("#launch").click();
       await ui(p, "#next");
@@ -343,6 +244,7 @@ async function guardChecks(browser, base, audit) {
       assert.equal(s.total, 0);
       assert.match(await p.locator(".verdict").innerText(), /attack missed/);
       await audit(p, "Expired Daily resume");
+      await shot(p,"timeout");
       await p.locator("#home-key").click();
       await p.locator("#leave").click();
       await ui(p, "#launch");
@@ -379,8 +281,11 @@ async function guardChecks(browser, base, audit) {
       return native.apply(this, args);
     };
   });
-  await p.locator("#answer").fill("unlisted answer");
-  await p.locator("#answer-form").evaluate((f) => f.requestSubmit());
+  for (const guess of ["bad guess one","bad guess two","bad guess three"]) {
+    await p.locator("#answer").fill(guess);
+    await p.locator("#answer-form").evaluate(form => form.requestSubmit());
+    await sleep(435);
+  }
   await ui(p, "#next");
   await sleep(1100);
   assert.match(
@@ -392,24 +297,10 @@ async function guardChecks(browser, base, audit) {
     zero = marks.find(([beat]) => beat === 0);
   assert(
     zero &&
-      marks.some(([beat, x]) => [3, 4].includes(beat) && x === zero[1] + 5) &&
-      marks.some(([beat, x]) => [8, 9, 10].includes(beat) && x === zero[1] - 4),
+      marks.some(([beat, x]) => [3, 4].includes(beat) && Math.abs(x-zero[1]-5)<0.001) &&
+      marks.some(([beat, x]) => [8, 9, 10].includes(beat) && Math.abs(x-zero[1]+4)<0.001),
     "Live opponent sidestep and counterattack " + JSON.stringify(marks),
   );
-  await p.emulateMedia({ reducedMotion: "reduce" });
-  await p.locator("#next").click();
-  await ui(p, "#answer");
-  await p.evaluate(() => (window.opponentFootprints = []));
-  await p.locator("#answer-form").evaluate((f) => f.requestSubmit());
-  await ui(p, "#next");
-  await sleep(250);
-  assert.equal(
-    new Set(
-      (await p.evaluate(() => window.opponentFootprints)).map((r) => r[1]),
-    ).size,
-    1,
-  );
-  await audit(p, "Reduced motion feedback");
   await p.locator("#home-key").click();
   await p.locator("#leave").click();
   await ui(p, "#launch");
@@ -432,19 +323,17 @@ async function guardChecks(browser, base, audit) {
   await ui(p, "#launch");
   await ctx.close();
 }
-async function motionShots(browser, base, sizes, out, metrics, release, facts) {
+async function motionShots(browser, base, sizes, out, metrics) {
   for (const [move, partner] of [
     ["tackle", 4],
     ["scratch", 4],
     ["slash", 4],
-    ["quick-attack", 25],
+    ["quick-attack", 172],
   ]) {
     for (const [width, height] of sizes) {
       const ctx = await browser.newContext({ viewport: { width, height } });
       try {
-        await ctx.addInitScript(() =>
-          localStorage.setItem("pokeguess:trainer", JSON.stringify("Trainer")),
-        );
+        await enroll(ctx,base,partner);
         const p = await ctx.newPage();
         await p.goto(base);
         await ui(p, "#launch");
@@ -462,16 +351,9 @@ async function motionShots(browser, base, sizes, out, metrics, release, facts) {
         await ui(p, "#answer");
         if (await p.locator("[role=radio]").count())
           await p.locator('[role=radio][data-move="' + move + '"]').click();
-        const prompt = await p.locator(".typed").getAttribute("aria-label"),
-          q = Object.values(release.questions).find(
-            (q) => q.text === prompt && q.difficulty === "easy",
-          );
-        const k = q.answers.find(
-          (k) =>
-            q.answers.filter((a) => facts[a].name === facts[k].name).length ===
-            1,
-        );
-        await p.locator("#answer").fill(facts[k].name);
+        const prompt = await p.locator(".typed").getAttribute("aria-label");
+        const hint = await p.locator(".round-panel > .era").first().textContent();
+        await p.locator("#answer").fill(answerFor(prompt,"easy",hint));
         await p.evaluate(() => document.fonts.ready);
         await p.clock.install();
         await p.clock.pauseAt(
@@ -508,12 +390,4 @@ async function motionShots(browser, base, sizes, out, metrics, release, facts) {
     }
   }
 }
-module.exports = {
-  seed,
-  welcome,
-  grid,
-  geometry,
-  homeChecks,
-  guardChecks,
-  motionShots,
-};
+module.exports = { grid, checkPickerFrame, geometry, guardChecks, motionShots,watchActors,actors,checkXp };

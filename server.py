@@ -1,28 +1,28 @@
 """Local HTTP adapter. All grading and game state live in Engine."""
 import asyncio
-import hashlib
 import logging
 import os
-import re
-import secrets
 import time
-from collections import defaultdict, deque
 from contextlib import asynccontextmanager, suppress
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from threading import Lock
 from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from engine import Engine, GameError
 from battle.game import Battles
 from battle.http import router as battle_router
+from battle.account_http import router as account_router
+from battle.database import location
+from battle.identity import Identity, SESSION_SECONDS
 
 ROOT = Path(__file__).resolve().parent
 log = logging.getLogger("uvicorn.error")
@@ -51,11 +51,12 @@ class Report(Round):
     note: str = Field(min_length=2, max_length=500)
 
 
-async def prepare_dailies(game):
+async def prepare_dailies(game, identity):
     while True:
         now = datetime.now(timezone.utc)
         midnight = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
         try:
+            await asyncio.to_thread(identity.expire)
             for day in [now.date(), midnight.date()]:
                 await asyncio.to_thread(game.prepare, day.isoformat())
         except Exception:
@@ -66,15 +67,27 @@ async def prepare_dailies(game):
 
 
 def create_app(db_path=None, bank_path=None):
+    production = os.getenv("POKEGUESS_ENV") == "production"
+    origin = os.getenv("POKEGUESS_ORIGIN", "").rstrip("/")
+    parsed = urlsplit(origin)
+    if production and (parsed.scheme != "https" or not parsed.hostname or parsed.path or parsed.query or parsed.fragment or parsed.username):
+        raise ValueError("Set POKEGUESS_ORIGIN to the production site's HTTPS origin.")
+    development = os.getenv("POKEGUESS_ENV") == "development" and (ROOT / "devtools/server.py").is_file()
+
     @asynccontextmanager
     async def lifespan(app):
-        path = Path(db_path or os.getenv("POKEGUESS_DB") or os.getenv("RARE_ATLAS_DB") or ROOT / "var" / "game.sqlite3")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        app.state.game = Engine(str(path), str(bank_path or ROOT / "catalogue" / "bank.json"),
+        target = db_path or location()
+        if production and not str(target).startswith(("postgres://", "postgresql://")):
+            raise ValueError("Production requires PostgreSQL.")
+        app.state.game = Engine(target, str(bank_path or ROOT / "catalogue" / "bank.json"),
                                 rounds=int(os.getenv("RARE_ATLAS_ROUNDS", "7")),
                                 seconds=int(os.getenv("RARE_ATLAS_SECONDS", "25")))
         app.state.battles = Battles(app.state.game)
-        preparation = asyncio.create_task(prepare_dailies(app.state.game))
+        app.state.game.authenticated_players = True
+        app.state.accounts = app.state.battles.accounts
+        app.state.identity = Identity(app.state.accounts)
+        app.state.development = development
+        preparation = asyncio.create_task(prepare_dailies(app.state.game, app.state.identity))
         try:
             yield
         finally:
@@ -84,54 +97,88 @@ def create_app(db_path=None, bank_path=None):
 
     app = FastAPI(title="PokeGuess", version="1.0", lifespan=lifespan, docs_url=None, redoc_url=None)
     app.include_router(battle_router)
-    requests = defaultdict(deque)
-    lock = Lock()
+    app.include_router(account_router)
+    if development:
+        from devtools.server import router as dev_router
+        app.include_router(dev_router)
+        dev_web = ROOT / "devtools" / "web"
+        if dev_web.is_dir():
+            app.mount("/dev", StaticFiles(directory=dev_web, html=True), name="development-tools")
+
+    def error(status, message):
+        return JSONResponse({"detail": message, "error": {"status": status, "message": message}}, status)
+
+    def admit(identity, address):
+        with identity.engine.database.transaction() as db:
+            return identity.limit(db, "api/" + address, 600, 60)
 
     @app.middleware("http")
     async def guard(req: Request, call_next):
         started = time.monotonic()
-        raw = req.cookies.get("atlas_guest", "")
-        fresh = not re.fullmatch(r"[A-Za-z0-9_-]{43}", raw)
-        if fresh:
-            raw = secrets.token_urlsafe(32)
-        req.state.guest = hashlib.sha256(raw.encode()).hexdigest()
-        if req.method == "POST":
-            origin = req.headers.get("origin")
-            if (origin and urlsplit(origin).netloc != req.headers.get("host")) or req.headers.get("x-atlas-request") != "1":
-                return JSONResponse({"detail": "Use the game page to send this request."}, 403)
-            size = req.headers.get("content-length", "")
-            if not size.isdigit() or int(size) > 8192:
-                return JSONResponse({"detail": "Request is too large or missing a length."}, 413)
-            if req.headers.get("content-type", "").split(";")[0] != "application/json":
-                return JSONResponse({"detail": "Send a JSON request."}, 415)
-            # Per-address ceiling also covers rapid guest-cookie rotation on this private server.
-            address = req.client.host if req.client else "local"
-            with lock:
-                times = requests[address]
-                while times and started - times[0] > 60:
-                    times.popleft()
-                if len(times) >= 150:
-                    return JSONResponse({"detail": "Please wait a moment before trying again."}, 429)
-                times.append(started)
-        response = await call_next(req)
-        if fresh and (req.url.path == "/" or req.url.path.startswith("/api/")):
-            response.set_cookie("atlas_guest", raw, httponly=True, samesite="strict",
-                                secure=req.url.scheme == "https", max_age=365 * 86400, path="/")
+        dynamic = req.url.path == "/" or req.url.path.startswith("/api/")
+        write = req.method not in {"GET", "HEAD", "OPTIONS"}
+        response = None
+        req.state.address = req.client.host if req.client else "local"
+        if dynamic or req.url.path == "/health":
+            if not await asyncio.to_thread(admit, app.state.identity, req.state.address):
+                response = error(429, "Please wait a moment before trying again.")
+        if response is None and write:
+            expected = origin or f"{req.url.scheme}://{req.headers.get('host', '')}"
+            size = req.headers.get("content-length", "0")
+            if req.headers.get("origin") != expected or req.headers.get("x-atlas-request") != "1":
+                response = error(403, "Use the game page to send this request.")
+            elif not size.isdigit() or int(size) > 16384 or "transfer-encoding" in req.headers:
+                response = error(413, "Request is too large or missing a length.")
+            elif (req.method != "DELETE" or int(size)) and req.headers.get("content-type", "").split(";")[0] != "application/json":
+                response = error(415, "Send a JSON request.")
+        if response is None:
+            if dynamic:
+                req.state.guest, req.state.session_token, req.state.renew_cookie = await asyncio.to_thread(
+                    app.state.identity.session, req.cookies.get("pokeguess_session"), req.cookies.get("atlas_guest"))
+            response = await call_next(req)
+            if dynamic:
+                secure = production or req.url.scheme == "https"
+                if req.state.session_token and (req.state.renew_cookie or req.state.session_token != req.cookies.get("pokeguess_session")):
+                    response.set_cookie("pokeguess_session", req.state.session_token, httponly=True, samesite="lax",
+                                        secure=secure, max_age=SESSION_SECONDS, path="/")
+                elif req.state.session_token is None:
+                    response.delete_cookie("pokeguess_session", httponly=True, secure=secure, samesite="lax")
+                if "atlas_guest" in req.cookies:
+                    response.delete_cookie("atlas_guest", httponly=True, secure=secure)
         response.headers.update({
             "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
             "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+            "X-Frame-Options": "DENY",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
             "Cache-Control": "no-store" if not req.url.path.startswith("/assets/") else "no-cache",
         })
-        if req.method == "POST":
+        if production:
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
+        if write:
             log.info("operation=%s status=%d elapsed_ms=%.1f",
                      req.url.path.rsplit("/", 1)[-1], response.status_code, 1000 * (time.monotonic() - started))
         return response
 
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1","localhost","[::1]","testserver"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[parsed.hostname] if production else
+                       ["127.0.0.1", "localhost", "[::1]", "testserver", *([parsed.hostname] if parsed.hostname else [])])
 
     @app.exception_handler(GameError)
     async def game_error(req, exc):
-        return JSONResponse({"detail": exc.message}, status_code=exc.status)
+        return error(exc.status, exc.message)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_input(req, exc):
+        return error(422, "Check the fields and try again.")
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(req, exc):
+        return error(exc.status_code, str(exc.detail))
+
+    @app.get("/health")
+    def health(req: Request):
+        with req.app.state.game._connection() as db:
+            db.execute("SELECT 1").fetchone()
+        return {"status": "ok"}
 
     @app.get("/api/home")
     def home(req: Request):
@@ -172,6 +219,10 @@ def create_app(db_path=None, bank_path=None):
     @app.get("/")
     def index():
         return FileResponse(ROOT / "web" / "index.html")
+
+    @app.get("/sw.js")
+    def offline_shell():
+        return FileResponse(ROOT / "web" / "sw.js", media_type="text/javascript")
 
     app.mount("/assets", StaticFiles(directory=ROOT / "web" / "assets"), name="assets")
     return app

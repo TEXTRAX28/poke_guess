@@ -99,6 +99,6 @@
   },
   "checks": [
     "Page Visibility handler froze the field during a simulated hidden-tab event.",
-    "Both reduced-motion preferences, inline help, dialog focus return, storage blocked, persisted partner, restored draft, real 25-second timeout, all three independent dailies, Unlimited and Journal lookup."
+    "Inline help, dialog focus return, blocked storage, persisted partner, restored draft, real 25-second timeout, all three independent dailies, Unlimited and Journal lookup."
   ]
 }

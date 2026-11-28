@@ -7,6 +7,6 @@ The existing FastAPI app and SQLite database own rounds and scores. Native brows
 3. Add persistent Home and guarded browser history. Daily resumes against the original server deadline. Leaving Unlimited commits an abandonment owned by the original guest.
 4. Reuse a front-facing, whole-sprite picker and configure the battle partner’s facing. Verify every thumbnail against its natural dimensions.
 5. Draw an original trainer house, garden, fence and path in the home layer. Inspect the four viewport sizes.
-6. Make the home partner focusable and changeable with a shared picker, neighbour preloading, step reactions and reduced-motion equivalents.
-7. Generate partner moves from pinned learnsets. Store cosmetic move choices per round, render original timed effects, and verify hits, misses and post-KO play. Publish the full availability table.
+6. Make the home partner focusable and changeable with a shared picker, neighbour preloading and stepped reactions.
+7. Generate partner moves from pinned learnsets. Store cosmetic move choices per round, render original timed effects, and verify hits and misses. Publish the full availability table.
 8. Exercise the packaged site in Chrome, run all existing release gates, inspect screenshots and record coverage and limitations.

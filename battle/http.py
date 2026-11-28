@@ -1,7 +1,7 @@
 from typing import Literal
 
 from fastapi import APIRouter, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -12,7 +12,7 @@ class Input(BaseModel):
 class Setup(Input):
     mode: Literal["daily", "unlimited"]
     difficulty: Literal["easy", "medium", "hard"]
-    partner: int
+    partner: int | None = Field(default=None, ge=1, le=649)
 
 
 class Start(Input):
@@ -42,7 +42,7 @@ def battle_home(request: Request):
 
 @router.get("/partners")
 def partner_roster(request: Request):
-    return request.app.state.battles.partners()
+    return request.app.state.battles.partners(request.state.guest)
 
 
 @router.get("/pokedex")
@@ -64,6 +64,12 @@ def new_battle(request: Request, body: Setup):
 @router.get("/runs/{sid}")
 def battle_state(request: Request, sid: str):
     return request.app.state.battles.get(request.state.guest, sid)
+
+
+@router.get("/runs/{sid}/rounds/{position}/silhouette.png")
+def silhouette(request: Request, sid: str, position: int):
+    image = request.app.state.battles.silhouette_image(request.state.guest, sid, position)
+    return Response(image, media_type="image/png")
 
 
 @router.post("/runs/{sid}/start")

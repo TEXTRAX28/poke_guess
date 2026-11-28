@@ -4,13 +4,13 @@ import json
 import logging
 import random
 import secrets
-import sqlite3
 import time
 from collections import defaultdict
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
+from battle.database import Database
 
 import content_admin
 from matcher import MATCHER_VERSION, Resolver
@@ -92,8 +92,8 @@ class Engine:
                  clock=time.time, rounds=7, seconds=25, require_release=True):
         if rounds < 1 or seconds < 1:
             raise ValueError("A daily needs positive round and time limits.")
-        self.path = Path(db_path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.database = Database(db_path)
+        self.path = self.database.target
         self.clock = clock
         self.rounds = rounds
         self.seconds = seconds
@@ -106,13 +106,10 @@ class Engine:
         if bank.get("scoring_version", RULES) != RULES:
             raise ValueError("Catalogue requires an unsupported scoring policy")
         self.version = str(bank["version"])
-        with self._connection() as db:
-            db.execute("PRAGMA journal_mode=WAL")
-            if db.execute("PRAGMA user_version").fetchone()[0] not in (0, 1, 2):
-                raise ValueError("Unsupported database schema version")
-            schema = (ROOT / "db_schema.sql").read_text(encoding="utf-8")
-            db.executescript("BEGIN IMMEDIATE;\n" + schema + "\nCOMMIT;")
+        self.database.migrate()
         with self._transaction() as db:
+            if self.database.postgres:
+                db.execute("SELECT pg_advisory_xact_lock(52941002)")
             self._install(db, bank)
 
     @staticmethod
@@ -138,35 +135,22 @@ class Engine:
                 or reviewed.get("digest") != content_admin.digest(prior)):
             raise ValueError("The published content lacks a matching review record")
 
-    @contextmanager
     def _connection(self):
-        db = sqlite3.connect(self.path, timeout=8, isolation_level=None)
-        db.row_factory = sqlite3.Row
-        db.execute("PRAGMA foreign_keys=ON")
-        try:
-            yield db
-        finally:
-            db.close()
+        return self.database.connect()
 
     @contextmanager
     def _transaction(self):
-        with self._connection() as db:
-            db.execute("BEGIN IMMEDIATE")
-            try:
-                now = self.clock()
-                cleanup_due = now - self._last_cleanup >= 3600
-                if cleanup_due:
-                    db.execute("UPDATE outcomes SET submitted=NULL WHERE submitted IS NOT NULL AND created_at < ?", (now - 7 * 86400,))
-                    db.execute("UPDATE attempts SET fingerprint='' WHERE fingerprint<>'' AND created_at < ?",
-                               (now - 7 * 86400,))
-                    db.execute("UPDATE reports SET note=NULL WHERE note IS NOT NULL AND created_at < ?", (now - 30 * 86400,))
-                yield db
-                db.commit()
-                if cleanup_due:
-                    self._last_cleanup = now
-            except BaseException:
-                db.rollback()
-                raise
+        with self.database.transaction() as db:
+            now = self.clock()
+            cleanup_due = now - self._last_cleanup >= 3600
+            if cleanup_due:
+                db.execute("UPDATE outcomes SET submitted=NULL WHERE submitted IS NOT NULL AND created_at < ?", (now - 7 * 86400,))
+                db.execute("UPDATE attempts SET fingerprint='' WHERE fingerprint<>'' AND created_at < ?",
+                           (now - 7 * 86400,))
+                db.execute("UPDATE reports SET note=NULL WHERE note IS NOT NULL AND created_at < ?", (now - 30 * 86400,))
+            yield db
+        if cleanup_due:
+            self._last_cleanup = now
 
     def _install(self, db, bank):
         v = self.version
@@ -257,20 +241,23 @@ class Engine:
 
     def _puzzle(self, db, day, seconds, guest=None):
         if day is not None:
+            if self.database.postgres:
+                db.execute("SELECT pg_advisory_xact_lock(52941003)")
             existing = db.execute("SELECT id FROM puzzles WHERE daily_date=?", (day,)).fetchone()
             if existing:
                 return existing["id"]
         bank = list(db.execute("""
             SELECT q.id,q.version,q.category,q.difficulty FROM questions q
             JOIN answer_scores a ON q.catalogue=a.catalogue AND q.id=a.question
-            WHERE q.catalogue=? AND q.status='published' GROUP BY q.id HAVING COUNT(*)>=3
+            WHERE q.catalogue=? AND q.status='published' GROUP BY q.id,q.version,q.category,q.difficulty HAVING COUNT(*)>=3
         """, (self.version,)))
         recent = {}
         if guest:
-            recent = dict(db.execute("""
+            tie = "s.ctid" if self.database.postgres else "s.rowid"
+            recent = dict(db.execute(f"""
                 SELECT pr.question,COUNT(*) FROM
                   (SELECT s.id FROM sessions s JOIN puzzles p ON s.puzzle=p.id
-                   WHERE s.guest=? AND p.daily_date IS NULL ORDER BY s.started_at DESC,s.rowid DESC LIMIT 3) recent
+                   WHERE s.guest=? AND p.daily_date IS NULL ORDER BY s.started_at DESC,{tie} DESC LIMIT 3) recent
                 JOIN starts st ON recent.id=st.session JOIN sessions s ON recent.id=s.id
                 JOIN puzzle_rounds pr ON pr.puzzle=s.puzzle AND pr.position=st.position GROUP BY pr.question
             """, (guest,)))
@@ -347,15 +334,15 @@ class Engine:
 
     def _expire(self, db, s, now):
         db.execute("""
-            INSERT OR IGNORE INTO outcomes(session,position,status,points,created_at)
+            INSERT INTO outcomes(session,position,status,points,created_at)
             SELECT session,position,'timeout',0,? FROM starts
-            WHERE session=? AND position=? AND deadline<=?
+            WHERE session=? AND position=? AND deadline<=? ON CONFLICT(session,position) DO NOTHING
         """, (now, s["id"], s["position"], now))
 
     @staticmethod
     def _history(db, s):
         outcomes = db.execute("""
-            SELECT o.position AS 'index',o.status,o.points,o.submitted,o.match,e.name AS canonical,
+            SELECT o.position AS "index",o.status,o.points,o.submitted,o.match,e.name AS canonical,
                    q.prompt,q.scope,q.category,q.answer_type,q.explanation,q.source,q.id AS question_id,q.version,
                    COALESCE(ss.model,?) score_version,COALESCE(ss.sample_size,0) sample_size
             FROM outcomes o JOIN puzzle_rounds pr ON pr.position=o.position AND pr.puzzle=?
@@ -371,7 +358,7 @@ class Engine:
             SELECT o.position,e.name,f.points,f.responses FROM outcomes o
             JOIN frozen_answers f ON f.puzzle=? AND f.position=o.position
             JOIN entities e ON e.id=f.entity AND e.catalogue=f.catalogue
-            WHERE o.session=? ORDER BY o.position,f.points DESC,e.name COLLATE NOCASE,e.id
+            WHERE o.session=? ORDER BY o.position,f.points DESC,lower(e.name),e.id
         """, (s["puzzle"], s["id"])):
             answer = {"name": row["name"], "points": row["points"]}
             if row["responses"] is not None:
@@ -436,7 +423,7 @@ class Engine:
             self._check_index(s, index)
             now = self.clock()
             deadline = now + s["seconds"] if s["seconds"] else None
-            db.execute("INSERT OR IGNORE INTO starts VALUES(?,?,?,?)", (sid, index, now, deadline))
+            db.execute("INSERT INTO starts VALUES(?,?,?,?) ON CONFLICT(session,position) DO NOTHING", (sid, index, now, deadline))
             return self._view(db, s)
 
     def act(self, guest, sid, index, key, action, text=""):
@@ -534,7 +521,8 @@ class Engine:
             raise GameError(400, "Invalid journal search.")
         needle = query.strip()
         args = (self.version, kind, kind, needle)
-        where = "catalogue=? AND (?='' OR type=?) AND instr(lower(name),lower(?))>0"
+        search = "strpos" if self.database.postgres else "instr"
+        where = f"catalogue=? AND (?='' OR type=?) AND {search}(lower(name),lower(?))>0"
         with self._connection() as db:
             total = db.execute(f"SELECT COUNT(*) FROM entities WHERE {where}", args).fetchone()[0]
             items = db.execute(f"""SELECT id,name,type,source,
@@ -564,7 +552,7 @@ class Engine:
                 SELECT p.daily_date day,SUM(o.points) total FROM sessions s JOIN puzzles p ON s.puzzle=p.id
                 JOIN outcomes o ON s.id=o.session WHERE s.guest=? AND s.completed=1 AND p.daily_date IS NOT NULL
                 AND NOT EXISTS(SELECT 1 FROM void_days v WHERE v.puzzle=p.id)
-                GROUP BY s.id
+                GROUP BY s.id,p.daily_date
             """, (guest,)))
             void_days = {r[0] for r in db.execute("""
                 SELECT p.daily_date FROM void_days v JOIN puzzles p ON p.id=v.puzzle WHERE p.daily_date<=?

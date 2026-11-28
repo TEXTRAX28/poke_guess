@@ -1,0 +1,2922 @@
+{
+  "release": "round-3",
+  "commit": "d8fa978f4b48ed4c4a34687db1e576e38f893b69",
+  "cases": [
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "share",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        363,
+        771
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "share"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "daily",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        552.5,
+        771
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "unlimited",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        710.5,
+        771
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "pokedex",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        835,
+        771
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "share",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        363,
+        763
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "share"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "daily",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        552.5,
+        763
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "unlimited",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        710.5,
+        763
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "pokedex",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        835,
+        763
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "share",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        103,
+        716.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "share"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "daily",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        271.5,
+        714.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "unlimited",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        76.5,
+        767.5
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "pokedex",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        185,
+        767.5
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "share",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        103,
+        710.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "share"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "daily",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        271.5,
+        710.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "unlimited",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        76.5,
+        761.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "pokedex",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        185,
+        761.5
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "share",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        363,
+        771
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "share"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "daily",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        552.5,
+        771
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "unlimited",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        710.5,
+        771
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "pokedex",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        835,
+        771
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "share",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        363,
+        763
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "share"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "daily",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        552.5,
+        763
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "unlimited",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        710.5,
+        763
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "pokedex",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        835,
+        763
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "share",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        103,
+        716.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "share"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "daily",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        271.5,
+        714.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "unlimited",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        76.5,
+        767.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "pokedex",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        185,
+        767.5
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "share",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        103,
+        710.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "share"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "daily",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        271.5,
+        710.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "unlimited",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        76.5,
+        761.5
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "pokedex",
+      "position": "centre",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        185,
+        761.5
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "share",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        363,
+        745
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "daily",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        552.5,
+        749
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "unlimited",
+      "position": "border",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        710.5,
+        749
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "pokedex",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        835,
+        749
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "share",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        363,
+        737
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "daily",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        552.5,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "unlimited",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        710.5,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "pokedex",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        835,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "share",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        103,
+        696
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "daily",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        271.5,
+        696
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "unlimited",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        76.5,
+        747
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "pokedex",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        185,
+        747
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "share",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        103,
+        690
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "daily",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        271.5,
+        690
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "unlimited",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        76.5,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "battle",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "pokedex",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        185,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "share",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        363,
+        745
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "daily",
+      "position": "border",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        552.5,
+        746.3333129882812
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "unlimited",
+      "position": "border",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        710.5,
+        749
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "unlimited"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 0,
+      "action": "pokedex",
+      "position": "border",
+      "original": true,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        835,
+        749
+      ],
+      "targetStillConnected": false,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "pokedex"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "share",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        363,
+        737
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "daily",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        552.5,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "unlimited",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        710.5,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "mouse",
+      "delayMs": 5000,
+      "action": "pokedex",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        835,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "DIV"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "share",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        103,
+        696
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "daily",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        271.5,
+        696
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "unlimited",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        73.2265625,
+        747
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 0,
+      "action": "pokedex",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        185,
+        747
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "share",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        103,
+        690
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "share"
+        ],
+        [
+          "pointerup",
+          "share"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "daily",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        271.5,
+        690
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "daily"
+        ],
+        [
+          "pointerup",
+          "daily"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "unlimited",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        76.5,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "unlimited"
+        ],
+        [
+          "pointerup",
+          "unlimited"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    },
+    {
+      "entry": "direct",
+      "device": "touch",
+      "delayMs": 5000,
+      "action": "pokedex",
+      "position": "border",
+      "original": false,
+      "afterIsolatedFix": true,
+      "originalPoint": [
+        185,
+        741
+      ],
+      "targetStillConnected": true,
+      "events": [
+        [
+          "pointerdown",
+          "pokedex"
+        ],
+        [
+          "pointerup",
+          "pokedex"
+        ],
+        [
+          "click",
+          "DIV"
+        ]
+      ]
+    }
+  ],
+  "otherScreens": [
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Home launch",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Home settings",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Home menu",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Menu Help",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Settings rename",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Dialog close",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Difficulty",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Partner roster",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Pokï¿½dex lookup",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Encounter start",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Battle submit",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          false
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "mouse",
+      "screen": "Battle move",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Home launch",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Home settings",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Home menu",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Menu Help",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Settings rename",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Dialog close",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Difficulty",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Partner roster",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Pokï¿½dex lookup",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Encounter start",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Battle submit",
+      "activated": false,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          false
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "round-3",
+      "device": "touch",
+      "screen": "Battle move",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Home launch",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Home settings",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Home menu",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Menu Help",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Settings rename",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Dialog close",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Difficulty",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Partner roster",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Pokï¿½dex lookup",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Encounter start",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Battle submit",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "mouse",
+      "screen": "Battle move",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Home launch",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Home settings",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Home menu",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Menu Help",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Settings rename",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Dialog close",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Difficulty",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Partner roster",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Pokï¿½dex lookup",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Encounter start",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Battle submit",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    },
+    {
+      "variant": "corrected CSS",
+      "device": "touch",
+      "screen": "Battle move",
+      "activated": true,
+      "trace": [
+        [
+          "pointerdown",
+          true
+        ],
+        [
+          "pointerup",
+          true
+        ],
+        [
+          "click",
+          true
+        ]
+      ],
+      "rest": true
+    }
+  ],
+  "layout": [
+    {
+      "name": "Trainer name",
+      "variant": "original",
+      "width": 360,
+      "height": 640,
+      "inputTop": 354.5,
+      "labelBottom": 355.5,
+      "gapToBorder": -1,
+      "focusReach": 9,
+      "freeToFocus": -10,
+      "lineHeight": "24px",
+      "input": "trainer-input",
+      "ownLine": "block"
+    },
+    {
+      "name": "Trainer name",
+      "variant": "original",
+      "width": 390,
+      "height": 844,
+      "inputTop": 432.5,
+      "labelBottom": 433.5,
+      "gapToBorder": -1,
+      "focusReach": 9,
+      "freeToFocus": -10,
+      "lineHeight": "24px",
+      "input": "trainer-input",
+      "ownLine": "block"
+    },
+    {
+      "name": "Trainer name",
+      "variant": "original",
+      "width": 768,
+      "height": 1024,
+      "inputTop": 498.5,
+      "labelBottom": 499.5,
+      "gapToBorder": -1,
+      "focusReach": 9,
+      "freeToFocus": -10,
+      "lineHeight": "24px",
+      "input": "trainer-input",
+      "ownLine": "block"
+    },
+    {
+      "name": "Trainer name",
+      "variant": "original",
+      "width": 1440,
+      "height": 900,
+      "inputTop": 433,
+      "labelBottom": 434,
+      "gapToBorder": -1,
+      "focusReach": 12,
+      "freeToFocus": -13,
+      "lineHeight": "24px",
+      "input": "trainer-input",
+      "ownLine": "block"
+    },
+    {
+      "name": "Battle round",
+      "variant": "original",
+      "width": 360,
+      "height": 640,
+      "inputTop": 571,
+      "labelBottom": 566,
+      "gapToBorder": 5,
+      "focusReach": 9,
+      "freeToFocus": -4,
+      "lineHeight": "24px",
+      "input": "answer",
+      "ownLine": "flex"
+    },
+    {
+      "name": "Battle round",
+      "variant": "original",
+      "width": 390,
+      "height": 844,
+      "inputTop": 775,
+      "labelBottom": 770,
+      "gapToBorder": 5,
+      "focusReach": 9,
+      "freeToFocus": -4,
+      "lineHeight": "24px",
+      "input": "answer",
+      "ownLine": "flex"
+    },
+    {
+      "name": "Battle round",
+      "variant": "original",
+      "width": 768,
+      "height": 1024,
+      "inputTop": 943,
+      "labelBottom": 941,
+      "gapToBorder": 2,
+      "focusReach": 9,
+      "freeToFocus": -7,
+      "lineHeight": "24px",
+      "input": "answer",
+      "ownLine": "flex"
+    },
+    {
+      "name": "Battle round",
+      "variant": "original",
+      "width": 1440,
+      "height": 900,
+      "inputTop": 804,
+      "labelBottom": 802,
+      "gapToBorder": 2,
+      "focusReach": 12,
+      "freeToFocus": -10,
+      "lineHeight": "24px",
+      "input": "answer",
+      "ownLine": "flex"
+    }
+  ]
+}

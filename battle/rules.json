@@ -1,15 +1,20 @@
 {
-  "ROUNDS": 7, "ROUND_SECONDS": 25, "GRACE_SECONDS": 1, "HITS_TO_KO": 4,
+  "ROUNDS": 7, "ROUND_SECONDS": 25, "ATTEMPTS_PER_ROUND": 3, "ATTEMPT_INTERVAL_MS": 400, "HITS_TO_KO": 4,
   "DAILY_RESET_TZ": "UTC", "LAUNCH_DATE": "2026-11-26",
-  "START_LABEL": "ENTER THE TALL GRASS", "DEFAULT_PARTNER": 25, "BATTLE_PARTNER_VIEW": "back",
-  "PARTNER_POOL": [1, 151], "OPPONENT_POOL": [1, 649],
+  "START_LABEL": "Enter the tall grass", "DEFAULT_PARTNER_ROOT": 172, "BATTLE_PARTNER_VIEW": "back",
+  "PARTNER_FAMILY_FILTER": {"member_species_range": [1, 151], "max_species_id": 649},
+  "OPPONENT_POOL": [1, 649],
+  "XP_PER_LEVEL": 100, "MAX_LEVEL": 50, "EVOLUTION_LEVELS": {"2": [20], "3": [16, 36]},
+  "UNLIMITED_XP_DAILY_CAP": 1000, "XP_MULTIPLIERS": {"daily": 1.0, "unlimited": 0.5},
   "EASY_OPPONENTS": [1,4,7,10,12,16,19,25,35,37,39,41,43,52,54,58,60,63,66,74,79,92,95,104,113,129,131,132,133,143,147,152,155,158,175,179,183,196,197,202,252,255,258,280,311,312,387,390,393,403,417,447,495,498,501,570,587],
   "DIFFICULTIES": {
     "easy": {"label":"Easy","description":"Familiar faces, places and moves.","minimum":60,"ko":100},
     "medium": {"label":"Medium","description":"Abilities, evolutions and Gym Leaders.","minimum":30,"ko":150},
     "hard": {"label":"Hard","description":"Game-specific discoveries and spin-offs.","minimum":20,"ko":200}
   },
-  "FLAWLESS_BONUS": 100, "OBSERVED_MINIMUM": 200, "PRIOR_WEIGHT": 50, "REVEAL_MINIMUM": 50,
+  "SPEED_BONUS_PER_UNUSED_ROUND": 50, "PERFECT_KO_BONUS": 100,
+  "SILHOUETTE_POINTS": 50,
+  "OBSERVED_MINIMUM": 200, "PRIOR_WEIGHT": 50, "REVEAL_MINIMUM": 50,
   "MIN_LIBRARY": 60, "CATEGORY_CAP": 2,
   "TIERS": [
     {"label":"Common","points":10,"fame":5,"min_share":0.08,"prior":0.54,"gem":"stone","square":"⬜","message":"A glancing hit."},

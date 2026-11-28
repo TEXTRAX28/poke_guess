@@ -11,7 +11,7 @@ class HTTPTests(unittest.TestCase):
     def setUp(self):
         temp = self.enterContext(TemporaryDirectory())
         self.client = self.enterContext(TestClient(create_app(Path(temp) / "test.db")))
-        self.headers = {"X-Atlas-Request": "1"}
+        self.headers = {"X-Atlas-Request": "1", "Origin": "http://testserver"}
 
     def post(self, path, body):
         return self.client.post(path, json=body, headers=self.headers)
@@ -19,7 +19,7 @@ class HTTPTests(unittest.TestCase):
     def test_private_assets_origin_and_guest_boundary(self):
         page = self.client.get("/")
         self.assertIn("HttpOnly", page.headers["set-cookie"])
-        self.assertIn("SameSite=strict", page.headers["set-cookie"])
+        self.assertIn("SameSite=lax", page.headers["set-cookie"])
         for path in ["/catalogue/bank.json", "/assets/bank.json", "/engine.py", "/var/game.sqlite3"]:
             self.assertEqual(self.client.get(path).status_code, 404)
         self.assertEqual(self.client.post("/api/sessions", json={"mode":"daily"}).status_code,403)

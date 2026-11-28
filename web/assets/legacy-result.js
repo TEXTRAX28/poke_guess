@@ -43,7 +43,7 @@ export async function legacy(main, id, current) {
       <div class="scroll-pane"><p>${esc(r.scope || "")} · ${s.total} pts</p>${s.history.map(notes).join("")}</div>
       ${
         active
-          ? `<form id="legacy-answer" class="answer-row"><input class="field-input" aria-label="Your answer" id="old-guess" maxlength="120"><button class="key">Answer</button></form>
+          ? `<form id="legacy-answer" class="answer-row"><label for="old-guess">Your answer</label><input class="field-input" id="old-guess" maxlength="120"><button class="key">Answer</button></form>
       <p aria-live="polite">${esc(s.feedback?.message || "")}</p>`
           : ""
       }

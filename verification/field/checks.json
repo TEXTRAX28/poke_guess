@@ -136,10 +136,10 @@
   },
   "checks": [
     "Page Visibility handler froze the field during a simulated hidden-tab event.",
-    "Both reduced-motion preferences, inline help, dialog focus return, storage blocked, persisted partner, restored draft, real 25-second timeout, all three independent dailies, Unlimited and Pokédex lookup.",
+    "Inline help, dialog focus return, blocked storage, persisted partner, restored draft, real 25-second timeout, all three independent dailies, Unlimited and Pokédex lookup.",
     "All 151 partner cells fit their front image at every requested viewport.",
     "Name validation and private local storage, species-only discovery and migration, lookup, filters, all home reactions and wrapping partner controls.",
-    "Browser Back and Home confirmation, real elapsed Daily expiry, Unlimited abandonment, actual canvas sidestep and counterattack, reduced motion, previous collection and legacy battle routes.",
+    "Browser Back and Home confirmation, real elapsed Daily expiry, Unlimited abandonment, actual canvas sidestep and counterattack, previous collection and legacy battle routes.",
     "Four distinct move contact frames captured at all four viewports using the real server and the browser clock."
   ]
 }

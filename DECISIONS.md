@@ -1,27 +1,38 @@
 # Battle design decisions
 
+## Round four
+
+- Keep the public checkpoint on GitHub at `round-3`. Its four commits contain the game source, font notices, pinned artwork manifests and verification screenshots. The earlier working history stays on the local `universe-mix` branch. A fresh checkout restored 2,044 source images and generated 97 courtyard poses matching the original files byte for byte. [Round-three checkpoint](https://github.com/TEXTRAX28/poke_guess/tree/round-3)
+- Use the existing FastAPI application and transaction boundary for players, battles and evolution. Use SQLite for local play and PostgreSQL in production. The owner has yet to select a hosting platform or domain. The original expedition session table keeps its meaning. New browser sessions use a separate table in the same database.
+- A victory ends on the fourth hit. On a losing run the opponent stays on the field through round seven. The player can keep answering for points after a win becomes impossible. Each round allows up to three distinct guesses on its original server deadline.
+- The selectable pool contains 66 families and 170 reachable default forms. A family qualifies through a relative in the original 151, so Pichu can start the Pikachu family. Use both Black/White sprite directions for each reachable stage. Twelve families have a single eligible stage. All the qualifying families have branches of consistent length. [Family table](docs/partner-families.md)
+- With 100 XP per level, levels 16, 20 and 36 require 1,500, 1,900 and 3,500 total XP. At 450 XP per Daily victory that is four, five and eight wins from level one. The gap from exactly level 16 to 36 is 2,000 XP, or five wins at that score. The run’s starting family receives the award even if the player has since switched partners.
+- Keep pixel button hit areas fixed when a pointer enters or presses. In the round-three build a press near the top edge could move the button out from under the pointer before release. Apply pressed feedback inside the hit area.
+- Use PokeGuess Field for player text. Its Latin alphabet, digits and punctuation use an eight-cell em for two-pixel strokes at 16px. The open C, dotted i, footed l, barred I and slashed zero keep labels and timers legible. Names such as Flabébé carry their accents on the same grid. The underlying DotGothic16 face and additional bundled glyphs provide broader coverage. [Specimen](docs/font-specimen.html) · [Checks and licence sources](docs/font-checklist.json)
+- Give Daily battles full-score XP and Unlimited games half-score XP, rounded down. The 1,000-XP UTC practice cap belongs to the player across all families. Reset preserves the minimum Daily and allowance records that enforce these limits. Recovery transfers a device to a private player profile.
+- Generate music and effects from original patterns in one browser audio context. The two Settings switches independently control melodic cues and effects. Use a 300 ms crossfade for track changes and keep the evolution silhouettes at two changes per second. [Audio score](docs/audio.md)
+- Frame both battle sprites using their actual opaque bounds, the available field above the question panel and the controls around it. The result keeps XP and level visible while its detailed history can scroll.
+
 ## Second field update
 
-- The personal name and species discoveries belong to this browser. The original mixed collection stays readable for one-way migration. New quizzes can still accept items, moves and other categories.
+- Preserve earlier names and discovered species through the one-time account import. Quizzes can still accept items, moves and other categories.
 - Use PokéAPI’s pinned species, default-form and learnset tables. Use original Black/White fronts where available and the pinned default front for later species. Official battle text and audio are excluded from the asset pipeline.
 - Keep the same canvas, palette, FastAPI application and SQLite transaction boundary. Home navigation uses server state. Cosmetic move effects cannot contribute points or damage.
-- The visible typography uses integer 16- and 8-pixel design grids. For trainer names and answers outside those two fonts, optional Unicode bitmap faces add about 2 MB to the offline package. They load on demand from generic URLs that contain no player input. Missing display glyphs become inline SVG paths. The glyph sources and OFL notice ship locally. [Unifont 17.0.03](https://unifoundry.com/pub/unifont/unifont-17.0.03/font-builds/)
 - Daily exits retain the same round token, deadline and score. An explicit Unlimited exit is an idempotent tombstone. Browser Back passes through the same guard. Collection migration reads the historical key once and preserves its bytes.
-- Partner and move preference are independent. Partner changes save immediately to this browser. Each battle records the move on its round. An answer carries its current choice so two racing requests cannot change a locked result.
+- Partner selection and move preference are independent. Each battle records the move on its round. An answer carries its current choice so two racing requests cannot change a locked result.
 - Menus prefer Tackle, Scratch, Slash and Quick Attack in that order, with a three-move cap. Below two, eligible same-type Ember, Water Gun, Thunder Shock and Vine Whip can fill the remaining places. A single eligible move is automatic. Partners with no eligible move perform an unnamed gesture. The move report flags both cases.
-- Fronts use the pinned Black/White animated directory when a GIF exists, and a static front under reduced motion. The picker draws each frame at native size. The home companion can use 2× on a wide screen. The battle view is configurable.
-- The disclaimer, compact credits and Privacy use a lighter 12px Pixelify caption cut with 18px line spacing. The Privacy link retains its 44px minimum tap height. On compact screens the footer links to the full fan credit in About. Expanded filters keep their chips on wrapping rows. The result and the round use the same field camera during the move.
+- Fronts use the pinned Black/White animated directory when a GIF exists. The picker draws whole frames at integer scale. On compact screens the footer links to the full fan credit in About. The Privacy link has a 44px minimum tap height.
 - The house is an original gabled field station. The reference supplies a list of architectural features. Its proportions, palette, perspective, sign, masonry and landscape are drawn on the existing logical grid.
 
 ## Original battle release
 
 - Use the existing FastAPI, SQLite and native JavaScript stack. Battle rules use their own versioned tables in the same database. Earlier puzzles used eight attempts and frozen awards. Their stored results keep their original meaning.
 - Launch day for Battle #1 is 26 November 2026. Daily assignments use the configured reset timezone. The client renders the next reset from the server's absolute timestamp.
-- Battles commit the first submission, including blank and wrong answers. Every battle has seven scoring opportunities. The one-second delivery allowance is measured on the server. A per-round token and one transactional outcome make resubmission safe.
+- Preserve stored results under the scoring rules of the release that awarded them. A per-round token identifies the submission and its server deadline.
 - Use one low-resolution canvas per active screen for the environment and battle actors. Draw original terrain and a town silhouette at native resolution. Use the requested existing Black/White sprite files as supplied, alongside an original interface and generated blips. Keep the landscape, menu, wordmark and text layout distinct from the reference game.
-- Use pinned bulk data files during content production. The shipped game runs offline. Questions with insufficient or uncertain evidence are excluded. Prompt definitions keep their predicates, membership and sources together.
+- Use pinned bulk data files during content production. Prompt definitions keep their predicates, membership and sources together.
 - Use a rating of 1–5 as an editorial estimate of recognition until the observed-submission threshold. The stored tier on each answer supplies its result and share card. The open upper rarity band uses a documented prior midpoint. Zero observed picks qualify as Legendary once observation begins.
-- Use local storage for personal collections, preferences and recaps, with an in-memory fallback. The existing guest cookie identifies a device's daily results. Unlimited battles have separate, unranked run records.
+- Unlimited games have separate, unranked run records. The client keeps display preferences in browser storage.
 - The regular home uses a daylight palette. Difficulty changes the battle palette. The optional local-time home treatment comes after the required screens and checks.
 
 ## Scoring and content details
@@ -38,7 +49,7 @@
 
 - Keep one canvas mounted during questions, submissions and results. Position platforms against the actual text-box top. Reserve space while the response arrives, then show the hit, dodge or escape in discrete frames. Input remains skippable. Battle actors use their transparent bounds for placement on their platforms.
 - The partner selector shows the entire front image at its intrinsic pixel size. Grid cells accommodate the widest animated partner and the filters wrap. The roster and reading panels scroll inside the viewport.
-- Use built-in keyboard focus and a native modal dialog for the drawer, settings, credits and help. Reduced motion from either the OS or the game freezes the scene and skips transitions. Sound and discoveries remain local to the browser. Daylight on the home field keeps its text contrast consistent.
+- Use built-in keyboard focus and a native modal dialog for the drawer, settings, credits and help. Daylight on the home field keeps its text contrast consistent.
 - Keep historical SQLite identifiers, the guest cookie and the request header compatible. The new public brand, browser title, recap and share text use PokeGuess. The database option is now `POKEGUESS_DB`, with the original setting accepted as a fallback.
 
 The upstream Silkscreen outlines use 125-unit cells in a 1000-unit em. Pixelify uses optical offsets and unequal strokes on its 1000-unit em. Its locally grid-fitted 16px regular and bold cuts and Silkscreen’s 8px cut use integer advances and square pixels. The five missing required signs plus the star and down arrow have original pixel glyphs and inline SVG shapes. All cuts retain the upstream OFL notices.

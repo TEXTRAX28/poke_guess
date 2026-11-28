@@ -1,10 +1,13 @@
 import base64
 import json
+import string
 from collections import Counter
 
+from fontTools.ttLib import TTFont
 from PIL import Image, ImageSequence
 
 from battle.config import ROOT
+from battle.families import reachable
 from scripts.numeral_sheet import CUTS, FONTS, SIZES, face
 from scripts.front_bounds import COMPACT
 
@@ -15,7 +18,7 @@ def test_courtyard_sprite_manifest_matches_source_pixels():
     for pose, extension in [("front", "png"), ("animated", "gif"), ("grounded", "webp"), ("compact", "png")]:
         assert set(data[pose]) == {p.stem for p in (assets / pose).glob("*." + extension)}
         for species, measure in data[pose].items():
-            if int(species) > 151:
+            if int(species) not in reachable():
                 continue
             with Image.open(assets / pose / f"{species}.{extension}") as sprite:
                 silhouette = Image.new("L", sprite.size)
@@ -64,3 +67,21 @@ def test_shipped_lettering_and_numeral_proof():
             shipped = face((FONTS / filename).read_bytes(), size)
             for group in ("71T", "58S", "0O", "1I"):
                 assert len({tuple(shipped.getmask(c)) for c in group}) == len(group)
+
+
+def test_reading_alphabet_uses_square_cells_including_pokemon_names():
+    with TTFont(FONTS / "field-text.woff") as font:
+        cell = font["head"].unitsPerEm // 8
+        cmap = font.getBestCmap()
+        for char in string.ascii_letters + string.digits + string.punctuation + "ÉèéñŌōū♀♂’…":
+            glyph = font["glyf"][cmap[ord(char)]]
+            coords, ends, _ = glyph.getCoordinates(font["glyf"])
+            assert coords, char
+            assert all(x % cell == y % cell == 0 for x, y in coords), char
+            start = 0
+            for end in ends:
+                points = list(coords[start:end + 1])
+                for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
+                    assert x1 == x2 or y1 == y2, char
+                start = end + 1
+        assert len({font["hmtx"][cmap[ord(d)]][0] for d in string.digits}) == 1

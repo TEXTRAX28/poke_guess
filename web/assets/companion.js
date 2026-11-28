@@ -1,4 +1,6 @@
-import { $, settings, remember, motion, blip } from "./battle-client.js";
+import { $ } from "./battle-client.js";
+import { sound } from "./audio.js";
+import { petTiming } from "./effect-timing.js";
 import { frontUrl } from "./front.js";
 import { icon } from "./icons.js";
 import { houseAnchor } from "./trainer-house.js";
@@ -36,8 +38,8 @@ export function installCompanion(pool, bounds, defaultId, field, openPicker, tel
   const change = $("#change-partner");
   const crop = $(".sprite-crop", pet);
   const image = $("img", crop);
-  let partner = pool.find((p) => p.id === (settings.partner || defaultId)) || pool[0];
-  let last = -Infinity;
+  let partner = pool.find((p) => p.id === defaultId) || pool[0];
+  let lastBlink = -Infinity, reactionTimer = 0;
 
   function layout() {
     if (!group.isConnected) return;
@@ -62,7 +64,7 @@ export function installCompanion(pool, bounds, defaultId, field, openPicker, tel
       ...Array.from(document.querySelectorAll(".utilities button:not([hidden])"),
         (el) => el.getBoundingClientRect()),
     ];
-    const preferredPose = partner.animated && motion()
+    const preferredPose = partner.animated
       ? (bounds.grounded[partner.id] ? "grounded" : "animated") : "front";
     function place(pose) {
       const source = bounds[pose][partner.id];
@@ -142,8 +144,6 @@ export function installCompanion(pool, bounds, defaultId, field, openPicker, tel
   }
   change.onclick = () => openPicker((next) => {
     partner = next;
-    settings.partner = next.id;
-    remember();
     refresh();
     pet.classList.remove("swapping");
     void pet.offsetWidth;
@@ -151,14 +151,21 @@ export function installCompanion(pool, bounds, defaultId, field, openPicker, tel
     tell("Partner changed to " + next.name);
   });
   pet.onclick = () => {
-    if (performance.now() - last < 600) return;
-    last = performance.now();
-    const reaction = ["bounce", "wiggle", "blink"][Math.floor(Math.random() * 3)];
+    if (pet.dataset.reaction) {
+      clearTimeout(reactionTimer); delete pet.dataset.reaction;
+      tell(partner.name + " settled down.");
+      return;
+    }
+    const now = performance.now();
+    const choices = now - lastBlink >= petTiming.blinkCooldown ? ["bounce", "wiggle", "blink"] : ["bounce", "wiggle"];
+    const reaction = choices[Math.floor(Math.random() * choices.length)];
+    if (reaction === "blink") lastBlink = now;
     $(".emote", pet).innerHTML = emote(["heart", "note", "alert"][Math.floor(Math.random() * 3)]);
     pet.dataset.reaction = "";
     void pet.offsetWidth;
     pet.dataset.reaction = reaction;
-    blip(true);
+    reactionTimer = window.setTimeout(() => { delete pet.dataset.reaction; }, petTiming.duration);
+    sound.play("button");
     tell(partner.name + { bounce: " bounced twice.", wiggle: " wiggled.", blink: " blinked at you." }[reaction]);
   };
   refresh();
@@ -166,5 +173,5 @@ export function installCompanion(pool, bounds, defaultId, field, openPicker, tel
   for (const selector of ["#main", ".home-title", ".home-console", ".home-footer", "#inline-help"]) {
     observer.observe($(selector));
   }
-  return { refresh, dispose: () => observer.disconnect() };
+  return { refresh, dispose: () => { observer.disconnect(); clearTimeout(reactionTimer); } };
 }

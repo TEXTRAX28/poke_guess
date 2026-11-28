@@ -17,8 +17,8 @@ if __name__ == "__main__":
         parser.error("--void-day and a nonempty --reason must be supplied together")
     if args.prepare_day or args.void_day:
         from engine import Engine
-        path = Path(os.getenv("POKEGUESS_DB") or os.getenv("RARE_ATLAS_DB") or ROOT / "var/game.sqlite3")
-        engine = Engine(path, rounds=int(os.getenv("RARE_ATLAS_ROUNDS", "7")),
+        from battle.database import location
+        engine = Engine(location(), rounds=int(os.getenv("RARE_ATLAS_ROUNDS", "7")),
                         seconds=int(os.getenv("RARE_ATLAS_SECONDS", "25")))
         if args.prepare_day:
             engine.prepare_day(args.prepare_day)
