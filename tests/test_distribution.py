@@ -21,8 +21,12 @@ def test_release_ignores_source_checkout_line_endings_and_preserves_asset_bytes(
 
 def test_offline_release_contains_runtime_and_no_development_controls(tmp_path):
     path = build(tmp_path / "pokeguess.zip")
+    assert (tmp_path / "partner-moves.txt").is_file()
     with zipfile.ZipFile(path) as archive:
         names = set(archive.namelist())
+        assert {n for n in names if n.lower().endswith(".md")} == {"README.md"}
+        guide = archive.read("README.md").decode("utf8")
+        assert "python -m pip install -r requirements.txt" in guide and "DATABASE_URL" in guide
         assert all(i.create_system == 3 and i.external_attr >> 16 == 0o100644 for i in archive.infolist())
         assert {
             "README.md",

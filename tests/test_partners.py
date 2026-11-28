@@ -1,11 +1,27 @@
 import math
+import sys
 
 import pytest
 
 from battle import families, moves
 from battle.config import ROOT, RULES
 from battle.import_data import read_archive
+from scripts import build_partners
 from scripts.build_partners import SOURCE, compile_families, validate
+from scripts.readme import split_section
+
+
+def test_rebuilding_the_roster_preserves_the_rest_of_the_readme(tmp_path, monkeypatch):
+    before, roster, after = split_section(build_partners.README.read_text(encoding="utf8"), "partner-families")
+    readme = tmp_path / "README.md"
+    before = "Local introduction\n" + before
+    after += "\nLocal notes\n"
+    readme.write_text(before + "Outdated roster\n" + after, encoding="utf8")
+    monkeypatch.setattr(build_partners, "README", readme)
+    monkeypatch.setattr(families, "MANIFEST", tmp_path / "families.json")
+    monkeypatch.setattr(sys, "argv", ["build_partners", "build"])
+    build_partners.main()
+    assert readme.read_text(encoding="utf8") == before + roster + after
 
 
 def test_complete_qualifying_chains_and_default_form_sprites():

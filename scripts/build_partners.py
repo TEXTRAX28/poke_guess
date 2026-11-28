@@ -13,9 +13,9 @@ from battle import families, pokedex
 from battle.config import ROOT, RULES
 from battle.import_data import DATA, PIN, read_archive, write_archive
 from scripts.fetch_battle_assets import SPRITES_REV, fetch, tables
+from scripts.readme import README, split_section
 
 SOURCE = "partner-source.json.gz"
-REPORT = ROOT / "docs/partner-families.md"
 BW_DIR = "sprites/pokemon/versions/generation-v/black-white"
 
 
@@ -148,8 +148,6 @@ def report(manifest):
     pool, excluded = manifest["families"], manifest["excluded"]
     stage_count = sum(len(group["stages"]) for group in pool)
     lines = [
-        "# Partner families",
-        "",
         f"{len(pool)} families qualify, with {stage_count} reachable forms. "
         "Every eligible branch has a front and back sprite in the pinned Black/White set.",
         "",
@@ -165,11 +163,11 @@ def report(manifest):
         lines.append(
             f"| #{group['root']:03} | {stages[0]['name']} | {group['depth']} | {' → '.join(names)} |"
         )
-    lines += ["", "## Excluded families", "", "| Root | Family | Reason |", "| ---: | --- | --- |"]
+    lines += ["", "#### Excluded families", "", "| Root | Family | Reason |", "| ---: | --- | --- |"]
     lines += [f"| #{g['root']:03} | {g['name']} | {g['reason']} |" for g in excluded]
     lines += [
         "",
-        "## Evolution pacing",
+        "#### Evolution pacing",
         "",
         "A Daily victory worth 450 points earns 450 XP. "
         "The final column rounds up to the next whole victory from level one.",
@@ -195,7 +193,8 @@ def validate():
     expected = compile_families(source, RULES["PARTNER_FAMILY_FILTER"])
     if json.loads(families.MANIFEST.read_bytes()) != expected:
         raise ValueError("The partner manifest differs from the pinned evolution and sprite records")
-    if REPORT.read_text(encoding="utf8") != report(expected):
+    _, roster, _ = split_section(README.read_text(encoding="utf8"), "partner-families")
+    if roster != report(expected):
         raise ValueError("Regenerate the partner table with npm run build:partners")
     if RULES["DEFAULT_PARTNER_ROOT"] not in {g["root"] for g in expected["families"]}:
         raise ValueError("The default partner must be a selectable root")
@@ -223,13 +222,16 @@ def main():
         return
     if action == "build":
         manifest = compile_families(read_archive(SOURCE), RULES["PARTNER_FAMILY_FILTER"])
+        before, current, after = split_section(README.read_text(encoding="utf8"), "partner-families")
+        roster = report(manifest)
         families.MANIFEST.write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
         )
-        REPORT.write_text(report(manifest), encoding="utf8")
+        if current != roster:
+            README.write_text(before + roster + after, encoding="utf8")
     else:
         manifest = validate()
-    print(report(manifest))
+    print("# Partner families\n\n" + report(manifest))
 
 
 if __name__ == "__main__":

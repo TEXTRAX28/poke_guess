@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 var/
 .qa/
+/handoff.md
 node_modules/
 dist/
 .ruff_cache/

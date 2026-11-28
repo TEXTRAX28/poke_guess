@@ -15,6 +15,7 @@ from battle.moves import availability_table
 from scripts.build_partners import validate as validate_partners
 from scripts.build_silhouettes import build_masks
 from scripts.front_bounds import measure_fronts
+from scripts.readme import README, split_section
 
 
 def release_bytes(path):
@@ -103,7 +104,7 @@ def build(destination=None):
     dest = destination or ROOT / "dist/pokeguess.zip"
     dest.parent.mkdir(exist_ok=True)
     table = availability_table()
-    (dest.parent / "partner-moves.md").write_text(table + "\n", encoding="utf8", newline="\n")
+    (dest.parent / "partner-moves.txt").write_text(table + "\n", encoding="utf8", newline="\n")
     parts = [
         ROOT / n
         for n in (
@@ -129,13 +130,15 @@ def build(destination=None):
     parts.extend(assets / n for n in locks if n.startswith("sprites/"))
     parts.extend(home_art)
     entries = {p.relative_to(ROOT).as_posix(): p for p in parts}
-    entries["README.md"] = ROOT / "docs/run-release.md"
+    _, guide, _ = split_section(README.read_text(encoding="utf8"), "release-guide")
+    release_guide = ("# Run PokeGuess\n\n" + guide).encode("utf8")
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-        for name, path in sorted(entries.items()):
+        for name in sorted([*entries, "README.md"]):
             item = zipfile.ZipInfo(name, (2026, 11, 26, 0, 0, 0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
-            archive.writestr(item, release_bytes(path), compress_type=zipfile.ZIP_DEFLATED)
+            data = release_guide if name == "README.md" else release_bytes(entries[name])
+            archive.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(dest) as archive:
         check_distribution(archive)
     print(f"Offline build: {dest.name}, {dest.stat().st_size:,} bytes; {len(locks)} verified assets.")

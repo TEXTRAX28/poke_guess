@@ -118,7 +118,7 @@ def build(tables):
     for row in tables["berries"]:
         iid = row["item_id"]
         if iid not in items:
-            continue  # Source omits some English item names. Record coverage in CONTENT.md.
+            continue  # Source omits some English names. Record coverage in the README's catalogue guide.
         name = items[iid]
         add("Item", "item:" + iid, name, "item", iid,
             f"Berry #{row['id']} in the pinned PokéAPI berry register.", [name.removesuffix(" Berry")])
