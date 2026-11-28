@@ -4,6 +4,17 @@ __pycache__/
 .venv/
 var/
 .qa/
+# Local test reports and browser sign-in state
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.auth/
+.coverage
+.coverage.*
+/coverage/
+/coverage.xml
+/htmlcov/
+/junit.xml
 /handoff.md
 node_modules/
 dist/
@@ -24,6 +35,11 @@ catalogue/release-draft.json
 *.key
 *.p12
 *.pfx
+*.log
+*.bak
+*.old
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
 desktop.ini
