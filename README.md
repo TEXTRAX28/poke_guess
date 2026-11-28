@@ -39,7 +39,17 @@ For production, supply a PostgreSQL connection in `DATABASE_URL`, set `POKEGUESS
 
 An HttpOnly cookie holds a random session token that identifies your player account. The server stores the token hash, random player ID, trainer name, partners and XP, evolutions, Pokédex discoveries, run history and the hash of an optional recovery code. The trainer name stays private. Share text includes the battle result and its round squares. There are no leaderboards. Anonymous profiles expire after twelve months of inactivity.
 
-Save progress gives you a recovery code to keep privately. Restore progress opens the same account on another browser. Reset game erases your progress and keeps finished Dailies closed. Delete my data removes the account and its linked records. Aggregate question frequencies carry no player identifier. You can download your records from `GET /api/v1/me/export` while signed into the game.
+Progress saves automatically. After the first evolution, a trainer without a recovery code can choose **Get recovery code** or continue playing. The same option is available in Settings. Choose **Restore progress** on another browser to open the same trainer with that code. Reset game erases your progress and keeps finished Dailies closed. Delete my data removes the account and its linked records. Aggregate question frequencies carry no player identifier. You can download your records from `GET /api/v1/me/export` while signed into the game.
+
+## Private web beta
+
+The [Render Blueprint](render.yaml) provisions a free Python web service and a separate free PostgreSQL database in Frankfurt. Open the setup link in your Render account, review both **Free** plans, and apply it to your workspace. The service builds its assets and uses its assigned HTTPS address. Future builds are deployed manually. [Set up the beta on Render](https://render.com/deploy?repo=https://github.com/TEXTRAX28/poke_guess/tree/beta)
+
+When the deployment is live, open the service URL in a fresh browser. The invitation username is `trainer`. Find the generated `POKEGUESS_BETA_PASSWORD` in the web service's **Environment** settings and share it privately with testers. Each browser starts its own trainer. A player's recovery code belongs to that player alone. The public health probe returns only the service status.
+
+For the first playtest, choose a partner, play an Easy Daily, and try Unlimited. Return the next day to check your partner and XP. Send feedback by replying to the person who invited you with your browser, the screen or round, and what you expected to happen. Keep credentials out of feedback and screenshots.
+
+Free web services sleep after 15 idle minutes. The first visit can take about a minute. Free Render databases expire after 30 days. Before expiry, export the beta database with `pg_dump` and verify the restore using the [backup instructions](#backend). For an export from your computer, temporarily allow its IP in the database's networking settings, use the external database connection, then remove the rule. A trainer recovery code requires the original database records. [Free hosting limits](https://render.com/docs/free)
 
 ## Try an evolution locally
 
@@ -116,7 +126,7 @@ Configure `POKEGUESS_ENV=production`, a PostgreSQL `DATABASE_URL` and `POKEGUESS
 
 A random HttpOnly cookie identifies the player's session. The server stores its hash, a random player ID, the trainer name, partners, XP, evolutions, Pokédex discoveries, run history and the hash of an optional recovery code. The trainer name stays private. Shared results contain the battle score and played rounds. There are no leaderboards. Anonymous accounts expire after twelve months of inactivity.
 
-Use Settings to save or restore progress with a recovery code, reset the game, or delete the account. Reset keeps finished Dailies closed. The signed-in browser can export the player's data from `/api/v1/me/export`.
+Progress saves automatically. In Settings, choose **Get recovery code** to keep a private copy of your code, or **Restore progress** to open your trainer on another device. Settings also lets you reset the game or delete the account. Reset keeps finished Dailies closed. The signed-in browser can export the player's data from `/api/v1/me/export`.
 
 ## Credits
 

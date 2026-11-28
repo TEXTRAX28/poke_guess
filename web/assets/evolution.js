@@ -173,7 +173,7 @@ async function animate(panel, old, next) {
     if (skipRequested) advance(); else draw(start);
   });
 }
-async function summary(panel, event, old, next) {
+async function summary(panel, event, old, next, openRecovery) {
   panel.dataset.evolutionPhase = "summary";
   const title = el("h1", "", next.name), level = el("p", "evo-level", "LV " + event.level);
   const pair = el("div", "evo-pair");
@@ -185,10 +185,23 @@ async function summary(panel, event, old, next) {
     const text = el("p", "", "New move: " + move.name); text.setAttribute("data-evolution-new-move", ""); panel.append(text);
   }
   if (event.newEntry) panel.append(el("p", "evo-discovery", "New Pokédex entry"));
-  const nextButton = button("Continue", "data-evolution-continue"); panel.append(nextButton); nextButton.focus();
+  const nextButton = button("Continue", "data-evolution-continue");
+  const actions = el("div", "button-row evo-actions");
+  actions.append(nextButton);
+  if (event.offerRecoveryCode) {
+    const note = el("p", "evo-recovery", "Your partner is saved. Keep a recovery code to play on another device.");
+    const getCode = button("Get recovery code", "data-evolution-recovery");
+    getCode.className = "key quiet";
+    getCode.onclick = () => openRecovery(nextButton, () => {
+      note.remove(); getCode.remove();
+    });
+    panel.append(note);
+    actions.append(getCode);
+  }
+  panel.append(actions); nextButton.focus({preventScroll: true});
   await new Promise(resolve => { nextButton.onclick = () => { nextButton.disabled = true; resolve(undefined); }; });
 }
-export async function presentEvolution(container, event, { species, choose }) {
+export async function presentEvolution(container, event, { species, choose, openRecovery }) {
   const panel = el("section", "sheet evo-panel");
   panel.setAttribute("aria-label", "Partner evolution"); container.replaceChildren(panel);
   let applied = event;
@@ -196,6 +209,6 @@ export async function presentEvolution(container, event, { species, choose }) {
   const old = species(applied.fromSpeciesId), next = species(applied.toSpeciesId);
   await animate(panel, old, next);
   if (!panel.isConnected) throw new DOMException("Evolution interrupted", "AbortError");
-  await summary(panel, applied, old, next);
+  await summary(panel, applied, old, next, openRecovery);
   return applied;
 }

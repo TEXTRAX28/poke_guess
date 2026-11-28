@@ -262,6 +262,55 @@ def test_private_http_profile_restore_export_and_deletion(target):
                 assert not conn.execute(f"SELECT 1 FROM {table} WHERE player_id=?", (loaded["id"],)).fetchone()
 
 
+def test_first_evolution_offers_recovery_until_seen_or_a_code_is_issued(accounts, monkeypatch):
+    monkeypatch.setitem(RULES, "EVOLUTION_LEVELS", {"2": [20], "3": [2, 3]})
+    for player in ("declines", "gets-code", "already-has-code"):
+        run = new_run(accounts, player, 1)
+        if player == "already-has-code":
+            Identity(accounts).recovery_code(player)
+        reward(accounts, run, 800)
+        with accounts.engine.database.transaction() as db:
+            first, second = accounts.profile(db, player)["events"]
+            assert first.get("offerRecoveryCode", False) == (player != "already-has-code")
+            assert not second.get("offerRecoveryCode")
+            if player == "declines":
+                accounts.see_evolution(db, player, first["id"])
+                assert not accounts.profile(db, player)["events"][0].get("offerRecoveryCode")
+        if player == "gets-code":
+            Identity(accounts).recovery_code(player)
+            with accounts.engine.database.connect() as db:
+                assert not any(e.get("offerRecoveryCode") for e in accounts.profile(db, player)["events"])
+
+
+def test_private_beta_access(target, monkeypatch):
+    origin = "https://play.example.test"
+    monkeypatch.setenv("POKEGUESS_ENV", "beta")
+    monkeypatch.setenv("POKEGUESS_ORIGIN", origin)
+    monkeypatch.delenv("POKEGUESS_BETA_PASSWORD", raising=False)
+    with pytest.raises(ValueError, match="POKEGUESS_BETA_PASSWORD"):
+        create_app(target)
+    password = secrets.token_urlsafe(24)
+    monkeypatch.setenv("POKEGUESS_BETA_PASSWORD", password)
+    client = TestClient(create_app(target), base_url=origin)
+    for path in ("/", "/api/v1/me", "/api/v1/me/export", "/assets/battle.css", "/assets/sprites/front/1.png"):
+        denied = client.get(path)
+        assert denied.status_code == 401 and "Basic" in denied.headers["www-authenticate"]
+        assert "set-cookie" not in denied.headers and "no-store" in denied.headers["cache-control"]
+    assert client.get("/assets/battle.css", auth=("trainer", "wrong")).status_code == 401
+    assert client.get("/assets/battle.css", auth=("trainer", password)).status_code == 200
+    if not Database(target).postgres:
+        with pytest.raises(ValueError, match="PostgreSQL"), client:
+            pass
+        return
+    with client:
+        assert client.get("/health").json() == {"status": "ok"}
+        first = client.get("/api/v1/me", auth=("trainer", password))
+        assert first.status_code == 200 and "secure" in first.headers["set-cookie"].lower()
+        client.cookies.clear()
+        second = client.get("/api/v1/me", auth=("trainer", password))
+        assert second.json()["id"] != first.json()["id"]
+
+
 def test_import_ineligible_partner_and_retention(accounts):
     ident = Identity(accounts)
     token = secrets.token_urlsafe(32)

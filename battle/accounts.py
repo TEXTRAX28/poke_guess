@@ -100,6 +100,12 @@ class Accounts:
         events = [self._event(row) for row in db.execute(
             "SELECT * FROM evolution_events WHERE player_id=? AND seen_at IS NULL ORDER BY created_at,stage_from,id",
             (player,))]
+        if events:
+            first_evolution = db.execute(
+                """SELECT id FROM evolution_events WHERE player_id=?
+                   AND NOT EXISTS (SELECT 1 FROM recovery_codes WHERE player_id=?)
+                   ORDER BY created_at,stage_from,id LIMIT 1""", (player, player)).fetchone()
+            events[0]["offerRecoveryCode"] = bool(first_evolution and first_evolution["id"] == events[0]["id"])
         active = owner["active_root_species_id"]
         return dict(id=player, trainerName=owner["trainer_name"], activeRootSpeciesId=active,
                     activePartner=next((p for p in partners if p["rootSpeciesId"] == active), None),

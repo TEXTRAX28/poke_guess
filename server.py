@@ -1,5 +1,7 @@
 """Local HTTP adapter. All grading and game state live in Engine."""
 import asyncio
+import base64
+import hmac
 import logging
 import os
 import time
@@ -67,12 +69,20 @@ async def prepare_dailies(game, identity):
 
 
 def create_app(db_path=None, bank_path=None):
-    production = os.getenv("POKEGUESS_ENV") == "production"
+    environment = os.getenv("POKEGUESS_ENV")
+    beta = environment == "beta"
+    production = beta or environment == "production"
     origin = os.getenv("POKEGUESS_ORIGIN", "").rstrip("/")
     parsed = urlsplit(origin)
     if production and (parsed.scheme != "https" or not parsed.hostname or parsed.path or parsed.query or parsed.fragment or parsed.username):
         raise ValueError("Set POKEGUESS_ORIGIN to the production site's HTTPS origin.")
-    development = os.getenv("POKEGUESS_ENV") == "development" and (ROOT / "devtools/server.py").is_file()
+    beta_credential = None
+    if beta:
+        password = os.getenv("POKEGUESS_BETA_PASSWORD")
+        if not password or not password.strip():
+            raise ValueError("Set POKEGUESS_BETA_PASSWORD before starting a private beta.")
+        beta_credential = base64.b64encode(("trainer:" + password).encode())
+    development = environment == "development" and (ROOT / "devtools/server.py").is_file()
 
     @asynccontextmanager
     async def lifespan(app):
@@ -119,7 +129,13 @@ def create_app(db_path=None, bank_path=None):
         write = req.method not in {"GET", "HEAD", "OPTIONS"}
         response = None
         req.state.address = req.client.host if req.client else "local"
-        if dynamic or req.url.path == "/health":
+        health_check = req.url.path == "/health" and req.method in {"GET", "HEAD"}
+        if beta_credential is not None and not health_check:
+            scheme, _, token = req.headers.get("authorization", "").partition(" ")
+            if scheme.lower() != "basic" or not hmac.compare_digest(token.encode("latin-1"), beta_credential):
+                response = error(401, "Use the username and password from your beta invitation.")
+                response.headers["WWW-Authenticate"] = 'Basic realm="PokeGuess beta", charset="UTF-8"'
+        if response is None and (dynamic or req.url.path == "/health"):
             if not await asyncio.to_thread(admit, app.state.identity, req.state.address):
                 response = error(429, "Please wait a moment before trying again.")
         if response is None and write:
@@ -150,8 +166,11 @@ def create_app(db_path=None, bank_path=None):
             "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
             "X-Frame-Options": "DENY",
             "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-            "Cache-Control": "no-store" if not req.url.path.startswith("/assets/") else "no-cache",
+            "Cache-Control": "no-store" if response.status_code == 401 or not req.url.path.startswith("/assets/") else "no-cache",
         })
+        if beta:
+            response.headers["Cache-Control"] = "private, " + response.headers["Cache-Control"]
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
         if production:
             response.headers["Strict-Transport-Security"] = "max-age=31536000"
         if write:

@@ -17,7 +17,7 @@ MIGRATIONS = ROOT / "battle/migrations"
 
 def location():
     target = os.getenv("DATABASE_URL") or os.getenv("POKEGUESS_DB") or os.getenv("RARE_ATLAS_DB")
-    if os.getenv("POKEGUESS_ENV") == "production" and not str(target).startswith(("postgres://", "postgresql://")):
+    if os.getenv("POKEGUESS_ENV") in {"production", "beta"} and not str(target).startswith(("postgres://", "postgresql://")):
         raise ValueError("Production requires a PostgreSQL DATABASE_URL.")
     return target or ROOT / "var/game.sqlite3"
 

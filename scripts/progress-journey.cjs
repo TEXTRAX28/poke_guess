@@ -109,7 +109,16 @@ async function exercise(origin, browser) {
   await page.locator('.evo-radio[value="135"]').check();
   await click(page, "[data-evolution-confirm]");
   await visible(page, "[data-evolution-skip]"); await click(page, "[data-evolution-skip]");
-  await click(page, "[data-evolution-skip]"); await click(page, "[data-evolution-continue]");
+  await click(page, "[data-evolution-skip]");
+  await click(page, "[data-evolution-recovery]"); await click(page, "#cancel-progress");
+  await page.waitForFunction(() => document.activeElement?.hasAttribute("data-evolution-recovery"));
+  await click(page, "[data-evolution-recovery]"); await click(page, "#confirm-progress");
+  const code = await page.locator("#save-code").inputValue();
+  assert.match(code,/^[A-Z2-7]{4}(-[A-Z2-7]{4}){4}$/);
+  await click(page, "#code-done");
+  assert.equal(await page.locator("[data-evolution-recovery]").count(), 0);
+  await page.waitForFunction(() => document.activeElement?.hasAttribute("data-evolution-continue"));
+  await click(page, "[data-evolution-continue]");
   await visible(page, "#change-partner");
   server = await me(page);
   assert.equal(server.activePartner.currentSpeciesId,135);
@@ -121,9 +130,6 @@ async function exercise(origin, browser) {
   assert.match(await page.locator(".score-list").textContent(), /Rounds saved: 3, \+150/);
   assert.match(await page.locator("#xp-award").textContent(), /XP \+\d+/);
   await finishEscapingBattle(page);
-  await click(page,"#settings"); await click(page,"#save-progress"); await click(page,"#confirm-progress");
-  const code = await page.locator("#save-code").inputValue();
-  assert.match(code,/^[A-Z2-7]{4}(-[A-Z2-7]{4}){4}$/);
   const second = await browser.newContext();
   const restored = await second.newPage(); observe(restored);
   await restored.goto(origin); await click(restored,"#name-skip"); await click(restored,"#first-partner");

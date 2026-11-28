@@ -1,7 +1,5 @@
--r requirements.txt
-httpx==0.28.1
+-r requirements-assets.txt
 pytest==9.1.0
 ruff==0.17.6
 mypy==2.4.1
-Pillow==11.3.0
 fonttools==4.58.5

@@ -6,7 +6,7 @@ import { validateName } from "./trainer.js";
 import { showPokedex } from "./pokedex.js";
 import { frontImage, frontUrl } from "./front.js";
 import { account, acceptProfile, loadAccount, profile, cachedProfile, clearClient } from "./account.js";
-import { progressMarkup, setupProgress } from "./progress.js";
+import { progressMarkup, setupProgress, showRecoveryCode } from "./progress.js";
 import { sound } from "./audio.js";
 import { shakeWrong } from "./effect-timing.js";
 import { installGlyphs, pixelSwitch, switchState } from "./pixels.js";
@@ -52,7 +52,7 @@ let offline = false;
 let selectedDex;
 let stopPresentation;
 let terminalSkip;
-const privacy = "A random session cookie connects this device to your private player ID. The server stores your trainer name, partners and XP, Pokédex, battle history and, if you save progress, a recovery-code hash. Other players cannot see this data. Shared results omit your name. There are no leaderboards.";
+const privacy = "A random session cookie connects this browser to your private player ID. The server stores your trainer name, partners and XP, Pokédex, battle history and a hash of any recovery code you generate. Other players cannot see this data. Shared results omit your name. There are no leaderboards.";
 const rules = () => home.rules;
 const escapingMessage = "It’s getting away… You can still score.";
 const path = () => "/api/battle/runs/" + encodeURIComponent(run.id);
@@ -945,10 +945,19 @@ async function evolutions(container, generation, runId = null) {
   const species = id => data.species.find(item => item.id === id);
   while (event && generation === serial) {
     screen = "evolution"; world.dataset.screen = screen;
-    await presentEvolution(container, event, {species, choose: async (id,toSpeciesId) => {
-      const updated = await account("evolutions/" + encodeURIComponent(id) + "/choice", {toSpeciesId});
-      return updated.events.find(e => e.id === id);
-    }});
+    await presentEvolution(container, event, {
+      species,
+      choose: async (id, toSpeciesId) => {
+        const updated = await account("evolutions/" + encodeURIComponent(id) + "/choice", {toSpeciesId});
+        return updated.events.find(e => e.id === id);
+      },
+      openRecovery: (continueButton, issued) => {
+        showRecoveryCode(openDialog, () => dialog.close(), tell, () => {
+          issued();
+          opener = continueButton;
+        });
+      }
+    });
     if (generation !== serial) return;
     await account("evolutions/" + encodeURIComponent(event.id) + "/seen", {});
     event = profile.events.find(e => !runId || e.runId === runId);

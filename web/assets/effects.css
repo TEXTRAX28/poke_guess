@@ -57,6 +57,8 @@
 .evo-pair { display: flex; align-items: end; justify-content: space-evenly; gap: calc(2 * var(--ui-px)); }
 .evo-pair figure { display: grid; justify-items: center; text-align: center; min-width: 0; }
 .evo-pair figcaption { overflow-wrap: anywhere; }
+.evo-recovery { text-align: center; text-wrap: balance; }
+.evo-panel .evo-actions { justify-content: center; margin: 0; }
 .hp:has(i.alive:only-of-type) i.alive, .hp:has(i.alive:first-child):not(:has(i.alive:nth-child(2))) i.alive {
   animation: hp-danger 1s steps(1, end) infinite;
 }
