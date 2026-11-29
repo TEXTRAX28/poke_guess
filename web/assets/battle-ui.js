@@ -679,13 +679,16 @@ function writePrompt(text) {
 function battleRound(s) {
   screen = "battle";
   const r = s.round;
+  const clueImage = r.picture
+    ? `<svg role="img" aria-label="Mystery Pokémon in full color" viewBox="${r.pictureBounds.map(Number).join(" ")}"><image href="${esc(r.picture)}" width="96" height="96"/></svg>`
+    : r.silhouette ? `<img src="${esc(r.silhouette)}" alt="Mystery Pokémon silhouette">` : "";
   const prompt = `<h1 class="typed" aria-label="${esc(r.text)}"><span class="reserve" aria-hidden="true">${esc(r.text)}</span><span id="typed" aria-hidden="true"></span></h1>
     <p class="era">${esc(r.era)}</p>`;
   main.innerHTML =
     nameplate(s) +
     `<section class="battle-box round-panel"><div class="battle-top"><span>${esc(r.category)}${r.silhouette ? " · " + rules().SILHOUETTE_POINTS + " pts" : ""}</span>
     <span class="round-number">${s.index}/${rules().ROUNDS}</span>${pips(s)}</div>
-    ${r.silhouette ? `<div class="silhouette-prompt"><div class="silhouette-window"><img src="${esc(r.silhouette)}" alt="Mystery Pokémon silhouette"></div><div>${prompt}</div></div>` : prompt}
+    ${clueImage ? `<div class="silhouette-prompt"><div class="silhouette-window">${clueImage}</div><div>${prompt}</div></div>` : prompt}
     <div class="clock-line">${icon("timer")}<span class="time-bar" aria-hidden="true">${"<i></i>".repeat(rules().ROUND_SECONDS)}</span><span id="seconds"></span></div>
     ${moveRow(s.partner)}<form id="answer-form" class="answer-row" autocomplete="off"><label for="answer">Your answer</label><input class="field-input" id="answer" maxlength="120" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><span class="answer-controls"><button class="key" id="submit" type="submit">Answer</button><span id="tries" class="try-pips"></span></span></form><p id="try-status" class="try-status" role="status"></p>
     ${s.escaping ? '<p class="era">' + escapingMessage + '</p>' : ""}</section>`;
@@ -867,8 +870,8 @@ function feedback(s, animate) {
     `<section class="battle-box round-panel ${animate ? "playing-move" : ""}"><div class="battle-top"><span>${esc(outcome.category)}</span><span class="round-number">${s.index}/${rules().ROUNDS}</span>${pips(s)}</div>
     <div class="hit-line">${gem(mystery && hit ? {gem:"check"} : tier)} ${esc(label)} · +${outcome.points} pts</div>
     <div role="log" aria-live="polite"><h1 class="verdict" tabindex="-1">${esc(attack)}</h1><p id="attack-stage"${mystery && hit ? " hidden" : ""}>${esc(message)}</p>
-    ${mystery ? silhouetteReveal(mystery) : `<p class="feedback-caption">${outcome.entry ? esc(outcome.entry.name) + " · " : ""}${esc(detail)}</p>`}</div>
-    ${mystery ? "" : `<p class="era">${outcome.valid_count} valid answers${hit ? " · " + (outcome.basis === "observed" ? "Scored from Daily picks" : "Scored by estimated familiarity") : ""}</p>`}
+    ${mystery ? silhouetteReveal(mystery) : `<p class="feedback-caption">${outcome.entry ? esc(outcome.form || outcome.entry.name) + " · " : ""}${esc(detail)}</p>`}</div>
+    ${mystery ? "" : `<p class="era">${answerCount(outcome)}${hit ? " · " + (outcome.basis === "observed" ? "Scored from Daily picks" : "Scored by estimated familiarity") : ""}</p>${hit ? "" : acceptedNames(outcome)}`}
     <div class="button-row">${key("next", "Next round" + " " + icon("right"), "hot")}<strong>${s.total} pts</strong></div></section>`;
   frame(s.difficulty, "battle", s.partner.id, s.opponent.id);
   if (animate) {
@@ -921,6 +924,12 @@ function showState(s, animate = false) {
   else if (s.phase === "active") battleRound(s);
   else feedback(s, animate);
 }
+function answerCount(round) {
+  return round.valid_count + (round.valid_count === 1 ? " valid answer" : " valid answers");
+}
+function acceptedNames(round) {
+  return round.acceptedNames?.length ? `<p class="era">${round.acceptedNames.length === 1 ? "Answer" : "Accepted answers"} · ${esc(round.acceptedNames.join(", "))}</p>` : "";
+}
 function historyRow(r) {
   if (r.silhouetteAnswer) {
     const name = esc(r.silhouetteAnswer.name);
@@ -932,8 +941,8 @@ function historyRow(r) {
   const top = r.top
     ? r.top.map((a) => esc(a.name) + " (" + a.count + ")").join(", ")
     : "Not enough trainers yet.";
-  return `<details class="history-line"><summary>${r.index}. ${esc(r.entry?.name || (r.status === "timeout" ? "Timed out" : "Miss"))} · ${esc(tier?.label || "Miss")} · ${r.points} pts</summary>
-    <p>${esc(r.prompt)}</p><p>${r.valid_count} valid answers · Your answer · ${esc(r.submitted || r.entry?.name || "—")}</p><p>Common picks · ${top}</p>
+  return `<details class="history-line"><summary>${r.index}. ${esc(r.form || r.entry?.name || (r.status === "timeout" ? "Timed out" : "Miss"))} · ${esc(tier?.label || "Miss")} · ${r.points} pts</summary>
+    <p>${esc(r.prompt)}</p><p>${answerCount(r)} · Your answer · ${esc(r.submitted || r.entry?.name || "—")}</p>${acceptedNames(r)}<p>Common picks · ${top}</p>
     <p><a href="${esc(r.sources[0])}" target="_blank" rel="noreferrer">Prompt source</a>${r.basis ? " · " + (r.basis === "fame" ? "Familiarity estimate" : "Observed Daily picks") : ""}</p></details>`;
 }
 async function evolutions(container, generation, runId = null) {

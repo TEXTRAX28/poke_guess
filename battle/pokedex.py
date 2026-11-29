@@ -82,7 +82,14 @@ def resolve_form(text, question):
     if not form:
         return None
     key = "pokemon-species-" + str(form["id"])
+    if "formSpecies" in question:
+        typ = question["query"]["all"][0].removeprefix("type:")
+        if typ in form["types"] and (key in question["answers"] or key in question["formSpecies"]):
+            return key, form["name"]
+        return None
     if key not in question["answers"]:
+        return None
+    if "keys" in question["query"] and form["name"] not in question.get("alsoForms", ()):
         return None
     # Species identity persists across forms. Typing is checked on the named form as well.
     for tag in question["query"]["all"]:

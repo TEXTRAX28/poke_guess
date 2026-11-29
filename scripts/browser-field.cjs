@@ -43,7 +43,7 @@ async function silhouetteName(ctx, url) {
   return name;
 }
 async function visibleAnswer(page, difficulty) {
-  const image = page.locator(".silhouette-window img");
+  const image = page.locator('.silhouette-window img[src$="/silhouette.png"]');
   if (await image.count()) return silhouetteName(page.context(), new URL(await image.getAttribute("src"), page.url()).href);
   return answerFor(await page.locator(".typed").getAttribute("aria-label"), difficulty,
     await page.locator(".round-panel .era").first().textContent());

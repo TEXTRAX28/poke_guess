@@ -8,9 +8,9 @@
   "UNLIMITED_XP_DAILY_CAP": 1000, "XP_MULTIPLIERS": {"daily": 1.0, "unlimited": 0.5},
   "EASY_OPPONENTS": [1,4,7,10,12,16,19,25,35,37,39,41,43,52,54,58,60,63,66,74,79,92,95,104,113,129,131,132,133,143,147,152,155,158,175,179,183,196,197,202,252,255,258,280,311,312,387,390,393,403,417,447,495,498,501,570,587],
   "DIFFICULTIES": {
-    "easy": {"label":"Easy","description":"Familiar faces, places and moves.","minimum":60,"ko":100},
-    "medium": {"label":"Medium","description":"Abilities, evolutions and Gym Leaders.","minimum":30,"ko":150},
-    "hard": {"label":"Hard","description":"Game-specific discoveries and spin-offs.","minimum":20,"ko":200}
+    "easy": {"label":"Easy","description":"Starters, picture clues and first evolutions.","minimum":1,"ko":100},
+    "medium": {"label":"Medium","description":"Pokémon types, regional dexes and moves.","minimum":60,"ko":150},
+    "hard": {"label":"Hard","description":"Abilities, Egg Groups and specific learnsets.","minimum":30,"ko":200}
   },
   "SPEED_BONUS_PER_UNUSED_ROUND": 50, "PERFECT_KO_BONUS": 100,
   "SILHOUETTE_POINTS": 50,

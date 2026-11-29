@@ -101,7 +101,7 @@ export function help(rules) {
   return `<ol class="help-steps">
     <li>${icon("pack")}Choose a difficulty and a partner. Each family grows with its own XP.</li>
     <li>${icon("timer")}Name one answer in ${rules.ROUND_SECONDS} seconds. You get ${rules.ATTEMPTS_PER_ROUND} tries on the same timer.</li>
-    ${rules.SILHOUETTE_POINTS ? `<li>${icon("search")}On Easy and Medium, identify the Pokémon silhouette in round two for ${rules.SILHOUETTE_POINTS} points.</li>` : ""}
+    ${rules.SILHOUETTE_POINTS ? `<li>${icon("search")}Identify the Pokémon silhouette in round two for ${rules.SILHOUETTE_POINTS} points. Easy also includes full-color picture clues.</li>` : ""}
     <li>${icon("right")}Choose a move with Tab and arrow keys or Alt+1/2/3. Your answer and timer carry on.</li>
     <li>${icon("star")}Rarer answers score more. We estimate familiarity until a question has ${rules.OBSERVED_MINIMUM} accepted Daily answers.</li>
     <li>${icon("flag")}Land ${rules.HITS_TO_KO} hits to win. Each unused round earns ${rules.SPEED_BONUS_PER_UNUSED_ROUND} points. A first-try, four-round KO earns ${rules.PERFECT_KO_BONUS} more.</li></ol><p>${UNLIMITED}: random prompts, same battle rules. It is not ranked and does not change the daily rarity. It earns half XP, up to a daily limit.</p>${rarity(rules)}`;

@@ -7,6 +7,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from .beginner import extra_facts
 from .config import ROOT
 
 DATA = ROOT / "battle/data"
@@ -305,6 +306,7 @@ def extract(cache: Path):
             row["aliases"],
             row["source"],
         )
+    facts.update(extra_facts())
     for entity in facts.values():
         entity["tags"] = sorted(entity["tags"])
         entity["aliases"] = sorted(set(a for a in entity["aliases"] if a and a != entity["name"]))

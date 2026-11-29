@@ -21,7 +21,7 @@ def questions(dex, facts):
         types = " / ".join(species["types"])
         prompts[key] = dict(
             id=key, silhouette=number, text="Guess the Pokémon", category="Silhouette",
-            difficulty="easy" if number in familiar or facts[answer]["fame"] >= 4 else "medium",
+            difficulty="medium" if number in familiar or facts[answer]["fame"] >= 4 else "hard",
             era=f"Generation {ROMAN[species['generation']]} · {types} type",
             answers=[answer], query={"kind": "Species", "all": []}, sources=[species["source"]],
         )

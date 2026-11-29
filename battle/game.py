@@ -13,7 +13,7 @@ from engine import GameError
 from .config import DIFFICULTIES, ROOT, RULES, TIERS
 from .content import choose_set, release
 from .import_data import read_archive
-from . import families, moves, pokedex, silhouettes
+from . import beginner, families, moves, pokedex, silhouettes
 from .accounts import Accounts
 from .matching import BattleMatcher, normalise
 
@@ -72,10 +72,11 @@ class Battles:
         self.animated = set(json.loads((ROOT / "battle/dex-art.json").read_text())["animated"])
         visual = silhouettes.questions(self.dex, self.facts)
         self.silhouette_pool = {
-            tier: [key for key, q in visual.items() if q["difficulty"] == tier] for tier in ("easy", "medium")
+            tier: [key for key, q in visual.items() if q["difficulty"] == tier] for tier in ("medium", "hard")
         }
         self.questions = {**self.release["questions"], **visual}
         self.portraits = json.loads((ROOT / "battle/assets.lock.json").read_text())["portraits"]
+        self.front_bounds = json.loads((ROOT / "web/assets/sprites/bounds.json").read_text())["front"]
         self.tz = ZoneInfo(RULES["DAILY_RESET_TZ"])
         self.launch = date.fromisoformat(RULES["LAUNCH_DATE"])
         self.cleanup_after = 0
@@ -164,7 +165,8 @@ class Battles:
                     rotation = self.release["calendar"][difficulty]
                     deck = rotation[(number - 1) % len(rotation)]
             else:
-                deck = choose_set([q for q in self.release["questions"].values() if q["difficulty"] == difficulty], rng)
+                pool = [q for q in self.release["questions"].values() if q["difficulty"] == difficulty]
+                deck = beginner.deck(pool, rng) if difficulty == "easy" else choose_set(pool, rng)
             if not issued and difficulty in self.silhouette_pool:
                 seed = day if mode == "daily" else sid
                 deck = list(deck)
@@ -243,15 +245,17 @@ class Battles:
             bounds=self.portraits["front"].get(str(e.get("dex"))),
         )
 
-    def silhouette_image(self, guest, sid, position):
+    def clue_image(self, guest, sid, position, kind):
         with self.engine._connection() as db:
             self._run(db, guest, sid)
             turn = db.execute(
                 "SELECT prompt FROM battle_turns WHERE battle=? AND position=?", (sid, position)
             ).fetchone()
-        species = self.questions[turn["prompt"]].get("silhouette") if turn else None
+        species = self.questions[turn["prompt"]].get(kind) if turn else None
         if species is None:
-            raise GameError(404, "No silhouette for this round.")
+            raise GameError(404, "No such picture for this round.")
+        if kind == "picture":
+            return (ROOT / f"web/assets/sprites/front/{species}.png").read_bytes()
         return base64.b64decode(silhouettes.masks()[str(species)])
 
     def _finish(self, db, run, turn, text, status, key=None, form=None):
@@ -269,11 +273,12 @@ class Battles:
         if key and "silhouette" in question:
             points, basis = RULES["SILHOUETTE_POINTS"], "silhouette"
         elif key:
+            pick_version = question.get("pickVersion", run["version"])
             total, count = db.execute(
                 """SELECT COALESCE(SUM(count),0),
                     COALESCE(SUM(CASE WHEN answer=? THEN count ELSE 0 END),0)
                     FROM battle_picks WHERE version=? AND prompt=?""",
-                (key, run["version"], question["id"]),
+                (key, pick_version, question["id"]),
             ).fetchone()
             tier, basis = award(self.facts[key].get("fame"), count, total)
             points, tier_name = tier["points"], tier["label"]
@@ -281,7 +286,7 @@ class Battles:
                 db.execute(
                     """INSERT INTO battle_picks VALUES(?,?,?,1)
                           ON CONFLICT(version,prompt,answer) DO UPDATE SET count=battle_picks.count+1""",
-                    (run["version"], question["id"], key),
+                    (pick_version, question["id"], key),
                 )
         if key:
             entry = self.facts[key]
@@ -393,11 +398,12 @@ class Battles:
             (run["id"],),
         ):
             q = self.questions[r["prompt"]]
+            pick_version = q.get("pickVersion", run["version"])
             top = None
             if "silhouette" not in q and (
                 db.execute(
                     "SELECT COALESCE(SUM(count),0) FROM battle_picks WHERE version=? AND prompt=?",
-                    (run["version"], q["id"]),
+                    (pick_version, q["id"]),
                 ).fetchone()[0]
                 >= RULES["REVEAL_MINIMUM"]
             ):
@@ -405,7 +411,7 @@ class Battles:
                     dict(name=self.facts[a]["name"], count=c)
                     for a, c in db.execute(
                         "SELECT answer,count FROM battle_picks WHERE version=? AND prompt=? ORDER BY count DESC,answer LIMIT 5",
-                        (run["version"], q["id"]),
+                        (pick_version, q["id"]),
                     )
                 ]
             history.append(
@@ -413,7 +419,7 @@ class Battles:
                     index=r["position"],
                     prompt=q["text"],
                     category=q["category"],
-                    valid_count=len(q["answers"]),
+                    valid_count=len({self.matcher.labels[a] for a in q["answers"]}) + len(q.get("formSpecies", ())),
                     submitted=r["submitted"],
                     entry=self.entry(r["answer"]) if r["answer"] else None,
                     form=forms.get(r["position"]),
@@ -429,6 +435,8 @@ class Battles:
             )
             if "silhouette" in q:
                 history[-1]["silhouetteAnswer"] = self.entry(q["answers"][0])
+            elif q["id"].startswith("casual-") and len(q["answers"]) <= 12:
+                history[-1]["acceptedNames"] = sorted(self.facts[a]["name"] for a in q["answers"])
         run = self._run(db, run["guest"], run["id"])
         tally = score(run["difficulty"], history)
         hits = tally["hits"]
@@ -484,6 +492,9 @@ class Battles:
             )
             if "silhouette" in q:
                 state["round"]["silhouette"] = f"/api/battle/runs/{run['id']}/rounds/{current['position']}/silhouette.png"
+            elif "picture" in q:
+                state["round"]["picture"] = f"/api/battle/runs/{run['id']}/rounds/{current['position']}/picture.png"
+                state["round"]["pictureBounds"] = self.front_bounds[str(q["picture"])]
         return state
 
     def get(self, guest, sid):

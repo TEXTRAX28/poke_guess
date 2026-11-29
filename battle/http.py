@@ -66,9 +66,9 @@ def battle_state(request: Request, sid: str):
     return request.app.state.battles.get(request.state.guest, sid)
 
 
-@router.get("/runs/{sid}/rounds/{position}/silhouette.png")
-def silhouette(request: Request, sid: str, position: int):
-    image = request.app.state.battles.silhouette_image(request.state.guest, sid, position)
+@router.get("/runs/{sid}/rounds/{position}/{kind}.png")
+def clue(request: Request, sid: str, position: int, kind: Literal["silhouette", "picture"]):
+    image = request.app.state.battles.clue_image(request.state.guest, sid, position, kind)
     return Response(image, media_type="image/png")
 
 

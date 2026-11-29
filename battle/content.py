@@ -7,11 +7,15 @@ import random
 from collections import Counter, defaultdict
 from functools import lru_cache
 
+from . import beginner, pokedex
 from .config import DIFFICULTIES, RULES
 from .import_data import DATA, ROMAN, SIGNATURES, UPSTREAM, read_archive, write_archive
+from .matching import BattleMatcher, normalise
 
-VERSION = "battle-1"
+VERSION = "battle-2"
 CALENDAR_DAYS = 35
+# Original recipe thresholds and IDs also reconstruct cards stored in older battles.
+ORIGINAL_MINIMUM = {"easy": 60, "medium": 30, "hard": 20}
 DEX = {
     2: "Kanto Pokédex in Red and Blue",
     3: "Johto Pokédex in Gold and Silver",
@@ -110,7 +114,11 @@ class FactIndex:
 
     def select(self, query):
         group = self.kind[query["kind"]]
-        return group.intersection(*(self.tag[tag] for tag in query["all"]))
+        selected = group.intersection(*(self.tag[tag] for tag in query["all"]))
+        if "keys" in query:
+            assert set(query["keys"]) <= selected, query
+            return set(query["keys"])
+        return selected
 
     def values(self, prefix):
         return sorted(tag.split(":", 1)[1] for tag in self.tag if tag.startswith(prefix + ":"))
@@ -125,7 +133,7 @@ def compile_library(entities):
     def add(tier, category, rank, text, kind, *tags, era=SCOPE):
         query = {"kind": kind, "all": sorted(tags)}
         answers = sorted(index.select(query))
-        if len(answers) < DIFFICULTIES[tier]["minimum"]:
+        if len(answers) < ORIGINAL_MINIMUM[tier]:
             drops[tier + " / " + category] += 1
             return
         # Two labels for the same answer pool provide no extra rotation.
@@ -530,11 +538,19 @@ def compile_library(entities):
             "Species",
             f"palpark:{area}",
         )
-    # Preserve the definitions for previously issued decks. Only their Hard counterparts enter new games.
+    # Reconstruct the original regional retirements so their IDs still resolve in saved decks.
     for q in list(questions.values()):
         if q["difficulty"] in ("easy", "medium") and set(q["query"]["all"]) & {"dex:13", "dex:20", "dex:25"}:
             q["retired"] = True
             add("hard", q["category"], 3, q["text"], q["query"]["kind"], *q["query"]["all"], era=q["era"])
+    for q in questions.values():
+        original = q["difficulty"]
+        if original == "hard":
+            q["retired"] = True
+        else:
+            q["difficulty"] = {"easy": "medium", "medium": "hard"}[original]
+            q["pickVersion"] = "battle-1"
+    questions.update(beginner.questions(index, pokedex.index()["forms"]))
     return questions, drops
 
 
@@ -570,6 +586,11 @@ def calendar(questions):
     result = {}
     for tier in DIFFICULTIES:
         candidates = {k: q for k, q in questions.items() if q["difficulty"] == tier and not q.get("retired")}
+        if tier == "easy":
+            rng = random.Random(f"{VERSION}/{tier}")
+            used: Counter[str] = Counter()
+            result[tier] = [beginner.deck(candidates.values(), rng, used) for _ in range(CALENDAR_DAYS)]
+            continue
         for attempt in range(25):
             pool = candidates.copy()
             rng = random.Random(f"{VERSION}/{tier}/{attempt}")
@@ -599,31 +620,40 @@ def release():
 def validate(data, facts):
     qs = data["questions"]
     index = FactIndex(facts)
+    matcher = BattleMatcher(facts)
     for k, q in qs.items():
         assert (
             q["id"] == k
             and q["reviewed"] is True
-            and q["text"].startswith("Name a")
+            and q["text"].strip()
             and q["era"]
             and q["sources"]
         ), k
         answers = set(q["answers"])
-        assert (
-            len(answers) == len(q["answers"]) and len(answers) >= DIFFICULTIES[q["difficulty"]]["minimum"]
-        ), k
+        minimum = ORIGINAL_MINIMUM[k.split("-")[0]] if q.get("retired") else DIFFICULTIES[q["difficulty"]]["minimum"]
+        assert len(answers) == len(q["answers"]) and len(answers) >= minimum, k
         assert answers == index.select(q["query"]), f"Predicate membership differs for {k}"
         assert all(facts[a]["source"].startswith("https://") for a in answers), k
+        if not q.get("retired"):
+            for key in answers:
+                name = facts[key]["name"]
+                matched = matcher.resolve(name, answers)
+                assert matched in answers and normalise(facts[matched]["name"]) == normalise(name), (k, name)
     for tier in DIFFICULTIES:
-        assert sum(q["difficulty"] == tier and not q.get("retired") for q in qs.values()) >= RULES["MIN_LIBRARY"]
+        active = {k for k, q in qs.items() if q["difficulty"] == tier and not q.get("retired")}
         schedule = data["calendar"][tier]
-        assert (
-            len(schedule) >= 31
-            and len({k for day in schedule for k in day}) == len(schedule) * RULES["ROUNDS"]
-        )
+        scheduled = {k for day in schedule for k in day}
+        assert len(schedule) == CALENDAR_DAYS
+        if tier == "easy":
+            assert scheduled == active
+        else:
+            assert len(active) >= RULES["MIN_LIBRARY"] and len(scheduled) == len(schedule) * RULES["ROUNDS"]
         for day in schedule:
             group = [qs[k] for k in day]
             cats = [q["category"] for q in group]
-            assert len(group) == RULES["ROUNDS"] and all(q["difficulty"] == tier and not q.get("retired") for q in group)
+            assert len(day) == len(set(day)) == RULES["ROUNDS"] and set(day) <= active
+            if tier == "easy":
+                assert [i for i, q in enumerate(group) if "silhouette" in q] == [1]
             assert (
                 all(a != b for a, b in zip(cats, cats[1:]))
                 and max(Counter(cats).values()) <= RULES["CATEGORY_CAP"]
@@ -638,7 +668,6 @@ def main():
     facts = read_archive("facts.json.gz")
     if action == "build":
         qs, drops = compile_library(facts)
-        print("Candidate counts:", Counter(q["difficulty"] for q in qs.values()), flush=True)
         result = dict(version=VERSION, questions=qs, calendar=calendar(qs), excluded=dict(drops))
         validate(result, facts)
         write_archive(DATA / "release.json.gz", result)
@@ -650,10 +679,10 @@ def main():
         )
     print(
         "Validated",
-        dict(Counter(q["difficulty"] for q in result["questions"].values())),
-        "with",
+        dict(Counter(q["difficulty"] for q in result["questions"].values() if not q.get("retired"))),
+        "active prompts with",
         CALENDAR_DAYS,
-        "disjoint dailies per tier",
+        "daily decks per tier",
     )
 
 

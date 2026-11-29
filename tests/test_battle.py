@@ -44,19 +44,19 @@ def second_round(service, clock, guest, mode, difficulty):
 
 
 @pytest.mark.parametrize("mode", ["daily", "unlimited"])
-@pytest.mark.parametrize("tier", ["easy", "medium"])
+@pytest.mark.parametrize("tier", ["easy", "medium", "hard"])
 def test_silhouette_fixed_award_and_discovery(game, mode, tier):
     svc, clock = game
     state = second_round(svc, clock, "trainer", mode, tier)
     sid, clue = state["id"], state["round"]
     assert clue["text"] == "Guess the Pokémon" and clue["silhouette"].endswith("/rounds/2/silhouette.png")
     assert "answers" not in clue and "silhouetteAnswer" not in clue
-    image = Image.open(BytesIO(svc.silhouette_image("trainer", sid, 2))).convert("RGBA")
+    image = Image.open(BytesIO(svc.clue_image("trainer", sid, 2, "silhouette"))).convert("RGBA")
     assert {color for _, color in image.getcolors()} == {(0, 0, 0, 255), (0, 0, 0, 0)}
     with pytest.raises(GameError):
-        svc.silhouette_image("another-player", sid, 2)
+        svc.clue_image("another-player", sid, 2, "silhouette")
     with pytest.raises(GameError):
-        svc.silhouette_image("trainer", sid, 3)
+        svc.clue_image("trainer", sid, 3, "silhouette")
     name = guess(svc, state)
     assert svc.answer("trainer", sid, 2, clue["token"], "unknown") == {"status": "wrong", "triesLeft": 2}
     resumed = svc.get("trainer", sid)["round"]
@@ -77,7 +77,7 @@ def test_silhouette_fixed_award_and_discovery(game, mode, tier):
         assert db.execute("SELECT 1 FROM pokedex_discoveries WHERE player_id=? AND species_id=?", ("trainer", number)).fetchone()
     if mode == "daily":
         other = second_round(svc, clock, "friend", mode, tier)
-        assert svc.silhouette_image("friend", other["id"], 2) == svc.silhouette_image("trainer", sid, 2)
+        assert svc.clue_image("friend", other["id"], 2, "silhouette") == svc.clue_image("trainer", sid, 2, "silhouette")
 
 
 @pytest.mark.parametrize("status", ["miss", "timeout"])
@@ -97,19 +97,24 @@ def test_silhouette_reveals_after_unsuccessful_round(game, status):
     assert turn["entry"] is None and "silhouette" not in svc.start("trainer", sid, 3)["round"]
 
 
-def test_hard_and_already_issued_daily_keep_their_decks(game):
+def test_previously_issued_hard_daily_keeps_its_original_questions(game):
     svc, clock = game
-    assert "silhouette" not in second_round(svc, clock, "player", "daily", "hard")["round"]
-    old = svc.create("first", "daily", "easy")
-    deck = svc.release["calendar"]["easy"][0]
+    old = svc.create("first", "daily", "hard")
+    deck = ["hard-" + slug for slug in (
+        "19c5f23942eb", "fc2c61a1684f", "581976abf255", "697b20695823",
+        "2dbd76851e76", "bd0a243c6dea", "9bc15a075589",
+    )]
     with svc.engine._transaction() as db:
-        db.execute("UPDATE battles SET deck=? WHERE id=?", (json.dumps(deck), old["id"]))
-    assert "silhouette" not in second_round(svc, clock, "second", "daily", "easy")["round"]
+        db.execute("UPDATE battles SET deck=?,version='battle-1' WHERE id=?", (json.dumps(deck), old["id"]))
+    for guest in ("first", "second"):
+        state = second_round(svc, clock, guest, "daily", "hard")
+        assert "silhouette" not in state["round"] and state["round"]["text"] == svc.questions[deck[1]]["text"]
+        assert svc.answer(guest, state["id"], 2, state["round"]["token"], guess(svc, state))["hits"] == 1
 
 
 @pytest.mark.parametrize("tier,visual,maximum", [
-    ("easy", True, 700), ("medium", True, 750), ("hard", False, 850),
-    ("easy", False, 750), ("medium", False, 800),  # Previously issued all-rarity decks.
+    ("easy", True, 700), ("medium", True, 750), ("hard", True, 800),
+    ("easy", False, 750), ("medium", False, 800), ("hard", False, 850),  # Previously issued all-rarity decks.
 ])
 def test_perfect_ko_freezes_the_deck_maximum(game, tier, visual, maximum):
     service, _ = game
@@ -333,6 +338,19 @@ def test_rarity_switch_top_five_and_tier_lock(game):
     assert svc.answer("h", b["id"], 1, r["round"]["token"], name)["history"][0]["basis"] == "observed"
 
 
+def test_promoted_question_keeps_its_beta_rarity_counts(game):
+    svc, _ = game
+    sid = svc.create("trainer", "daily", "medium")["id"]
+    state = svc.start("trainer", sid, 1)
+    name = guess(svc, state)
+    with svc.engine._transaction() as db:
+        prompt = db.execute("SELECT prompt FROM battle_turns WHERE battle=?", (sid,)).fetchone()[0]
+        key = svc.matcher.resolve(name, svc.questions[prompt]["answers"])
+        db.execute("INSERT INTO battle_picks VALUES(?,?,?,?)", ("battle-1", prompt, key, 200))
+    turn = svc.answer("trainer", sid, 1, state["round"]["token"], name)["history"][0]
+    assert turn["basis"] == "observed" and turn["top"] == [{"name": name, "count": 201}]
+
+
 def test_names_aliases_ambiguity_and_forms():
     facts, resolver, data = resources()
     for label, typed in (
@@ -373,7 +391,7 @@ def test_gate_rejects_corrupt_membership_review_and_deck():
     facts, _, release = resources()
     for defect in ("predicate", "floor", "review", "deck", "source"):
         data = copy.deepcopy(release)
-        q = next(iter(data["questions"].values()))
+        q = next(q for q in data["questions"].values() if q["difficulty"] == "medium" and not q.get("retired"))
         checked = facts
         if defect == "predicate":
             q["answers"][0] = "incorrect-key"

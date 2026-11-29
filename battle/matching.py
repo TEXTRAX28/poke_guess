@@ -7,6 +7,8 @@ from collections import defaultdict
 
 def normalise(text: str) -> str:
     folded = unicodedata.normalize("NFKD", text.casefold()).replace("♀", "f").replace("♂", "m")
+    if folded.strip() == "???":  # The literal English name of a Hoenn location.
+        return "???"
     folded = re.sub(r"female\b", "f", folded)
     folded = re.sub(r"male\b", "m", folded)
     return "".join(c for c in folded if c.isalnum())
@@ -43,9 +45,12 @@ class BattleMatcher:
     def __init__(self, facts):
         self.exact = defaultdict(set)
         self.canonical = defaultdict(set)
+        self.labels = {}
         self.names = {}
         for key, entry in facts.items():
-            self.canonical[normalise(entry["name"])].add(key)
+            label = normalise(entry["name"])
+            self.labels[key] = label
+            self.canonical[label].add(key)
             aliases = [entry["name"], *entry.get("aliases", [])]
             if "pocket:Poké Balls" in entry["tags"]:
                 aliases += ["Poké " + alias for alias in aliases if not normalise(alias).startswith("poke")]
@@ -60,11 +65,12 @@ class BattleMatcher:
             return None
         canonical = self.canonical.get(query, set()).intersection(valid)
         if canonical:
-            return next(iter(canonical)) if len(canonical) == 1 else None
+            # Some source records share the same displayed answer (e.g. both forms of a Z-Move).
+            return min(canonical)
         exact = self.exact.get(query)
         if exact:
             matches = exact.intersection(valid)
-            return next(iter(matches)) if len(matches) == 1 else None
+            return min(matches) if len({self.labels[k] for k in matches}) == 1 else None
         if len(query) <= 4:
             return None
         found = None
@@ -74,8 +80,8 @@ class BattleMatcher:
                 if len(word) <= 4 or abs(len(word) - len(query)) > limit:
                     continue
                 if distance(word, query) <= limit:
-                    if found is not None:
+                    if found is not None and self.labels[found] != self.labels[key]:
                         return None
-                    found = key
+                    found = min(found, key) if found is not None else key
                     break
         return found
