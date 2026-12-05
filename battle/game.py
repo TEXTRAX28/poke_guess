@@ -24,9 +24,9 @@ def resources():
     return facts, BattleMatcher(facts), release()
 
 
-def award(fame, count, total):
+def award(fame, count, total, minimum=RULES["OBSERVED_MINIMUM"]):
     prior = next(t for t in TIERS if t["fame"] == (fame or 1))
-    if total < RULES["OBSERVED_MINIMUM"]:
+    if total < minimum:
         return prior, "fame"
     weight = RULES["PRIOR_WEIGHT"]
     share = (count + weight * prior["prior"]) / (total + weight) if count else 0
@@ -64,8 +64,11 @@ def share_text(run, history, total):
 
 
 class Battles:
-    def __init__(self, engine):
+    def __init__(self, engine, *, beta=False):
         self.engine = engine
+        self.beta = beta
+        self.observed_minimum = RULES["BETA_OBSERVED_MINIMUM"] if beta else RULES["OBSERVED_MINIMUM"]
+        self.pick_totals = "battle_beta_picks" if beta else "battle_picks"
         self.accounts = Accounts(engine)
         self.facts, self.matcher, self.release = resources()
         self.dex = pokedex.index()["species"]
@@ -103,7 +106,12 @@ class Battles:
             number=number,
             reset=reset,
             daily=dailies,
-            rules={**RULES, "PARTNER_POOL": list(families.roots())},
+            rules={
+                **RULES,
+                "OBSERVED_MINIMUM": self.observed_minimum,
+                "COUNT_UNLIMITED_PICKS": self.beta,
+                "PARTNER_POOL": list(families.roots()),
+            },
             discoverable=len(self.dex),
             now=int(self.engine.clock() * 1000),
         )
@@ -274,18 +282,25 @@ class Battles:
             points, basis = RULES["SILHOUETTE_POINTS"], "silhouette"
         elif key:
             pick_version = question.get("pickVersion", run["version"])
+            # Different trainers can cross the threshold on the same prompt at the same time.
+            # SQLite already serializes writers with BEGIN IMMEDIATE.
+            if self.engine.database.postgres:
+                db.execute("SELECT pg_advisory_xact_lock(hashtext(?),hashtext(?))", (pick_version, question["id"]))
             total, count = db.execute(
-                """SELECT COALESCE(SUM(count),0),
+                f"""SELECT COALESCE(SUM(count),0),
                     COALESCE(SUM(CASE WHEN answer=? THEN count ELSE 0 END),0)
-                    FROM battle_picks WHERE version=? AND prompt=?""",
+                    FROM {self.pick_totals} WHERE version=? AND prompt=?""",
                 (key, pick_version, question["id"]),
             ).fetchone()
-            tier, basis = award(self.facts[key].get("fame"), count, total)
+            tier, basis = award(self.facts[key].get("fame"), int(count), int(total), self.observed_minimum)
             points, tier_name = tier["points"], tier["label"]
-            if run["mode"] == "daily" and self.accounts.credit_daily_pick(db, run, turn["position"]):
+            daily = run["mode"] == "daily"
+            contributes = self.accounts.credit_daily_pick(db, run, turn["position"]) if daily else self.beta
+            if contributes:
+                table = "battle_picks" if daily else "battle_unlimited_picks"
                 db.execute(
-                    """INSERT INTO battle_picks VALUES(?,?,?,1)
-                          ON CONFLICT(version,prompt,answer) DO UPDATE SET count=battle_picks.count+1""",
+                    f"""INSERT INTO {table}(version,prompt,answer,count) VALUES(?,?,?,1)
+                        ON CONFLICT(version,prompt,answer) DO UPDATE SET count={table}.count+1""",
                     (pick_version, question["id"], key),
                 )
         if key:
@@ -402,15 +417,15 @@ class Battles:
             top = None
             if "silhouette" not in q and (
                 db.execute(
-                    "SELECT COALESCE(SUM(count),0) FROM battle_picks WHERE version=? AND prompt=?",
+                    f"SELECT COALESCE(SUM(count),0) FROM {self.pick_totals} WHERE version=? AND prompt=?",
                     (pick_version, q["id"]),
                 ).fetchone()[0]
                 >= RULES["REVEAL_MINIMUM"]
             ):
                 top = [
-                    dict(name=self.facts[a]["name"], count=c)
+                    dict(name=self.facts[a]["name"], count=int(c))
                     for a, c in db.execute(
-                        "SELECT answer,count FROM battle_picks WHERE version=? AND prompt=? ORDER BY count DESC,answer LIMIT 5",
+                        f"SELECT answer,count FROM {self.pick_totals} WHERE version=? AND prompt=? ORDER BY count DESC,answer LIMIT 5",
                         (pick_version, q["id"]),
                     )
                 ]

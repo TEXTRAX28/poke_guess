@@ -14,7 +14,7 @@
   },
   "SPEED_BONUS_PER_UNUSED_ROUND": 50, "PERFECT_KO_BONUS": 100,
   "SILHOUETTE_POINTS": 50,
-  "OBSERVED_MINIMUM": 200, "PRIOR_WEIGHT": 50, "REVEAL_MINIMUM": 50,
+  "OBSERVED_MINIMUM": 200, "BETA_OBSERVED_MINIMUM": 150, "PRIOR_WEIGHT": 50, "REVEAL_MINIMUM": 50,
   "MIN_LIBRARY": 60, "CATEGORY_CAP": 2,
   "TIERS": [
     {"label":"Common","points":10,"fame":5,"min_share":0.08,"prior":0.54,"gem":"stone","square":"⬜","message":"A glancing hit."},

@@ -282,6 +282,56 @@ def test_first_evolution_offers_recovery_until_seen_or_a_code_is_issued(accounts
                 assert not any(e.get("offerRecoveryCode") for e in accounts.profile(db, player)["events"])
 
 
+def test_beta_rarity_combines_modes_at_150_once_per_round(target, monkeypatch):
+    engine = Engine(target)
+    now = [time.time()]
+    monkeypatch.setattr(engine, "clock", lambda: now[0])
+    beta = Battles(engine, beta=True)
+    standard = Battles(engine)
+    prompt = "casual-alola-starters"
+    deck = next(d for d in beta.release["calendar"]["easy"] if d[0] == prompt)
+    monkeypatch.setitem(beta.release["calendar"], "easy", [deck])
+    monkeypatch.setattr("battle.beginner.deck", lambda pool, rng: deck.copy())
+    version = beta.questions[prompt].get("pickVersion", beta.release["version"])
+    with engine._transaction() as db:
+        db.execute("INSERT INTO battle_picks VALUES(?,?,?,148)", (version, prompt, "pokemon-species-725"))
+
+    def start(service, player, mode):
+        sid = service.create(player, mode, "easy")["id"]
+        turn = service.start(player, sid, 1)["round"]
+        assert turn["text"] == "Name one of the three Alola starters in Pokémon Sun and Moon."
+        return player, sid, 1, turn["token"]
+
+    first = start(beta, "first", "unlimited")
+    assert beta.answer(*first, "Torracat")["status"] == "wrong"
+    now[0] += 1
+    for _ in range(2):
+        hit = beta.answer(*first, "Litten")["history"][0]
+        assert (hit["basis"], hit["points"], hit["top"]) == ("fame", 100, [{"name": "Litten", "count": 149}])
+
+    turns = [start(beta, "daily-trainer", "daily"), start(beta, "practice-trainer", "unlimited")]
+    gate = Barrier(2)
+
+    def submit(turn):
+        gate.wait(timeout=20)
+        result = beta.answer(*turn, "Litten")["history"][0]
+        return result["basis"], result["points"]
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        assert sorted(executor.map(submit, turns)) == [("fame", 100), ("observed", 10)]
+    again = beta.answer(*first, "Litten")["history"][0]
+    assert (again["basis"], again["points"], again["top"]) == ("fame", 100, [{"name": "Litten", "count": 151}])
+
+    rules = beta.home("first")["rules"]
+    assert (rules["OBSERVED_MINIMUM"], rules["COUNT_UNLIMITED_PICKS"]) == (150, True)
+    public_rules = standard.home("first")["rules"]
+    assert (public_rules["OBSERVED_MINIMUM"], public_rules["COUNT_UNLIMITED_PICKS"]) == (200, False)
+    public = standard.answer(*start(standard, "outside-beta", "unlimited"), "Litten")["history"][0]
+    assert (public["basis"], public["top"]) == ("fame", [{"name": "Litten", "count": 149}])
+    with engine._connection() as db:
+        assert db.execute("SELECT SUM(count) FROM battle_unlimited_picks").fetchone()[0] == 2
+
+
 def test_private_beta_access(target, monkeypatch):
     origin = "https://play.example.test"
     monkeypatch.setenv("POKEGUESS_ENV", "beta")
@@ -304,6 +354,9 @@ def test_private_beta_access(target, monkeypatch):
         return
     with client:
         assert client.get("/health").json() == {"status": "ok"}
+        rules = client.get("/api/battle/home", auth=("trainer", password)).json()["rules"]
+        assert (rules["OBSERVED_MINIMUM"], rules["COUNT_UNLIMITED_PICKS"]) == (150, True)
+        client.cookies.clear()
         first = client.get("/api/v1/me", auth=("trainer", password))
         assert first.status_code == 200 and "secure" in first.headers["set-cookie"].lower()
         client.cookies.clear()

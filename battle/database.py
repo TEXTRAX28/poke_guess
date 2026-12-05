@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .config import ROOT
 
-LATEST = 2
+LATEST = 3
 MIGRATIONS = ROOT / "battle/migrations"
 
 

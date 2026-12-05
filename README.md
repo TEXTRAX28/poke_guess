@@ -2,7 +2,7 @@
 
 PokeGuess is a Pokémon fan quiz. Choose a partner, step into the tall grass and name a valid answer before the timer runs out. Four hits defeat the wild Pokémon. Rarer answers earn more points, and each battle helps the partner you took into it grow.
 
-[Run from source](#run-locally) · [Play from a ZIP](#release-zip) · [Game rules](#play) · [Build and verify](#build-and-verify) · [Technical reference](#technical-reference) · [Project history](#project-history)
+[Run from source](#run-locally) · [Play from a ZIP](#release-zip) · [Game rules](#play) · [Public launch checklist](#public-launch-checklist) · [Build and verify](#build-and-verify) · [Technical reference](#technical-reference) · [Project history](#project-history)
 
 ## Run locally
 
@@ -20,7 +20,7 @@ The local server listens on port 8765. On macOS or Linux, use `.venv/bin/python`
 ## Play
 
 - **Daily.** Each difficulty has its own set of seven prompts. The fourth hit ends the battle immediately. If a win is out of reach, the opponent stays in the tall grass and you can earn points through round seven. Each difficulty resets at midnight UTC. Daily #1 was 26 November 2026.
-- **Unlimited game.** Practice draws a fresh set with the same timer and battle rules. Each game awards half its score in XP, rounded down, up to 1,000 XP per player per UTC day. Only Daily answers contribute to the rarity counts.
+- **Unlimited game.** Practice draws a fresh set with the same timer and battle rules. Each game awards half its score in XP, rounded down, up to 1,000 XP per player per UTC day.
 - **Partners.** Choose from 66 families, including baby Pokémon. Each family keeps its own progress when you switch. The picker shows your current form and its XP. A three-stage family evolves at levels 16 and 36. A two-stage family evolves at level 20. The level cap is 50. [Partner families and evolution pacing](#partner-families)
 - **Controls.** Tab and Shift+Tab move between controls, Enter chooses or submits, and Escape closes a panel. A key or tap advances an animation. Settings controls music and sound effects. The speaker mutes both.
 - **Pokédex.** Answering with a species or evolving a partner records a discovery. Look Up opens source-linked species records without adding discoveries.
@@ -31,7 +31,7 @@ Easy opens with a question that accepts several answers, followed by a familiar 
 
 Each round gives you 25 seconds and three distinct guesses. A repeat or blank entry costs no try. Identifying the round-two silhouette earns 50 points and one hit on every difficulty. Other correct answers earn 10, 25, 50, 75 or 100 points based on rarity. A knockout adds 100 on Easy, 150 on Medium or 200 on Hard, plus 50 points for each unused round. Four first-try hits in the first four rounds add 100 more. New decks have score ceilings of 700, 750 and 800 respectively.
 
-A question starts with explicit familiarity ratings. After 200 accepted Daily answers, the server uses observed answer frequencies with a smoothed prior. Result details distinguish those two scoring methods. Top picks appear after 50 accepted Daily answers. The server locks each award at submission. The weight, cutoffs, bonuses, timing and roster ranges are in [the battle rules](battle/rules.json).
+A question starts with estimated familiarity scores. In the friends’ beta, the first **150 correct answers to that question** share one count across Daily and Unlimited. Answer **151** is the first scored using player choices. Existing Daily picks carry forward, and new Unlimited hits count from this release. Submitting the same round again returns its original award. Top picks appear after 50 eligible answers. The standard production setting uses 200 correct Daily answers per question. Silhouette rounds always award 50 points. [Battle rules](battle/rules.json)
 
 ## Database and accounts
 
@@ -52,6 +52,15 @@ When the deployment is live, open the service URL in a fresh browser. The invita
 For the first playtest, choose a partner, play an Easy Daily, and try Unlimited. Return the next day to check your partner and XP. Send feedback by replying to the person who invited you with your browser, the screen or round, and what you expected to happen. Keep credentials out of feedback and screenshots.
 
 Free web services sleep after 15 idle minutes. The first visit can take about a minute. Free Render databases expire after 30 days. Before expiry, export the beta database with `pg_dump` and verify the restore using the [backup instructions](#backend). For an export from your computer, temporarily allow its IP in the database's networking settings, use the external database connection, then remove the rule. A trainer recovery code requires the original database records. [Free hosting limits](https://render.com/docs/free)
+
+## Public launch checklist
+
+- [ ] **Clear the rights to publish.** Review the Pokémon name, characters, sprites and artwork used in the public build. Pokémon Support asks projects to avoid using its materials. Establish permission for the intended use or replace the affected material. Check the source and attribution terms for imported text, data and fonts. [Pokémon Support](https://support.pokemon.com/hc/en-us/articles/360000634094-Can-I-use-Pok%C3%A9mon-images-or-materials) · [Bulbapedia licensing](https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights)
+- [ ] **Protect player progress before 28 December 2026.** Export the beta database before its recorded expiry. Restore it into a separate PostgreSQL database and use a test trainer’s recovery code to verify its partner, XP and Pokédex. Pick a long-term host and set up regular backups. [Render free database limits](https://render.com/docs/free#30-day-limit) · [Backup and restore](#backup-and-restore)
+- [ ] **Finish the friends’ playtest.** Play on a real iPhone and Android phone. Try all three difficulties, the Sun and Moon starters, a timeout and a reconnect. Reopen a saved trainer the next day and restore it on a second device. Record and fix any rejected correct answers or lost progress.
+- [ ] **Choose the public scoring rule.** Review beta results for questions with few possible answers and for repeat Unlimited play. Decide whether public scoring should use the beta’s 150 combined answers or the standard 200 Daily answers per question.
+- [ ] **Review privacy, access and feedback.** Publish a working contact for corrections and privacy requests. Check the privacy notice against what is stored. Test account separation, data export and deletion with disposable trainers, and review the pending session and rate-limit work before release.
+- [ ] **Rehearse the release, then open the public URL.** Run the tests and build on the chosen commit. Deploy it to the production HTTPS origin with PostgreSQL and host-managed secrets. Check game entry in a fresh browser, finish a battle, confirm saved progress and monitor health and errors. Record the last working build and rehearse recovery on a database copy. [Build and verify](#build-and-verify) · [Production setup](#database-and-accounts)
 
 ## Try an evolution locally
 
@@ -284,7 +293,7 @@ erDiagram
     battle_turns ||--o| battle_move_choices : uses
 ```
 
-Each family has one partner row per player. Its ordered species path identifies every branch already chosen. A run freezes its partner root, current species and question deck. The XP ledger has one row per finished run. Daily completion keys include the player, UTC day and difficulty. Aggregate `battle_picks` contain only the question version, prompt, accepted answer and count.
+Each family has one partner row per player. Its ordered species path identifies every branch already chosen. A run freezes its partner root, current species and question deck. The XP ledger has one row per finished run. Daily completion keys include the player, UTC day and difficulty. Schema version 3 adds anonymous Unlimited pick totals for the beta. Both pick tables store the question version, prompt, accepted answer and count. The beta combines them for scoring and top picks.
 
 ### HTTP API
 

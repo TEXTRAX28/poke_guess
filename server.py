@@ -92,7 +92,7 @@ def create_app(db_path=None, bank_path=None):
         app.state.game = Engine(target, str(bank_path or ROOT / "catalogue" / "bank.json"),
                                 rounds=int(os.getenv("RARE_ATLAS_ROUNDS", "7")),
                                 seconds=int(os.getenv("RARE_ATLAS_SECONDS", "25")))
-        app.state.battles = Battles(app.state.game)
+        app.state.battles = Battles(app.state.game, beta=beta)
         app.state.game.authenticated_players = True
         app.state.accounts = app.state.battles.accounts
         app.state.identity = Identity(app.state.accounts)

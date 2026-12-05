@@ -25,6 +25,7 @@ import {
   action,
   gem,
   help,
+  rarityHelp,
 } from "./battle-client.js";
 
 const main = $("#main"),
@@ -305,7 +306,7 @@ function doAction(name) {
       `<div class="prose"><p>${disclaimer}</p><p>${privacy}</p>
     <p>Battle data and original Black/White sprite files come from <a href="https://pokeapi.co/" rel="noreferrer" target="_blank">PokéAPI</a>. Character and game index selections credit <a href="https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights" target="_blank" rel="noreferrer">Bulbapedia contributors</a>. Those selections use <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noreferrer">CC BY-NC-SA 2.5</a>.</p>
     <p>The field lettering adapts <a href="https://github.com/fontworks-fonts/DotGothic16" target="_blank" rel="noreferrer">DotGothic16</a> and includes additional characters from <a href="https://unifoundry.com/unifont/" target="_blank" rel="noreferrer">GNU Unifont</a>. Both use the SIL Open Font License. The field scenery and sound effects were made for PokeGuess.</p>
-    <p>Starting rarity is an editorial familiarity estimate. After ${rules().OBSERVED_MINIMUM} accepted Daily answers to the same prompt, pick frequency sets each new award.</p></div>`,
+    <p>${rarityHelp(rules())}</p></div>`,
     );
     return;
   }
@@ -871,7 +872,7 @@ function feedback(s, animate) {
     <div class="hit-line">${gem(mystery && hit ? {gem:"check"} : tier)} ${esc(label)} · +${outcome.points} pts</div>
     <div role="log" aria-live="polite"><h1 class="verdict" tabindex="-1">${esc(attack)}</h1><p id="attack-stage"${mystery && hit ? " hidden" : ""}>${esc(message)}</p>
     ${mystery ? silhouetteReveal(mystery) : `<p class="feedback-caption">${outcome.entry ? esc(outcome.form || outcome.entry.name) + " · " : ""}${esc(detail)}</p>`}</div>
-    ${mystery ? "" : `<p class="era">${answerCount(outcome)}${hit ? " · " + (outcome.basis === "observed" ? "Scored from Daily picks" : "Scored by estimated familiarity") : ""}</p>${hit ? "" : acceptedNames(outcome)}`}
+    ${mystery ? "" : `<p class="era">${answerCount(outcome)}${hit ? " · " + (outcome.basis === "observed" ? "Scored from player picks" : "Scored by estimated familiarity") : ""}</p>${hit ? "" : acceptedNames(outcome)}`}
     <div class="button-row">${key("next", "Next round" + " " + icon("right"), "hot")}<strong>${s.total} pts</strong></div></section>`;
   frame(s.difficulty, "battle", s.partner.id, s.opponent.id);
   if (animate) {
@@ -940,10 +941,10 @@ function historyRow(r) {
   const tier = rules().TIERS.find((t) => t.points === r.points);
   const top = r.top
     ? r.top.map((a) => esc(a.name) + " (" + a.count + ")").join(", ")
-    : "Not enough trainers yet.";
+    : "More correct answers needed.";
   return `<details class="history-line"><summary>${r.index}. ${esc(r.form || r.entry?.name || (r.status === "timeout" ? "Timed out" : "Miss"))} · ${esc(tier?.label || "Miss")} · ${r.points} pts</summary>
     <p>${esc(r.prompt)}</p><p>${answerCount(r)} · Your answer · ${esc(r.submitted || r.entry?.name || "—")}</p>${acceptedNames(r)}<p>Common picks · ${top}</p>
-    <p><a href="${esc(r.sources[0])}" target="_blank" rel="noreferrer">Prompt source</a>${r.basis ? " · " + (r.basis === "fame" ? "Familiarity estimate" : "Observed Daily picks") : ""}</p></details>`;
+    <p><a href="${esc(r.sources[0])}" target="_blank" rel="noreferrer">Prompt source</a>${r.basis ? " · " + (r.basis === "fame" ? "Familiarity estimate" : "Observed player picks") : ""}</p></details>`;
 }
 async function evolutions(container, generation, runId = null) {
   let event = profile.events?.find(e => !runId || e.runId === runId);
